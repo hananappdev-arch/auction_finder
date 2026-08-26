@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 
 import { AuctionTypeBadge } from "@/components/auction-type-badge";
+import { PropertyImage } from "@/components/property-image";
 import { StatusBadge } from "@/components/status-badge";
 import { WatchButton } from "@/components/watch-button";
 import {
@@ -29,20 +29,15 @@ export function AuctionCard({
         compact && "p-2.5"
       )}
     >
-      <div
+      <PropertyImage
+        src={auction.photos[0]}
+        alt=""
         className={cn(
-          "relative shrink-0 overflow-hidden rounded-lg bg-slate-100",
+          "shrink-0 rounded-lg",
           compact ? "h-16 w-20" : "h-24 w-32 sm:h-28 sm:w-40"
         )}
-      >
-        <Image
-          src={auction.photos[0]}
-          alt={auction.address}
-          fill
-          className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-          sizes="160px"
-        />
-      </div>
+        iconClassName={compact ? "size-5" : "size-7"}
+      />
       <div className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
         <div className="min-w-0 space-y-1.5">
           <p className="truncate font-semibold text-slate-900">

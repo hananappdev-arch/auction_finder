@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { X } from "lucide-react";
@@ -158,16 +157,7 @@ export function NcOutlineMap({
           >
             <X className="size-4" />
           </button>
-          <div className="relative h-28 overflow-hidden rounded-t-xl bg-slate-100">
-            <Image
-              src={selected.photos[0]}
-              alt={selected.address}
-              fill
-              className="object-cover"
-              sizes="320px"
-            />
-          </div>
-          <div className="space-y-2 p-3">
+          <div className="space-y-2 p-3 pt-8">
             <div className="flex items-start justify-between gap-2 pr-6">
               <div>
                 <p className="font-semibold text-slate-900">{selected.address}</p>

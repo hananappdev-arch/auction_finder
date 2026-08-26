@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 
+import { PropertyImage } from "@/components/property-image";
 import { StatusBadge } from "@/components/status-badge";
 import {
   Table,
@@ -48,15 +48,12 @@ export function AuctionTable({
                     href={`/auctions/${auction.id}`}
                     className="flex items-center gap-3"
                   >
-                    <span className="relative h-10 w-14 shrink-0 overflow-hidden rounded-md bg-slate-100">
-                      <Image
-                        src={auction.photos[0]}
-                        alt=""
-                        fill
-                        className="object-cover"
-                        sizes="56px"
-                      />
-                    </span>
+                    <PropertyImage
+                      src={auction.photos[0]}
+                      alt=""
+                      className="h-10 w-14 shrink-0 rounded-md"
+                      iconClassName="size-4"
+                    />
                     <span>
                       <span className="block font-medium text-slate-900">
                         {auction.address}

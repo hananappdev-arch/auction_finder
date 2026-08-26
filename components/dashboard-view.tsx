@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import {
   CalendarDays,
@@ -130,15 +129,6 @@ export function DashboardView() {
                 href={`/auctions/${auction.id}`}
                 className="flex gap-3 rounded-lg p-1 transition-colors hover:bg-slate-50"
               >
-                <span className="relative h-14 w-20 shrink-0 overflow-hidden rounded-md bg-slate-100">
-                  <Image
-                    src={auction.photos[0]}
-                    alt=""
-                    fill
-                    className="object-cover"
-                    sizes="80px"
-                  />
-                </span>
                 <span className="min-w-0">
                   <span className="block truncate text-sm font-medium text-slate-900">
                     {auction.address}
