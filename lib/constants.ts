@@ -1,0 +1,100 @@
+import type { AuctionFilters, UserSettings } from "@/lib/types";
+
+export const APP_NAME = "NC Auction Finder";
+
+export const COUNTIES = [
+  "Wake",
+  "Mecklenburg",
+  "Guilford",
+  "Durham",
+  "Forsyth",
+  "Buncombe",
+  "New Hanover",
+  "Cumberland",
+  "Pitt",
+  "Orange",
+  "Cabarrus",
+  "Gaston",
+] as const;
+
+export const CITIES = [
+  "Raleigh",
+  "Charlotte",
+  "Greensboro",
+  "Durham",
+  "Winston-Salem",
+  "Asheville",
+  "Wilmington",
+  "Fayetteville",
+  "Greenville",
+  "Chapel Hill",
+  "Cary",
+  "High Point",
+  "Concord",
+  "Gastonia",
+] as const;
+
+export const AUCTION_TYPES = [
+  { value: "foreclosure", label: "Foreclosure" },
+  { value: "tax_sale", label: "Tax Sale" },
+  { value: "sheriff_sale", label: "Sheriff Sale" },
+  { value: "estate_sale", label: "Estate Sale" },
+  { value: "online", label: "Online Auction" },
+  { value: "courthouse", label: "Courthouse" },
+] as const;
+
+export const PROPERTY_TYPES = [
+  { value: "single_family", label: "Single Family" },
+  { value: "condo", label: "Condo" },
+  { value: "townhouse", label: "Townhouse" },
+  { value: "multi_family", label: "Multi-Family" },
+  { value: "land", label: "Land" },
+  { value: "commercial", label: "Commercial" },
+] as const;
+
+export const DATE_RANGES = [
+  { value: "upcoming", label: "Upcoming" },
+  { value: "this-week", label: "This Week" },
+  { value: "this-month", label: "This Month" },
+  { value: "next-30", label: "Next 30 Days" },
+  { value: "past", label: "Past Auctions" },
+] as const;
+
+export const PRICE_RANGES = [
+  { value: "0-100", label: "Under $100k" },
+  { value: "100-250", label: "$100k – $250k" },
+  { value: "250-500", label: "$250k – $500k" },
+  { value: "500-plus", label: "$500k+" },
+] as const;
+
+export const SORT_OPTIONS = [
+  { value: "date-asc", label: "Auction Date" },
+  { value: "date-desc", label: "Date (Latest)" },
+  { value: "price-asc", label: "Starting Bid" },
+  { value: "price-desc", label: "Bid (High–Low)" },
+  { value: "verified", label: "Recently Verified" },
+] as const;
+
+export const DEFAULT_FILTERS: AuctionFilters = {
+  q: "",
+  county: "all",
+  city: "all",
+  auctionType: "all",
+  date: "all",
+  price: "all",
+  propertyType: "all",
+  sort: "date-asc",
+};
+
+export const DEFAULT_SETTINGS: UserSettings = {
+  defaultCounty: "Wake",
+  searchRadius: "25",
+  dateRange: "next-30",
+  onlineOnly: false,
+  autoRefresh: true,
+  emailNotifications: true,
+  watchlistAlerts: true,
+  statusChangeAlerts: true,
+};
+
+export const NEAR_ME_COUNTIES = ["Wake", "Durham", "Orange"];

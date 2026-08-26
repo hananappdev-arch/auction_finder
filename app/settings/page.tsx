@@ -1,0 +1,294 @@
+"use client";
+
+import { useState } from "react";
+import { toast } from "sonner";
+
+import { PageHeader } from "@/components/page-header";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
+import { COUNTIES, DATE_RANGES } from "@/lib/constants";
+import { getSources } from "@/lib/data";
+import { useSettings } from "@/lib/settings-context";
+import type { UserSettings } from "@/lib/types";
+import { cn } from "@/lib/utils";
+
+const SECTIONS = [
+  { id: "preferences", label: "Preferences" },
+  { id: "notifications", label: "Notifications" },
+  { id: "sources", label: "Data Sources" },
+  { id: "system", label: "System" },
+  { id: "account", label: "Account" },
+] as const;
+
+type Section = (typeof SECTIONS)[number]["id"];
+
+function SettingRow({
+  label,
+  description,
+  children,
+}: {
+  label: string;
+  description?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="flex flex-col gap-3 border-b border-slate-100 py-4 last:border-0 sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <p className="text-sm font-medium text-slate-900">{label}</p>
+        {description ? (
+          <p className="mt-0.5 text-sm text-slate-500">{description}</p>
+        ) : null}
+      </div>
+      <div className="sm:w-56">{children}</div>
+    </div>
+  );
+}
+
+export default function SettingsPage() {
+  const { settings, saveSettings } = useSettings();
+  const [draft, setDraft] = useState<UserSettings | null>(null);
+  const [section, setSection] = useState<Section>("preferences");
+  const sources = getSources();
+  const current = draft ?? settings;
+
+  function patch(update: Partial<UserSettings>) {
+    setDraft({ ...current, ...update });
+  }
+
+  function save() {
+    saveSettings(current);
+    setDraft(null);
+    toast.success("Preferences saved");
+  }
+
+  return (
+    <div className="mx-auto max-w-[1100px]">
+      <PageHeader
+        title="Settings"
+        description="Defaults for search, alerts, and data sources."
+      />
+
+      <div className="grid gap-6 lg:grid-cols-[13rem_1fr]">
+        <nav className="flex gap-1 overflow-x-auto lg:flex-col">
+          {SECTIONS.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setSection(item.id)}
+              className={cn(
+                "rounded-lg px-3 py-2 text-left text-sm font-medium transition-colors",
+                section === item.id
+                  ? "bg-blue-50 text-blue-700"
+                  : "text-slate-600 hover:bg-slate-100"
+              )}
+            >
+              {item.label}
+            </button>
+          ))}
+        </nav>
+
+        {section === "preferences" ? (
+          <Card className="border border-slate-200 bg-white shadow-sm ring-0">
+            <CardHeader className="border-b">
+              <CardTitle className="text-sm font-semibold">Preferences</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <SettingRow
+                label="Default county"
+                description="Used for Near Me and new searches."
+              >
+                <Select
+                  value={current.defaultCounty}
+                  onValueChange={(value) => {
+                    if (value) patch({ defaultCounty: value });
+                  }}
+                >
+                  <SelectTrigger className="w-full">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {COUNTIES.map((county) => (
+                      <SelectItem key={county} value={county}>
+                        {county}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </SettingRow>
+              <SettingRow
+                label="Search radius"
+                description="Distance from your default county seat."
+              >
+                <Select
+                  value={current.searchRadius}
+                  onValueChange={(value) => {
+                    if (value) patch({ searchRadius: value });
+                  }}
+                >
+                  <SelectTrigger className="w-full">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="10">10 miles</SelectItem>
+                    <SelectItem value="25">25 miles</SelectItem>
+                    <SelectItem value="50">50 miles</SelectItem>
+                    <SelectItem value="100">100 miles</SelectItem>
+                  </SelectContent>
+                </Select>
+              </SettingRow>
+              <SettingRow
+                label="Default auction date range"
+                description="Applied when opening Auctions and Map."
+              >
+                <Select
+                  value={current.dateRange}
+                  onValueChange={(value) => {
+                    if (value) patch({ dateRange: value });
+                  }}
+                >
+                  <SelectTrigger className="w-full">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {DATE_RANGES.map((range) => (
+                      <SelectItem key={range.value} value={range.value}>
+                        {range.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </SettingRow>
+              <SettingRow
+                label="Show only online auctions"
+                description="Hide courthouse and sheriff sales."
+              >
+                <Switch
+                  checked={current.onlineOnly}
+                  onCheckedChange={(checked) => patch({ onlineOnly: checked })}
+                />
+              </SettingRow>
+              <SettingRow
+                label="Auto refresh data"
+                description="Reload listing status in the background."
+              >
+                <Switch
+                  checked={current.autoRefresh}
+                  onCheckedChange={(checked) => patch({ autoRefresh: checked })}
+                />
+              </SettingRow>
+              <div className="pt-4">
+                <Button onClick={save}>Save Preferences</Button>
+              </div>
+            </CardContent>
+          </Card>
+        ) : null}
+
+        {section === "notifications" ? (
+          <Card className="border border-slate-200 bg-white shadow-sm ring-0">
+            <CardHeader className="border-b">
+              <CardTitle className="text-sm font-semibold">Notifications</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <SettingRow
+                label="Email notifications"
+                description="Digest of new auctions matching your defaults."
+              >
+                <Switch
+                  checked={current.emailNotifications}
+                  onCheckedChange={(checked) =>
+                    patch({ emailNotifications: checked })
+                  }
+                />
+              </SettingRow>
+              <SettingRow
+                label="Watchlist alerts"
+                description="Notify when a watched auction changes date or bid."
+              >
+                <Switch
+                  checked={current.watchlistAlerts}
+                  onCheckedChange={(checked) =>
+                    patch({ watchlistAlerts: checked })
+                  }
+                />
+              </SettingRow>
+              <SettingRow
+                label="Status change alerts"
+                description="Sold, cancelled, and postponed updates."
+              >
+                <Switch
+                  checked={current.statusChangeAlerts}
+                  onCheckedChange={(checked) =>
+                    patch({ statusChangeAlerts: checked })
+                  }
+                />
+              </SettingRow>
+              <div className="pt-4">
+                <Button onClick={save}>Save Preferences</Button>
+              </div>
+            </CardContent>
+          </Card>
+        ) : null}
+
+        {section === "sources" ? (
+          <Card className="border border-slate-200 bg-white shadow-sm ring-0">
+            <CardHeader className="border-b">
+              <CardTitle className="text-sm font-semibold">Data Sources</CardTitle>
+            </CardHeader>
+            <CardContent className="divide-y divide-slate-100">
+              {sources.map((source) => (
+                <div
+                  key={source.id}
+                  className="flex items-center justify-between py-3"
+                >
+                  <div>
+                    <p className="text-sm font-medium text-slate-900">
+                      {source.name}
+                    </p>
+                    <p className="text-xs text-slate-500">{source.type}</p>
+                  </div>
+                  <Switch defaultChecked={source.enabled} />
+                </div>
+              ))}
+            </CardContent>
+          </Card>
+        ) : null}
+
+        {section === "system" ? (
+          <Card className="border border-slate-200 bg-white shadow-sm ring-0">
+            <CardHeader className="border-b">
+              <CardTitle className="text-sm font-semibold">System</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3 py-4 text-sm text-slate-600">
+              <p>Environment: personal / local mock data.</p>
+              <p>Last successful source check: 12 minutes ago.</p>
+              <p>Scraping, email delivery, and multi-user accounts are not enabled yet.</p>
+            </CardContent>
+          </Card>
+        ) : null}
+
+        {section === "account" ? (
+          <Card className="border border-slate-200 bg-white shadow-sm ring-0">
+            <CardHeader className="border-b">
+              <CardTitle className="text-sm font-semibold">Account</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3 py-4 text-sm text-slate-600">
+              <p>This build is private and does not include authentication.</p>
+              <p>
+                Watchlist and settings are stored in this browser so the app is
+                ready to swap in a user profile later.
+              </p>
+            </CardContent>
+          </Card>
+        ) : null}
+      </div>
+    </div>
+  );
+}

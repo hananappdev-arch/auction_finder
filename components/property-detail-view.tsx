@@ -1,0 +1,324 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { ExternalLink, FileText } from "lucide-react";
+import { toast } from "sonner";
+
+import { AuctionMap } from "@/components/auction-map";
+import { AuctionTimeline } from "@/components/auction-timeline";
+import { AuctionTypeBadge } from "@/components/auction-type-badge";
+import { FinancialAnalysis } from "@/components/financial-analysis";
+import { PropertyHeader } from "@/components/property-header";
+import { PropertyPhotos } from "@/components/property-photos";
+import { SourceBadge } from "@/components/source-badge";
+import { StatusBadge } from "@/components/status-badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Textarea } from "@/components/ui/textarea";
+import { getSourceById } from "@/lib/data";
+import {
+  formatAuctionDate,
+  formatAuctionTime,
+  formatCurrency,
+  formatNumber,
+  formatRelative,
+  propertyTypeLabel,
+} from "@/lib/format";
+import type { Auction } from "@/lib/types";
+import { useWatchlist } from "@/lib/watchlist-context";
+
+function InfoRow({ label, value }: { label: string; value: React.ReactNode }) {
+  return (
+    <div className="flex items-start justify-between gap-4 py-2.5">
+      <dt className="text-sm text-slate-500">{label}</dt>
+      <dd className="text-right text-sm font-medium text-slate-900">{value}</dd>
+    </div>
+  );
+}
+
+export function PropertyDetailView({ auction }: { auction: Auction }) {
+  const source = getSourceById(auction.sourceId);
+  const { getNotes, setNotes } = useWatchlist();
+  const storedNotes = getNotes(auction.id);
+  const [notes, setLocalNotes] = useState(storedNotes || auction.notes);
+
+  function saveNotes() {
+    setNotes(auction.id, notes);
+    toast.success("Notes saved");
+  }
+
+  return (
+    <div className="mx-auto max-w-[1200px]">
+      <PropertyHeader auction={auction} />
+
+      <div className="grid gap-6 lg:grid-cols-5">
+        <div className="lg:col-span-3">
+          <PropertyPhotos auction={auction} />
+        </div>
+        <Card className="border border-slate-200 bg-white shadow-sm ring-0 lg:col-span-2">
+          <CardHeader className="border-b pb-3">
+            <CardTitle className="text-sm font-semibold">
+              Auction Information
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <dl className="divide-y divide-slate-100">
+              <InfoRow
+                label="Auction Type"
+                value={<AuctionTypeBadge type={auction.auctionType} />}
+              />
+              <InfoRow
+                label="Date"
+                value={formatAuctionDate(auction.auctionDate)}
+              />
+              <InfoRow
+                label="Time"
+                value={formatAuctionTime(auction.auctionDate)}
+              />
+              <InfoRow label="Location" value={auction.location} />
+              <InfoRow
+                label="Starting Bid"
+                value={formatCurrency(auction.startingBid)}
+              />
+              <InfoRow
+                label="Current Bid"
+                value={formatCurrency(auction.currentBid ?? auction.startingBid)}
+              />
+              <InfoRow label="Deposit" value={formatCurrency(auction.deposit)} />
+              <InfoRow
+                label="Status"
+                value={<StatusBadge status={auction.status} />}
+              />
+              <InfoRow
+                label="Source"
+                value={
+                  source ? (
+                    <span className="inline-flex items-center gap-2">
+                      {source.name}
+                      <SourceBadge status={source.status} />
+                    </span>
+                  ) : (
+                    "—"
+                  )
+                }
+              />
+            </dl>
+            <a
+              href={auction.originalNoticeUrl}
+              className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-blue-600 hover:text-blue-700"
+            >
+              View Original Notice
+              <ExternalLink className="size-3.5" />
+            </a>
+          </CardContent>
+        </Card>
+      </div>
+
+      <Tabs defaultValue="overview" className="mt-8">
+        <TabsList variant="line" className="w-full justify-start overflow-x-auto">
+          <TabsTrigger value="overview">Overview</TabsTrigger>
+          <TabsTrigger value="timeline">Timeline</TabsTrigger>
+          <TabsTrigger value="documents">Documents</TabsTrigger>
+          <TabsTrigger value="notes">Notes</TabsTrigger>
+          <TabsTrigger value="analysis">Analysis</TabsTrigger>
+          <TabsTrigger value="history">History</TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="overview" className="mt-6">
+          <div className="grid gap-4 lg:grid-cols-3">
+            <Card className="border border-slate-200 bg-white shadow-sm ring-0">
+              <CardHeader className="border-b pb-3">
+                <CardTitle className="text-sm font-semibold">
+                  Property Information
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <dl className="divide-y divide-slate-100">
+                  <InfoRow
+                    label="Type"
+                    value={propertyTypeLabel(auction.propertyType)}
+                  />
+                  <InfoRow
+                    label="Beds / Baths"
+                    value={
+                      auction.beds
+                        ? `${auction.beds} / ${auction.baths}`
+                        : "—"
+                    }
+                  />
+                  <InfoRow
+                    label="Square Feet"
+                    value={auction.sqft ? formatNumber(auction.sqft) : "—"}
+                  />
+                  <InfoRow label="Lot Size" value={auction.lotSize} />
+                  <InfoRow
+                    label="Year Built"
+                    value={auction.yearBuilt || "—"}
+                  />
+                  <InfoRow label="Zoning" value={auction.zoning} />
+                  <InfoRow label="Parcel ID" value={auction.parcelId} />
+                  <InfoRow label="Occupancy" value={auction.occupancy} />
+                  <InfoRow label="Condition" value={auction.condition} />
+                </dl>
+              </CardContent>
+            </Card>
+
+            <FinancialAnalysis data={auction.financial} />
+
+            <Card className="border border-slate-200 bg-white shadow-sm ring-0">
+              <CardHeader className="border-b pb-3">
+                <CardTitle className="text-sm font-semibold">
+                  Source Information
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <dl className="divide-y divide-slate-100">
+                  <InfoRow label="Source" value={source?.name ?? "—"} />
+                  <InfoRow
+                    label="Type"
+                    value={source ? <SourceBadge type={source.type} /> : "—"}
+                  />
+                  <InfoRow
+                    label="Status"
+                    value={
+                      source ? <SourceBadge status={source.status} /> : "—"
+                    }
+                  />
+                  <InfoRow
+                    label="Last check"
+                    value={source ? formatRelative(source.lastCheck) : "—"}
+                  />
+                  <InfoRow
+                    label="Last verified"
+                    value={formatRelative(auction.lastVerified)}
+                  />
+                </dl>
+                {source ? (
+                  <Link
+                    href="/sources"
+                    className="mt-4 inline-flex text-sm font-medium text-blue-600 hover:text-blue-700"
+                  >
+                    Manage sources
+                  </Link>
+                ) : null}
+              </CardContent>
+            </Card>
+          </div>
+
+          <Card className="mt-4 overflow-hidden border border-slate-200 bg-white shadow-sm ring-0">
+            <CardHeader className="border-b py-3">
+              <CardTitle className="text-sm font-semibold">Map</CardTitle>
+            </CardHeader>
+            <AuctionMap auctions={[auction]} className="h-72" />
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="timeline" className="mt-6">
+          <Card className="border border-slate-200 bg-white p-6 shadow-sm ring-0">
+            <AuctionTimeline events={auction.timeline} />
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="documents" className="mt-6">
+          <Card className="border border-slate-200 bg-white shadow-sm ring-0">
+            <CardContent className="divide-y divide-slate-100 p-0">
+              {auction.documents.map((doc) => (
+                <div
+                  key={doc.name}
+                  className="flex items-center justify-between gap-4 px-5 py-3"
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="flex size-9 items-center justify-center rounded-lg bg-slate-100 text-slate-500">
+                      <FileText className="size-4" />
+                    </span>
+                    <div>
+                      <p className="text-sm font-medium text-slate-900">
+                        {doc.name}
+                      </p>
+                      <p className="text-xs text-slate-500">
+                        {doc.type} · {formatAuctionDate(doc.date)}
+                      </p>
+                    </div>
+                  </div>
+                  <Button variant="outline" size="sm" disabled>
+                    Preview
+                  </Button>
+                </div>
+              ))}
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="notes" className="mt-6">
+          <Card className="border border-slate-200 bg-white shadow-sm ring-0">
+            <CardHeader className="border-b pb-3">
+              <CardTitle className="text-sm font-semibold">
+                Research notes
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3 pt-4">
+              <Textarea
+                value={notes}
+                onChange={(event) => setLocalNotes(event.target.value)}
+                placeholder="Add notes about condition, title risk, comps, or bid strategy…"
+                className="min-h-40 bg-white"
+              />
+              <Button onClick={saveNotes}>Save notes</Button>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="analysis" className="mt-6">
+          <div className="grid gap-4 lg:grid-cols-2">
+            <FinancialAnalysis data={auction.financial} />
+            <Card className="border border-slate-200 bg-white shadow-sm ring-0">
+              <CardHeader className="border-b pb-3">
+                <CardTitle className="text-sm font-semibold">
+                  Bid framing
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3 pt-4 text-sm text-slate-600">
+                <p>
+                  Market value is modeled at{" "}
+                  <span className="font-medium text-slate-900">
+                    {formatCurrency(auction.financial.marketValue)}
+                  </span>
+                  . A conservative max bid of{" "}
+                  <span className="font-medium text-slate-900">
+                    {formatCurrency(auction.financial.maxBid)}
+                  </span>{" "}
+                  leaves room for renovation and closing costs.
+                </p>
+                <p>
+                  Estimated profit assumes you bid no higher than the max bid and
+                  complete the modeled rehab. Confirm occupancy, title, and
+                  municipal liens before bidding.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        </TabsContent>
+
+        <TabsContent value="history" className="mt-6">
+          <Card className="border border-slate-200 bg-white p-6 shadow-sm ring-0">
+            <ol className="space-y-4">
+              {auction.history.map((event) => (
+                <li key={`${event.date}-${event.label}`}>
+                  <p className="text-sm font-medium text-slate-900">
+                    {event.label}
+                  </p>
+                  <p className="text-xs text-slate-500">
+                    {formatRelative(event.date)}
+                  </p>
+                  <p className="mt-1 text-sm text-slate-600">{event.detail}</p>
+                </li>
+              ))}
+            </ol>
+          </Card>
+        </TabsContent>
+      </Tabs>
+    </div>
+  );
+}
