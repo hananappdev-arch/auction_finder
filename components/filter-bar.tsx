@@ -15,13 +15,12 @@ import {
 } from "@/components/ui/select";
 import {
   AUCTION_TYPES,
-  CITIES,
-  COUNTIES,
   DATE_RANGES,
   PRICE_RANGES,
   PROPERTY_TYPES,
   SORT_OPTIONS,
 } from "@/lib/constants";
+import { CITIES, COUNTIES } from "@/lib/data";
 import {
   countActiveFilters,
   filtersFromSearchParams,

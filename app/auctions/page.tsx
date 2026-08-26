@@ -20,7 +20,7 @@ function AuctionsContent() {
     <div className="mx-auto max-w-[1100px] space-y-6">
       <PageHeader
         title="Auctions"
-        description="Search North Carolina foreclosure, tax, sheriff, and estate sales."
+        description="Public trustee and county calendars for North Carolina. Filter Guilford to see Brock & Scott, Hutchens, and Anchor Trustee sales — not a guessed inventory."
       />
       <FilterBar />
       <p className="text-sm text-slate-500">

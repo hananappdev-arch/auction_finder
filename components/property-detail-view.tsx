@@ -87,7 +87,14 @@ export function PropertyDetailView({ auction }: { auction: Auction }) {
                 label="Current Bid"
                 value={formatCurrency(auction.currentBid ?? auction.startingBid)}
               />
-              <InfoRow label="Deposit" value={formatCurrency(auction.deposit)} />
+              <InfoRow
+                label="Deposit (typical)"
+                value={
+                  auction.startingBid
+                    ? formatCurrency(auction.deposit)
+                    : "5% of bid or $750, whichever is greater"
+                }
+              />
               <InfoRow
                 label="Status"
                 value={<StatusBadge status={auction.status} />}
@@ -108,6 +115,8 @@ export function PropertyDetailView({ auction }: { auction: Auction }) {
             </dl>
             <a
               href={auction.originalNoticeUrl}
+              target="_blank"
+              rel="noreferrer"
               className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-blue-600 hover:text-blue-700"
             >
               View Original Notice
@@ -163,7 +172,13 @@ export function PropertyDetailView({ auction }: { auction: Auction }) {
                     value={auction.yearBuilt || "—"}
                   />
                   <InfoRow label="Zoning" value={auction.zoning} />
-                  <InfoRow label="Parcel ID" value={auction.parcelId} />
+                  <InfoRow label="Parcel / SP #" value={auction.parcelId} />
+                  {auction.caseNumber ? (
+                    <InfoRow label="Case #" value={auction.caseNumber} />
+                  ) : null}
+                  {auction.bookPage && auction.bookPage !== "Not published" ? (
+                    <InfoRow label="Deed of trust" value={auction.bookPage} />
+                  ) : null}
                   <InfoRow label="Occupancy" value={auction.occupancy} />
                   <InfoRow label="Condition" value={auction.condition} />
                 </dl>
@@ -195,6 +210,21 @@ export function PropertyDetailView({ auction }: { auction: Auction }) {
                     label="Last check"
                     value={source ? formatRelative(source.lastCheck) : "—"}
                   />
+                  {source?.url ? (
+                    <InfoRow
+                      label="Source URL"
+                      value={
+                        <a
+                          href={source.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="text-blue-600 hover:text-blue-700"
+                        >
+                          Open calendar
+                        </a>
+                      }
+                    />
+                  ) : null}
                   <InfoRow
                     label="Last verified"
                     value={formatRelative(auction.lastVerified)}

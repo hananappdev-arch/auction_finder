@@ -71,6 +71,7 @@ export function filterAuctions(
     }
     if (filters.price !== "all") {
       const bid = auction.startingBid;
+      if (!bid) return false;
       if (filters.price === "0-100" && bid >= 100000) return false;
       if (filters.price === "100-250" && (bid < 100000 || bid >= 250000)) {
         return false;

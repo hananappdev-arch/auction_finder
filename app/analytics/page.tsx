@@ -65,7 +65,7 @@ export default function AnalyticsPage() {
           icon={<BadgeCheck className="size-4" />}
         />
         <KpiCard
-          label="Avg. Starting Bid"
+          label="Avg. published bid"
           value={formatCurrency(data.avgBid, true)}
           icon={<CircleDollarSign className="size-4" />}
         />
@@ -80,7 +80,9 @@ export default function AnalyticsPage() {
         <Card className="border border-slate-200 bg-white shadow-sm ring-0 lg:col-span-3">
           <CardHeader>
             <CardTitle className="text-sm font-semibold">Auction Trends</CardTitle>
-            <CardDescription>Listings and sales by month, 2026</CardDescription>
+            <CardDescription>
+              Scheduled sale dates in the current public snapshot — not historical sold volume
+            </CardDescription>
           </CardHeader>
           <CardContent>
             <ChartContainer config={trendConfig} className="aspect-auto h-[280px] w-full">

@@ -90,6 +90,9 @@ export interface Auction {
   originalNoticeUrl: string;
   occupancy: string;
   condition: string;
+  caseNumber?: string;
+  spNumber?: string;
+  bookPage?: string;
 }
 
 export interface DataSource {
@@ -102,6 +105,7 @@ export interface DataSource {
   errors: number;
   url: string;
   enabled: boolean;
+  notes?: string;
 }
 
 export interface AuctionFilters {

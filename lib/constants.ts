@@ -3,9 +3,9 @@ import type { AuctionFilters, UserSettings } from "@/lib/types";
 export const APP_NAME = "NC Auction Finder";
 
 export const COUNTIES = [
+  "Guilford",
   "Wake",
   "Mecklenburg",
-  "Guilford",
   "Durham",
   "Forsyth",
   "Buncombe",
@@ -18,20 +18,18 @@ export const COUNTIES = [
 ] as const;
 
 export const CITIES = [
+  "Greensboro",
+  "High Point",
+  "Jamestown",
+  "Gibsonville",
   "Raleigh",
   "Charlotte",
-  "Greensboro",
   "Durham",
   "Winston-Salem",
   "Asheville",
   "Wilmington",
   "Fayetteville",
-  "Greenville",
-  "Chapel Hill",
   "Cary",
-  "High Point",
-  "Concord",
-  "Gastonia",
 ] as const;
 
 export const AUCTION_TYPES = [
@@ -87,7 +85,7 @@ export const DEFAULT_FILTERS: AuctionFilters = {
 };
 
 export const DEFAULT_SETTINGS: UserSettings = {
-  defaultCounty: "Wake",
+  defaultCounty: "Guilford",
   searchRadius: "25",
   dateRange: "next-30",
   onlineOnly: false,
@@ -97,4 +95,11 @@ export const DEFAULT_SETTINGS: UserSettings = {
   statusChangeAlerts: true,
 };
 
-export const NEAR_ME_COUNTIES = ["Wake", "Durham", "Orange"];
+export const NEAR_ME_COUNTIES = [
+  "Guilford",
+  "Forsyth",
+  "Randolph",
+  "Alamance",
+  "Rockingham",
+  "Davidson",
+];

@@ -23,6 +23,7 @@ import {
   getRecentlyAdded,
   getRecentlyUpdated,
   getUpcomingAuctions,
+  DATASET_AS_OF,
 } from "@/lib/data";
 import { formatCurrency, formatRelative } from "@/lib/format";
 import { useWatchlist } from "@/lib/watchlist-context";
@@ -40,45 +41,39 @@ export function DashboardView() {
     <div className="mx-auto max-w-[1400px] space-y-6">
       <PageHeader
         title="Dashboard"
-        description="North Carolina auction activity at a glance."
+        description={`Public NC foreclosure calendars as of ${DATASET_AS_OF}. Guilford listings come from Brock & Scott, Hutchens, and Anchor Trustee — not invented inventory.`}
       />
 
       <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-6">
         <KpiCard
           label="Upcoming Auctions"
           value={String(metrics.upcoming)}
-          delta={metrics.upcomingDelta}
           icon={<Gavel className="size-4" />}
         />
         <KpiCard
           label="This Week"
           value={String(metrics.thisWeek)}
-          delta={metrics.thisWeekDelta}
           icon={<CalendarDays className="size-4" />}
         />
         <KpiCard
           label="Watched"
           value={String(metrics.watched)}
-          delta={metrics.watchedDelta}
           icon={<Star className="size-4" />}
         />
         <KpiCard
           label="New Auctions"
           value={String(metrics.newAuctions)}
-          delta={metrics.newDelta}
           deltaLabel="this week"
           icon={<Sparkles className="size-4" />}
         />
         <KpiCard
           label="Auctions Near Me"
           value={String(metrics.nearMe)}
-          delta={metrics.nearMeDelta}
           icon={<MapPin className="size-4" />}
         />
         <KpiCard
-          label="Est. Opportunity"
+          label="Published opening bids"
           value={formatCurrency(metrics.opportunity, true)}
-          delta={metrics.opportunityDelta}
           icon={<TrendingUp className="size-4" />}
         />
       </section>

@@ -18,6 +18,8 @@ export function FinancialAnalysis({
 }: {
   data: FinancialAnalysisType;
 }) {
+  const unpublished = data.marketValue === 0;
+
   return (
     <Card className="border border-slate-200 bg-white shadow-sm ring-0">
       <CardHeader className="border-b pb-3">
@@ -26,6 +28,13 @@ export function FinancialAnalysis({
         </CardTitle>
       </CardHeader>
       <CardContent className="pt-2">
+        {unpublished ? (
+          <p className="py-3 text-sm text-slate-500">
+            Trustee calendars do not publish market value, rehab, or equity
+            estimates. Use the opening bid (when posted) and run your own
+            numbers from the county tax card and a walkthrough.
+          </p>
+        ) : null}
         <dl className="divide-y divide-slate-100">
           {ROWS.map((row) => (
             <div
@@ -36,14 +45,16 @@ export function FinancialAnalysis({
               <dd
                 className={cn(
                   "text-sm font-medium",
-                  row.emphasize
-                    ? data[row.key] >= 0
-                      ? "text-emerald-600"
-                      : "text-red-600"
-                    : "text-slate-900"
+                  unpublished
+                    ? "text-slate-400"
+                    : row.emphasize
+                      ? data[row.key] >= 0
+                        ? "text-emerald-600"
+                        : "text-red-600"
+                      : "text-slate-900"
                 )}
               >
-                {formatCurrency(data[row.key])}
+                {unpublished ? "Not published" : formatCurrency(data[row.key])}
               </dd>
             </div>
           ))}

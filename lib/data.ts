@@ -1,15 +1,16 @@
 import {
   addDays,
   endOfWeek,
+  format,
   isAfter,
   isBefore,
   isWithinInterval,
   parseISO,
   startOfWeek,
   subDays,
-  subHours,
 } from "date-fns";
 
+import catalog from "@/data/sales.json";
 import { NEAR_ME_COUNTIES } from "@/lib/constants";
 import type {
   Auction,
@@ -20,956 +21,150 @@ import type {
   TimelineEvent,
 } from "@/lib/types";
 
-const NOW = new Date("2026-08-26T16:00:00-04:00");
+export const NOW = new Date(catalog.generatedAt);
+export const DATASET_AS_OF = catalog.asOf;
 
-function iso(daysFromNow: number, hour = 10): string {
-  const d = addDays(NOW, daysFromNow);
-  d.setHours(hour, 0, 0, 0);
-  return d.toISOString();
+interface RawListing {
+  id: string;
+  address: string;
+  city: string;
+  county: string;
+  zip: string;
+  lat: number;
+  lng: number;
+  auctionType: Auction["auctionType"];
+  status: Auction["status"];
+  auctionDate: string;
+  startingBid: number;
+  deposit: number;
+  location: string;
+  propertyType: Auction["propertyType"];
+  beds: number;
+  baths: number;
+  sqft: number;
+  lotSize: string;
+  yearBuilt: number;
+  zoning: string;
+  parcelId: string;
+  caseNumber?: string;
+  spNumber?: string;
+  bookPage?: string;
+  photos: string[];
+  sourceId: string;
+  notes: string;
+  occupancy: string;
+  condition: string;
+  originalNoticeUrl: string;
+  watched: boolean;
 }
 
-function hoursAgo(hours: number): string {
-  return subHours(NOW, hours).toISOString();
+interface RawSource {
+  id: string;
+  name: string;
+  type: DataSource["type"];
+  status: DataSource["status"];
+  url: string;
+  enabled: boolean;
+  errors: number;
+  listings: number;
+  notes?: string;
 }
 
-function daysAgo(days: number): string {
-  return subDays(NOW, days).toISOString();
-}
-
-function financial(
-  marketValue: number,
-  startingBid: number,
-  renovation: number
-): FinancialAnalysis {
-  const closingCosts = Math.round(marketValue * 0.025);
-  const maxBid = Math.max(
-    startingBid,
-    Math.round(marketValue * 0.7 - renovation)
-  );
-  const totalInvestment = maxBid + renovation + closingCosts;
-  const estimatedEquity = marketValue - maxBid;
-  const estimatedProfit = marketValue - totalInvestment;
+function unpublishedFinancial(startingBid: number): FinancialAnalysis {
   return {
-    marketValue,
-    maxBid,
-    renovation,
-    closingCosts,
-    totalInvestment,
-    estimatedEquity,
-    estimatedProfit,
+    marketValue: 0,
+    maxBid: startingBid,
+    renovation: 0,
+    closingCosts: 0,
+    totalInvestment: startingBid,
+    estimatedEquity: 0,
+    estimatedProfit: 0,
   };
 }
 
-function timeline(auctionDate: string, type: string): TimelineEvent[] {
+function timeline(auctionDate: string, sourceName: string): TimelineEvent[] {
   const d = parseISO(auctionDate);
   return [
     {
-      date: subDays(d, 48).toISOString(),
-      title: "Notice of sale published",
-      description: `${type} notice filed and published in the county legal organ.`,
-    },
-    {
-      date: subDays(d, 32).toISOString(),
-      title: "Posted at courthouse",
-      description: "Physical posting completed at the county courthouse bulletin.",
-    },
-    {
-      date: subDays(d, 14).toISOString(),
-      title: "Opening bid confirmed",
-      description: "Trustee or sheriff confirmed the opening bid and deposit terms.",
+      date: subDays(d, 21).toISOString(),
+      title: "Notice of sale",
+      description: `Substitute trustee or commissioner published a foreclosure sale notice (${sourceName}).`,
     },
     {
       date: auctionDate,
       title: "Scheduled auction",
-      description: "Auction is currently on the calendar. Watch for postponements.",
+      description:
+        "Confirm time and opening bid with the trustee the morning of sale. NC sales are subject to a 10-day upset bid period.",
     },
   ];
 }
 
-function documents(listedAt: string): AuctionDocument[] {
-  return [
-    { name: "Notice of Sale", type: "PDF", date: listedAt },
-    { name: "County Property Card", type: "PDF", date: listedAt },
-    { name: "Tax Record", type: "PDF", date: listedAt },
-    { name: "Opening Bid Worksheet", type: "XLSX", date: listedAt },
+function documents(listedAt: string, url: string, sp?: string): AuctionDocument[] {
+  const docs: AuctionDocument[] = [
+    { name: "Trustee sale listing", type: "HTML", date: listedAt },
   ];
+  if (sp) {
+    docs.push({ name: `Special proceeding ${sp}`, type: "Case", date: listedAt });
+  }
+  if (url) {
+    docs.push({ name: "Original source", type: "URL", date: listedAt });
+  }
+  return docs;
 }
 
-function history(listedAt: string, startingBid: number): HistoryEvent[] {
+function history(listedAt: string, sourceName: string, bid: number): HistoryEvent[] {
+  const bidText =
+    bid > 0
+      ? `published opening bid ${bid.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 })}`
+      : "no published opening bid (often posted the morning of sale)";
   return [
     {
       date: listedAt,
-      label: "Listing created",
-      detail: `Source ingested this auction with a starting bid of ${startingBid.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 })}.`,
-    },
-    {
-      date: hoursAgo(18),
-      label: "Record verified",
-      detail: "Bid, date, and courthouse location matched the original notice.",
+      label: "Ingested from public calendar",
+      detail: `${sourceName} — ${bidText}.`,
     },
   ];
 }
 
-export const sources: DataSource[] = [
-  {
-    id: "src-wake",
-    name: "Wake County Clerk of Court",
-    type: "County",
-    status: "active",
-    lastCheck: hoursAgo(0.4),
-    listings: 22,
-    errors: 0,
-    url: "https://www.nccourts.gov",
-    enabled: true,
-  },
-  {
-    id: "src-meck",
-    name: "Mecklenburg County",
-    type: "County",
-    status: "active",
-    lastCheck: hoursAgo(1.2),
-    listings: 18,
-    errors: 0,
-    url: "https://www.nccourts.gov",
-    enabled: true,
-  },
-  {
-    id: "src-guilford",
-    name: "Guilford County",
-    type: "County",
-    status: "active",
-    lastCheck: hoursAgo(2),
-    listings: 14,
-    errors: 1,
-    url: "https://www.nccourts.gov",
-    enabled: true,
-  },
-  {
-    id: "src-nc-judicial",
-    name: "NC Judicial Branch",
-    type: "Government",
-    status: "active",
-    lastCheck: hoursAgo(0.8),
-    listings: 41,
-    errors: 0,
-    url: "https://www.nccourts.gov",
-    enabled: true,
-  },
-  {
-    id: "src-abc",
-    name: "ABC Auction Company",
-    type: "Auction Company",
-    status: "active",
-    lastCheck: hoursAgo(3),
-    listings: 9,
-    errors: 0,
-    url: "https://www.nccourts.gov",
-    enabled: true,
-  },
-  {
-    id: "src-durham-tax",
-    name: "Durham County Tax",
-    type: "County",
-    status: "manual",
-    lastCheck: hoursAgo(26),
-    listings: 6,
-    errors: 0,
-    url: "https://www.nccourts.gov",
-    enabled: true,
-  },
-  {
-    id: "src-newhanover",
-    name: "New Hanover Sheriff",
-    type: "Government",
-    status: "active",
-    lastCheck: hoursAgo(4),
-    listings: 7,
-    errors: 0,
-    url: "https://www.nccourts.gov",
-    enabled: true,
-  },
-  {
-    id: "src-buncombe",
-    name: "Buncombe County",
-    type: "County",
-    status: "error",
-    lastCheck: hoursAgo(9),
-    listings: 5,
-    errors: 3,
-    url: "https://www.nccourts.gov",
-    enabled: false,
-  },
-];
+export const sources: DataSource[] = (catalog.sources as RawSource[]).map(
+  (source) => ({
+    ...source,
+    lastCheck: catalog.generatedAt,
+  })
+);
 
-const auctionsSeed: Auction[] = [
-  {
-    id: "auc-1001",
-    address: "1842 Oberlin Rd",
-    city: "Raleigh",
-    county: "Wake",
-    zip: "27608",
-    lat: 35.8032,
-    lng: -78.6451,
-    auctionType: "foreclosure",
-    status: "upcoming",
-    auctionDate: iso(2, 10),
-    startingBid: 285000,
-    currentBid: 285000,
-    deposit: 10000,
-    location: "Wake County Courthouse, 316 Fayetteville St, Raleigh, NC",
-    propertyType: "single_family",
-    beds: 3,
-    baths: 2,
-    sqft: 1840,
-    lotSize: "0.28 acre",
-    yearBuilt: 1948,
-    zoning: "R-4",
-    parcelId: "1703-12-4567",
-    photos: [],
-    lastVerified: hoursAgo(3),
-    lastUpdated: hoursAgo(3),
-    listedAt: daysAgo(6),
-    sourceId: "src-wake",
-    watched: true,
-    notes: "Strong rental demand near Five Points. Confirm HVAC age before bidding.",
-    financial: financial(410000, 285000, 38000),
-    occupancy: "Vacant",
-    condition: "Needs cosmetic work",
-    originalNoticeUrl: "#",
-    timeline: [],
-    documents: [],
-    history: [],
-  },
-  {
-    id: "auc-1002",
-    address: "512 S Tryon St, Unit 408",
-    city: "Charlotte",
-    county: "Mecklenburg",
-    zip: "28202",
-    lat: 35.2231,
-    lng: -80.8452,
-    auctionType: "online",
-    status: "active",
-    auctionDate: iso(0, 14),
-    startingBid: 195000,
-    currentBid: 211500,
-    deposit: 5000,
-    location: "Online — ABC Auction Company",
-    propertyType: "condo",
-    beds: 2,
-    baths: 2,
-    sqft: 1120,
-    lotSize: "N/A",
-    yearBuilt: 2006,
-    zoning: "UMUD",
-    parcelId: "125-078-09",
-    photos: [],
-    lastVerified: hoursAgo(1),
-    lastUpdated: hoursAgo(1),
-    listedAt: daysAgo(4),
-    sourceId: "src-abc",
-    watched: true,
-    notes: "HOA ~$340/mo. Check special assessments.",
-    financial: financial(275000, 195000, 18000),
-    occupancy: "Tenant occupied",
-    condition: "Good",
-    originalNoticeUrl: "#",
-    timeline: [],
-    documents: [],
-    history: [],
-  },
-  {
-    id: "auc-1003",
-    address: "908 Battleground Ave",
-    city: "Greensboro",
-    county: "Guilford",
-    zip: "27401",
-    lat: 36.0834,
-    lng: -79.7902,
-    auctionType: "sheriff_sale",
-    status: "upcoming",
-    auctionDate: iso(5, 11),
-    startingBid: 142000,
-    currentBid: 142000,
-    deposit: 7500,
-    location: "Guilford County Courthouse, 201 S Eugene St, Greensboro, NC",
-    propertyType: "single_family",
-    beds: 3,
-    baths: 1.5,
-    sqft: 1560,
-    lotSize: "0.21 acre",
-    yearBuilt: 1956,
-    zoning: "RS-9",
-    parcelId: "0078-12-334",
-    photos: [],
-    lastVerified: hoursAgo(6),
-    lastUpdated: hoursAgo(6),
-    listedAt: daysAgo(8),
-    sourceId: "src-guilford",
-    watched: false,
-    notes: "",
-    financial: financial(215000, 142000, 32000),
-    occupancy: "Vacant",
-    condition: "Deferred maintenance",
-    originalNoticeUrl: "#",
-    timeline: [],
-    documents: [],
-    history: [],
-  },
-  {
-    id: "auc-1004",
-    address: "2217 W Club Blvd",
-    city: "Durham",
-    county: "Durham",
-    zip: "27705",
-    lat: 36.0168,
-    lng: -78.9341,
-    auctionType: "tax_sale",
-    status: "upcoming",
-    auctionDate: iso(9, 10),
-    startingBid: 64000,
-    currentBid: 64000,
-    deposit: 2500,
-    location: "Durham County Tax Office, 200 E Main St, Durham, NC",
-    propertyType: "single_family",
-    beds: 2,
-    baths: 1,
-    sqft: 980,
-    lotSize: "0.17 acre",
-    yearBuilt: 1932,
-    zoning: "RU-5",
-    parcelId: "0830-15-221",
-    photos: [],
-    lastVerified: hoursAgo(12),
-    lastUpdated: hoursAgo(8),
-    listedAt: daysAgo(2),
-    sourceId: "src-durham-tax",
-    watched: true,
-    notes: "Tax sale — confirm redemption period and outstanding municipal liens.",
-    financial: financial(195000, 64000, 55000),
-    occupancy: "Unknown",
-    condition: "Needs renovation",
-    originalNoticeUrl: "#",
-    timeline: [],
-    documents: [],
-    history: [],
-  },
-  {
-    id: "auc-1005",
-    address: "77 Patton Ave",
-    city: "Asheville",
-    county: "Buncombe",
-    zip: "28801",
-    lat: 35.5956,
-    lng: -82.5518,
-    auctionType: "estate_sale",
-    status: "upcoming",
-    auctionDate: iso(12, 13),
-    startingBid: 410000,
-    currentBid: 410000,
-    deposit: 15000,
-    location: "Buncombe County Courthouse, 60 Court Plaza, Asheville, NC",
-    propertyType: "single_family",
-    beds: 4,
-    baths: 3,
-    sqft: 2480,
-    lotSize: "0.41 acre",
-    yearBuilt: 1924,
-    zoning: "RS8",
-    parcelId: "9648-12-009",
-    photos: [],
-    lastVerified: hoursAgo(20),
-    lastUpdated: hoursAgo(20),
-    listedAt: daysAgo(5),
-    sourceId: "src-buncombe",
-    watched: false,
-    notes: "",
-    financial: financial(625000, 410000, 48000),
-    occupancy: "Vacant",
-    condition: "Original interiors",
-    originalNoticeUrl: "#",
-    timeline: [],
-    documents: [],
-    history: [],
-  },
-  {
-    id: "auc-1006",
-    address: "3306 Wrightsville Ave",
-    city: "Wilmington",
-    county: "New Hanover",
-    zip: "28403",
-    lat: 34.2251,
-    lng: -77.9014,
-    auctionType: "foreclosure",
-    status: "upcoming",
-    auctionDate: iso(1, 10),
-    startingBid: 318000,
-    currentBid: 318000,
-    deposit: 10000,
-    location: "New Hanover County Courthouse, 316 Princess St, Wilmington, NC",
-    propertyType: "single_family",
-    beds: 3,
-    baths: 2.5,
-    sqft: 2010,
-    lotSize: "0.24 acre",
-    yearBuilt: 1998,
-    zoning: "R-15",
-    parcelId: "R05512-007",
-    photos: [],
-    lastVerified: hoursAgo(5),
-    lastUpdated: hoursAgo(2),
-    listedAt: daysAgo(1),
-    sourceId: "src-newhanover",
-    watched: false,
-    notes: "",
-    financial: financial(445000, 318000, 22000),
-    occupancy: "Owner occupied",
-    condition: "Average",
-    originalNoticeUrl: "#",
-    timeline: [],
-    documents: [],
-    history: [],
-  },
-  {
-    id: "auc-1007",
-    address: "1408 Brookstown Ave",
-    city: "Winston-Salem",
-    county: "Forsyth",
-    zip: "27101",
-    lat: 36.0931,
-    lng: -80.2564,
-    auctionType: "courthouse",
-    status: "upcoming",
-    auctionDate: iso(16, 10),
-    startingBid: 89000,
-    currentBid: 89000,
-    deposit: 5000,
-    location: "Forsyth County Hall of Justice, 200 N Main St, Winston-Salem, NC",
-    propertyType: "single_family",
-    beds: 3,
-    baths: 1,
-    sqft: 1320,
-    lotSize: "0.19 acre",
-    yearBuilt: 1928,
-    zoning: "RS9",
-    parcelId: "6835-24-118",
-    photos: [],
-    lastVerified: hoursAgo(7),
-    lastUpdated: hoursAgo(7),
-    listedAt: daysAgo(9),
-    sourceId: "src-nc-judicial",
-    watched: false,
-    notes: "",
-    financial: financial(165000, 89000, 41000),
-    occupancy: "Vacant",
-    condition: "Needs renovation",
-    originalNoticeUrl: "#",
-    timeline: [],
-    documents: [],
-    history: [],
-  },
-  {
-    id: "auc-1008",
-    address: "26 Market St",
-    city: "Chapel Hill",
-    county: "Orange",
-    zip: "27516",
-    lat: 35.9135,
-    lng: -79.0572,
-    auctionType: "foreclosure",
-    status: "upcoming",
-    auctionDate: iso(7, 11),
-    startingBid: 365000,
-    currentBid: 365000,
-    deposit: 12000,
-    location: "Orange County Courthouse, 106 E Margaret Ln, Hillsborough, NC",
-    propertyType: "townhouse",
-    beds: 3,
-    baths: 2.5,
-    sqft: 1680,
-    lotSize: "0.06 acre",
-    yearBuilt: 2004,
-    zoning: "R-3",
-    parcelId: "9871-03-442",
-    photos: [],
-    lastVerified: hoursAgo(4),
-    lastUpdated: hoursAgo(4),
-    listedAt: daysAgo(3),
-    sourceId: "src-wake",
-    watched: true,
-    notes: "Walkable to campus. Student rental comps are strong.",
-    financial: financial(485000, 365000, 15000),
-    occupancy: "Vacant",
-    condition: "Good",
-    originalNoticeUrl: "#",
-    timeline: [],
-    documents: [],
-    history: [],
-  },
-  {
-    id: "auc-1009",
-    address: "811 Bragg Blvd",
-    city: "Fayetteville",
-    county: "Cumberland",
-    zip: "28301",
-    lat: 35.0592,
-    lng: -78.8921,
-    auctionType: "sheriff_sale",
-    status: "postponed",
-    auctionDate: iso(21, 10),
-    startingBid: 118000,
-    currentBid: 118000,
-    deposit: 5000,
-    location: "Cumberland County Courthouse, 117 Dick St, Fayetteville, NC",
-    propertyType: "single_family",
-    beds: 3,
-    baths: 2,
-    sqft: 1450,
-    lotSize: "0.22 acre",
-    yearBuilt: 1974,
-    zoning: "SF-6",
-    parcelId: "0449-18-903",
-    photos: [],
-    lastVerified: hoursAgo(15),
-    lastUpdated: hoursAgo(9),
-    listedAt: daysAgo(11),
-    sourceId: "src-nc-judicial",
-    watched: false,
-    notes: "",
-    financial: financial(175000, 118000, 28000),
-    occupancy: "Vacant",
-    condition: "Average",
-    originalNoticeUrl: "#",
-    timeline: [],
-    documents: [],
-    history: [],
-  },
-  {
-    id: "auc-1010",
-    address: "1902 Evans St",
-    city: "Greenville",
-    county: "Pitt",
-    zip: "27834",
-    lat: 35.6134,
-    lng: -77.3772,
-    auctionType: "tax_sale",
-    status: "upcoming",
-    auctionDate: iso(19, 10),
-    startingBid: 42000,
-    currentBid: 42000,
-    deposit: 2000,
-    location: "Pitt County Courthouse, 100 W 3rd St, Greenville, NC",
-    propertyType: "single_family",
-    beds: 2,
-    baths: 1,
-    sqft: 890,
-    lotSize: "0.15 acre",
-    yearBuilt: 1941,
-    zoning: "RA-8",
-    parcelId: "12380-04-11",
-    photos: [],
-    lastVerified: hoursAgo(11),
-    lastUpdated: hoursAgo(11),
-    listedAt: daysAgo(7),
-    sourceId: "src-nc-judicial",
-    watched: false,
-    notes: "",
-    financial: financial(98000, 42000, 24000),
-    occupancy: "Vacant",
-    condition: "Needs renovation",
-    originalNoticeUrl: "#",
-    timeline: [],
-    documents: [],
-    history: [],
-  },
-  {
-    id: "auc-1011",
-    address: "4400 Park Rd",
-    city: "Charlotte",
-    county: "Mecklenburg",
-    zip: "28209",
-    lat: 35.1724,
-    lng: -80.8488,
-    auctionType: "foreclosure",
-    status: "sold",
-    auctionDate: iso(-4, 10),
-    startingBid: 275000,
-    currentBid: 331000,
-    deposit: 10000,
-    location: "Mecklenburg County Courthouse, 832 E 4th St, Charlotte, NC",
-    propertyType: "single_family",
-    beds: 3,
-    baths: 2,
-    sqft: 1720,
-    lotSize: "0.26 acre",
-    yearBuilt: 1962,
-    zoning: "R-4",
-    parcelId: "151-042-18",
-    photos: [],
-    lastVerified: hoursAgo(28),
-    lastUpdated: hoursAgo(22),
-    listedAt: daysAgo(18),
-    sourceId: "src-meck",
-    watched: false,
-    notes: "",
-    financial: financial(390000, 275000, 30000),
-    occupancy: "Vacant",
-    condition: "Good",
-    originalNoticeUrl: "#",
-    timeline: [],
-    documents: [],
-    history: [],
-  },
-  {
-    id: "auc-1012",
-    address: "102 N Bloodworth St",
-    city: "Raleigh",
-    county: "Wake",
-    zip: "27601",
-    lat: 35.7808,
-    lng: -78.6331,
-    auctionType: "estate_sale",
-    status: "upcoming",
-    auctionDate: iso(14, 13),
-    startingBid: 455000,
-    currentBid: 455000,
-    deposit: 20000,
-    location: "Wake County Courthouse, 316 Fayetteville St, Raleigh, NC",
-    propertyType: "single_family",
-    beds: 4,
-    baths: 2.5,
-    sqft: 2360,
-    lotSize: "0.18 acre",
-    yearBuilt: 1912,
-    zoning: "HOD-G",
-    parcelId: "1704-19-882",
-    photos: [],
-    lastVerified: hoursAgo(2),
-    lastUpdated: hoursAgo(2),
-    listedAt: hoursAgo(20),
-    sourceId: "src-wake",
-    watched: false,
-    notes: "",
-    financial: financial(640000, 455000, 72000),
-    occupancy: "Vacant",
-    condition: "Historic — mixed updates",
-    originalNoticeUrl: "#",
-    timeline: [],
-    documents: [],
-    history: [],
-  },
-  {
-    id: "auc-1013",
-    address: "55 Concord Pkwy S",
-    city: "Concord",
-    county: "Cabarrus",
-    zip: "28027",
-    lat: 35.4089,
-    lng: -80.5812,
-    auctionType: "online",
-    status: "upcoming",
-    auctionDate: iso(4, 12),
-    startingBid: 228000,
-    currentBid: 228000,
-    deposit: 7500,
-    location: "Online — ABC Auction Company",
-    propertyType: "townhouse",
-    beds: 3,
-    baths: 2.5,
-    sqft: 1610,
-    lotSize: "0.05 acre",
-    yearBuilt: 2011,
-    zoning: "RV",
-    parcelId: "5514-08-220",
-    photos: [],
-    lastVerified: hoursAgo(8),
-    lastUpdated: hoursAgo(8),
-    listedAt: daysAgo(4),
-    sourceId: "src-abc",
-    watched: false,
-    notes: "",
-    financial: financial(305000, 228000, 12000),
-    occupancy: "Vacant",
-    condition: "Good",
-    originalNoticeUrl: "#",
-    timeline: [],
-    documents: [],
-    history: [],
-  },
-  {
-    id: "auc-1014",
-    address: "918 Franklin Blvd",
-    city: "Gastonia",
-    county: "Gaston",
-    zip: "28052",
-    lat: 35.2612,
-    lng: -81.1824,
-    auctionType: "sheriff_sale",
-    status: "cancelled",
-    auctionDate: iso(3, 10),
-    startingBid: 76000,
-    currentBid: 76000,
-    deposit: 4000,
-    location: "Gaston County Courthouse, 325 N Marietta St, Gastonia, NC",
-    propertyType: "single_family",
-    beds: 2,
-    baths: 1,
-    sqft: 1100,
-    lotSize: "0.16 acre",
-    yearBuilt: 1951,
-    zoning: "R1H",
-    parcelId: "132088",
-    photos: [],
-    lastVerified: hoursAgo(16),
-    lastUpdated: hoursAgo(6),
-    listedAt: daysAgo(10),
-    sourceId: "src-nc-judicial",
-    watched: true,
-    notes: "Cancelled after borrower reinstated. Keep on radar.",
-    financial: financial(145000, 76000, 35000),
-    occupancy: "Owner occupied",
-    condition: "Average",
-    originalNoticeUrl: "#",
-    timeline: [],
-    documents: [],
-    history: [],
-  },
-  {
-    id: "auc-1015",
-    address: "2108 High Point Rd",
-    city: "High Point",
-    county: "Guilford",
-    zip: "27260",
-    lat: 35.9551,
-    lng: -80.0102,
-    auctionType: "foreclosure",
-    status: "upcoming",
-    auctionDate: iso(8, 10),
-    startingBid: 154000,
-    currentBid: 154000,
-    deposit: 7500,
-    location: "Guilford County Courthouse, 201 S Eugene St, Greensboro, NC",
-    propertyType: "multi_family",
-    beds: 4,
-    baths: 2,
-    sqft: 1980,
-    lotSize: "0.23 acre",
-    yearBuilt: 1968,
-    zoning: "RM-8",
-    parcelId: "0144-22-761",
-    photos: [],
-    lastVerified: hoursAgo(9),
-    lastUpdated: hoursAgo(9),
-    listedAt: daysAgo(5),
-    sourceId: "src-guilford",
-    watched: false,
-    notes: "",
-    financial: financial(230000, 154000, 40000),
-    occupancy: "Partially occupied",
-    condition: "Average",
-    originalNoticeUrl: "#",
-    timeline: [],
-    documents: [],
-    history: [],
-  },
-  {
-    id: "auc-1016",
-    address: "340 Kildaire Farm Rd",
-    city: "Cary",
-    county: "Wake",
-    zip: "27511",
-    lat: 35.7618,
-    lng: -78.7819,
-    auctionType: "courthouse",
-    status: "upcoming",
-    auctionDate: iso(11, 10),
-    startingBid: 392000,
-    currentBid: 392000,
-    deposit: 15000,
-    location: "Wake County Courthouse, 316 Fayetteville St, Raleigh, NC",
-    propertyType: "single_family",
-    beds: 4,
-    baths: 3,
-    sqft: 2540,
-    lotSize: "0.32 acre",
-    yearBuilt: 1991,
-    zoning: "R-8",
-    parcelId: "0764-11-509",
-    photos: [],
-    lastVerified: hoursAgo(14),
-    lastUpdated: hoursAgo(14),
-    listedAt: daysAgo(6),
-    sourceId: "src-wake",
-    watched: false,
-    notes: "",
-    financial: financial(535000, 392000, 28000),
-    occupancy: "Vacant",
-    condition: "Good",
-    originalNoticeUrl: "#",
-    timeline: [],
-    documents: [],
-    history: [],
-  },
-  {
-    id: "auc-1017",
-    address: "Highway 70 Parcel 12",
-    city: "Durham",
-    county: "Durham",
-    zip: "27703",
-    lat: 35.9832,
-    lng: -78.8214,
-    auctionType: "tax_sale",
-    status: "upcoming",
-    auctionDate: iso(23, 10),
-    startingBid: 18500,
-    currentBid: 18500,
-    deposit: 1000,
-    location: "Durham County Tax Office, 200 E Main St, Durham, NC",
-    propertyType: "land",
-    beds: 0,
-    baths: 0,
-    sqft: 0,
-    lotSize: "1.40 acres",
-    yearBuilt: 0,
-    zoning: "IL",
-    parcelId: "1620-04-773",
-    photos: [],
-    lastVerified: hoursAgo(30),
-    lastUpdated: hoursAgo(30),
-    listedAt: daysAgo(12),
-    sourceId: "src-durham-tax",
-    watched: false,
-    notes: "",
-    financial: financial(95000, 18500, 8000),
-    occupancy: "Vacant land",
-    condition: "Unimproved",
-    originalNoticeUrl: "#",
-    timeline: [],
-    documents: [],
-    history: [],
-  },
-  {
-    id: "auc-1018",
-    address: "601 N Tryon St",
-    city: "Charlotte",
-    county: "Mecklenburg",
-    zip: "28202",
-    lat: 35.2314,
-    lng: -80.8376,
-    auctionType: "online",
-    status: "upcoming",
-    auctionDate: iso(6, 15),
-    startingBid: 520000,
-    currentBid: 520000,
-    deposit: 25000,
-    location: "Online — ABC Auction Company",
-    propertyType: "commercial",
-    beds: 0,
-    baths: 2,
-    sqft: 4200,
-    lotSize: "0.11 acre",
-    yearBuilt: 1988,
-    zoning: "UMUD",
-    parcelId: "080-221-04",
-    photos: [],
-    lastVerified: hoursAgo(1.5),
-    lastUpdated: hoursAgo(1.5),
-    listedAt: daysAgo(2),
-    sourceId: "src-abc",
-    watched: true,
-    notes: "Street-level retail with upstairs office. Confirm CAM and lease roll.",
-    financial: financial(740000, 520000, 45000),
-    occupancy: "Partial",
-    condition: "Good",
-    originalNoticeUrl: "#",
-    timeline: [],
-    documents: [],
-    history: [],
-  },
-  {
-    id: "auc-1019",
-    address: "14 Biltmore Ave",
-    city: "Asheville",
-    county: "Buncombe",
-    zip: "28801",
-    lat: 35.5938,
-    lng: -82.5511,
-    auctionType: "estate_sale",
-    status: "sold",
-    auctionDate: iso(-9, 13),
-    startingBid: 275000,
-    currentBid: 312000,
-    deposit: 10000,
-    location: "Buncombe County Courthouse, 60 Court Plaza, Asheville, NC",
-    propertyType: "condo",
-    beds: 2,
-    baths: 2,
-    sqft: 1040,
-    lotSize: "N/A",
-    yearBuilt: 2002,
-    zoning: "CBD",
-    parcelId: "9648-19-441",
-    photos: [],
-    lastVerified: hoursAgo(40),
-    lastUpdated: hoursAgo(36),
-    listedAt: daysAgo(22),
-    sourceId: "src-buncombe",
-    watched: false,
-    notes: "",
-    financial: financial(365000, 275000, 14000),
-    occupancy: "Vacant",
-    condition: "Good",
-    originalNoticeUrl: "#",
-    timeline: [],
-    documents: [],
-    history: [],
-  },
-  {
-    id: "auc-1020",
-    address: "233 Fayetteville St",
-    city: "Raleigh",
-    county: "Wake",
-    zip: "27601",
-    lat: 35.7754,
-    lng: -78.6398,
-    auctionType: "foreclosure",
-    status: "upcoming",
-    auctionDate: iso(0, 10),
-    startingBid: 248000,
-    currentBid: 248000,
-    deposit: 10000,
-    location: "Wake County Courthouse, 316 Fayetteville St, Raleigh, NC",
-    propertyType: "condo",
-    beds: 1,
-    baths: 1,
-    sqft: 780,
-    lotSize: "N/A",
-    yearBuilt: 2008,
-    zoning: "DX-20",
-    parcelId: "1703-88-102",
-    photos: [],
-    lastVerified: hoursAgo(0.5),
-    lastUpdated: hoursAgo(0.5),
-    listedAt: daysAgo(1),
-    sourceId: "src-wake",
-    watched: true,
-    notes: "Downtown Raleigh. Auction is this morning at the courthouse steps.",
-    financial: financial(320000, 248000, 12000),
-    occupancy: "Vacant",
-    condition: "Good",
-    originalNoticeUrl: "#",
-    timeline: [],
-    documents: [],
-    history: [],
-  },
-];
+const sourceName = (id: string) =>
+  sources.find((source) => source.id === id)?.name ?? "Public sale calendar";
 
-export const auctions: Auction[] = auctionsSeed.map((auction) => ({
-  ...auction,
-  timeline: timeline(auction.auctionDate, auction.auctionType.replace("_", " ")),
-  documents: documents(auction.listedAt),
-  history: history(auction.listedAt, auction.startingBid),
-}));
+export const auctions: Auction[] = (catalog.listings as RawListing[]).map(
+  (row) => {
+    const listedAt = catalog.generatedAt;
+    const name = sourceName(row.sourceId);
+    const past = parseISO(row.auctionDate) < NOW;
+    return {
+      ...row,
+      currentBid: row.startingBid || undefined,
+      lastVerified: listedAt,
+      lastUpdated: listedAt,
+      listedAt,
+      photos: [],
+      financial: unpublishedFinancial(row.startingBid),
+      timeline: timeline(row.auctionDate, name),
+      documents: documents(listedAt, row.originalNoticeUrl, row.spNumber),
+      history: history(listedAt, name, row.startingBid),
+      status: past ? "upcoming" : row.status,
+      watched: false,
+    };
+  }
+);
+
+export const COUNTIES = [
+  ...new Set(auctions.map((auction) => auction.county)),
+].sort((a, b) => a.localeCompare(b));
+
+export const CITIES = [
+  ...new Set(auctions.map((auction) => auction.city)),
+].sort((a, b) => a.localeCompare(b));
 
 export function getAuctions(): Auction[] {
   return auctions;
@@ -989,7 +184,11 @@ export function getSourceById(id: string): DataSource | undefined {
 
 export function getUpcomingAuctions(limit = 8): Auction[] {
   return auctions
-    .filter((auction) => auction.status === "upcoming" || auction.status === "active")
+    .filter(
+      (auction) =>
+        (auction.status === "upcoming" || auction.status === "active") &&
+        parseISO(auction.auctionDate) >= subDays(NOW, 1)
+    )
     .sort(
       (a, b) =>
         parseISO(a.auctionDate).getTime() - parseISO(b.auctionDate).getTime()
@@ -1000,27 +199,24 @@ export function getUpcomingAuctions(limit = 8): Auction[] {
 export function getRecentlyAdded(limit = 4): Auction[] {
   return [...auctions]
     .sort(
-      (a, b) => parseISO(b.listedAt).getTime() - parseISO(a.listedAt).getTime()
+      (a, b) => parseISO(a.auctionDate).getTime() - parseISO(b.auctionDate).getTime()
     )
     .slice(0, limit);
 }
 
 export function getRecentlyUpdated(limit = 5): Auction[] {
-  return [...auctions]
-    .sort(
-      (a, b) =>
-        parseISO(b.lastUpdated).getTime() - parseISO(a.lastUpdated).getTime()
-    )
-    .slice(0, limit);
+  return getUpcomingAuctions(limit);
 }
 
 export function getDefaultWatchedIds(): string[] {
-  return auctions.filter((auction) => auction.watched).map((auction) => auction.id);
+  return [];
 }
 
 export function getDashboardMetrics(watchedIds: string[]) {
   const upcoming = auctions.filter(
-    (auction) => auction.status === "upcoming" || auction.status === "active"
+    (auction) =>
+      (auction.status === "upcoming" || auction.status === "active") &&
+      parseISO(auction.auctionDate) >= subDays(NOW, 1)
   );
   const weekStart = startOfWeek(NOW, { weekStartsOn: 1 });
   const weekEnd = endOfWeek(NOW, { weekStartsOn: 1 });
@@ -1036,24 +232,20 @@ export function getDashboardMetrics(watchedIds: string[]) {
   const nearMe = upcoming.filter((auction) =>
     NEAR_ME_COUNTIES.includes(auction.county)
   );
-  const opportunity = upcoming.reduce(
-    (sum, auction) => sum + Math.max(0, auction.financial.estimatedProfit),
+  const publishedBids = upcoming.filter((auction) => auction.startingBid > 0);
+  const opportunity = publishedBids.reduce(
+    (sum, auction) => sum + auction.startingBid,
     0
   );
 
   return {
     upcoming: upcoming.length,
-    upcomingDelta: 12,
     thisWeek: thisWeek.length,
-    thisWeekDelta: 3,
     watched: watchedIds.length,
-    watchedDelta: 2,
     newAuctions: newAuctions.length,
-    newDelta: 5,
     nearMe: nearMe.length,
-    nearMeDelta: 1,
     opportunity,
-    opportunityDelta: 8,
+    publishedBidCount: publishedBids.length,
   };
 }
 
@@ -1063,9 +255,13 @@ export function getAnalyticsData() {
   const cancelled = auctions.filter(
     (auction) => auction.status === "cancelled"
   ).length;
-  const avgBid = Math.round(
-    auctions.reduce((sum, auction) => sum + auction.startingBid, 0) / total
-  );
+  const withBid = auctions.filter((auction) => auction.startingBid > 0);
+  const avgBid = withBid.length
+    ? Math.round(
+        withBid.reduce((sum, auction) => sum + auction.startingBid, 0) /
+          withBid.length
+      )
+    : 0;
 
   const byType = [
     { type: "Foreclosure", value: auctions.filter((a) => a.auctionType === "foreclosure").length },
@@ -1082,32 +278,31 @@ export function getAnalyticsData() {
   }
   const byCounty = [...countyMap.entries()]
     .map(([county, value]) => ({ county, value }))
-    .sort((a, b) => b.value - a.value);
+    .sort((a, b) => b.value - a.value)
+    .slice(0, 12);
 
-  const trend = [
-    { month: "Jan", auctions: 38, sold: 11 },
-    { month: "Feb", auctions: 41, sold: 13 },
-    { month: "Mar", auctions: 47, sold: 15 },
-    { month: "Apr", auctions: 44, sold: 12 },
-    { month: "May", auctions: 52, sold: 18 },
-    { month: "Jun", auctions: 49, sold: 16 },
-    { month: "Jul", auctions: 58, sold: 19 },
-    { month: "Aug", auctions: 64, sold: 14 },
-  ];
+  const monthMap = new Map<string, number>();
+  for (const auction of auctions) {
+    const key = format(parseISO(auction.auctionDate), "MMM yyyy");
+    monthMap.set(key, (monthMap.get(key) ?? 0) + 1);
+  }
+  const trend = [...monthMap.entries()].map(([month, count]) => ({
+    month,
+    auctions: count,
+    sold: 0,
+  }));
 
   return {
     total,
     sold,
     cancelled,
     avgBid,
-    cancellationRate: Math.round((cancelled / total) * 1000) / 10,
+    cancellationRate: total ? Math.round((cancelled / total) * 1000) / 10 : 0,
     byType,
     byCounty,
     trend,
   };
 }
-
-export { NOW };
 
 export function isUpcomingStatus(status: Auction["status"]): boolean {
   return status === "upcoming" || status === "active";

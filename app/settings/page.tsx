@@ -14,8 +14,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
-import { COUNTIES, DATE_RANGES } from "@/lib/constants";
-import { getSources } from "@/lib/data";
+import { DATE_RANGES } from "@/lib/constants";
+import { COUNTIES, getSources } from "@/lib/data";
 import { useSettings } from "@/lib/settings-context";
 import type { UserSettings } from "@/lib/types";
 import { cn } from "@/lib/utils";

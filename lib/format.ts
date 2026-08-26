@@ -3,6 +3,7 @@ import { format, formatDistanceToNow, parseISO } from "date-fns";
 import type { AuctionStatus, AuctionType, PropertyType } from "@/lib/types";
 
 export function formatCurrency(value: number, compact = false): string {
+  if (value === 0) return "Not published";
   if (compact && Math.abs(value) >= 1_000_000) {
     return `$${(value / 1_000_000).toFixed(1)}M`;
   }
