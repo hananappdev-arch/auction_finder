@@ -1,7 +1,7 @@
 "use client";
 
 import { Gavel, Percent, CircleDollarSign, BadgeCheck } from "lucide-react";
-import { Cell, Line, LineChart, Pie, PieChart, XAxis, YAxis } from "recharts";
+import { CartesianGrid, Cell, Line, LineChart, Pie, PieChart, XAxis, YAxis } from "recharts";
 
 import { KpiCard } from "@/components/kpi-card";
 import { PageHeader } from "@/components/page-header";
@@ -22,16 +22,16 @@ import { getAnalyticsData } from "@/lib/data";
 import { formatCurrency, formatNumber } from "@/lib/format";
 
 const trendConfig = {
-  auctions: { label: "Auctions", color: "var(--color-chart-1)" },
-  sold: { label: "Sold", color: "var(--color-chart-4)" },
+  auctions: { label: "Auctions", color: "#2563eb" },
+  sold: { label: "Sold", color: "#059669" },
 } satisfies ChartConfig;
 
 const typeColors = [
-  "var(--color-chart-1)",
-  "var(--color-chart-2)",
-  "var(--color-chart-3)",
-  "var(--color-chart-4)",
-  "var(--color-chart-5)",
+  "#2563eb",
+  "#0ea5e9",
+  "#d97706",
+  "#059669",
+  "#6366f1",
   "#94a3b8",
 ];
 
@@ -83,22 +83,23 @@ export default function AnalyticsPage() {
             <CardDescription>Listings and sales by month, 2026</CardDescription>
           </CardHeader>
           <CardContent>
-            <ChartContainer config={trendConfig} className="aspect-auto h-72">
-              <LineChart data={data.trend}>
+            <ChartContainer config={trendConfig} className="aspect-auto h-[280px] w-full">
+              <LineChart data={data.trend} margin={{ left: 4, right: 8, top: 8, bottom: 0 }}>
+                <CartesianGrid vertical={false} stroke="#e2e8f0" />
                 <XAxis dataKey="month" tickLine={false} axisLine={false} />
                 <YAxis tickLine={false} axisLine={false} width={32} />
                 <ChartTooltip content={<ChartTooltipContent />} />
                 <Line
                   type="monotone"
                   dataKey="auctions"
-                  stroke="var(--color-auctions)"
+                  stroke="#2563eb"
                   strokeWidth={2}
                   dot={false}
                 />
                 <Line
                   type="monotone"
                   dataKey="sold"
-                  stroke="var(--color-sold)"
+                  stroke="#059669"
                   strokeWidth={2}
                   dot={false}
                 />
@@ -113,7 +114,7 @@ export default function AnalyticsPage() {
             <CardDescription>Share of the current inventory</CardDescription>
           </CardHeader>
           <CardContent>
-            <ChartContainer config={typeConfig} className="mx-auto aspect-square max-h-64">
+            <ChartContainer config={typeConfig} className="mx-auto aspect-square h-64 w-full max-h-64">
               <PieChart>
                 <ChartTooltip content={<ChartTooltipContent hideLabel />} />
                 <Pie

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
 import {
   BarChart3,
   Building2,
@@ -22,7 +23,6 @@ import {
   SheetContent,
   SheetHeader,
   SheetTitle,
-  SheetTrigger,
 } from "@/components/ui/sheet";
 import { APP_NAME } from "@/lib/constants";
 import { cn } from "@/lib/utils";
@@ -120,23 +120,26 @@ export function AppSidebar() {
 }
 
 export function MobileNav() {
+  const [open, setOpen] = useState(false);
+
   return (
-    <Sheet>
-      <SheetTrigger
-        render={
-          <Button variant="ghost" size="icon" className="lg:hidden" />
-        }
+    <Sheet open={open} onOpenChange={setOpen}>
+      <Button
+        variant="ghost"
+        size="icon"
+        className="lg:hidden"
+        onClick={() => setOpen(true)}
+        aria-label="Open navigation"
       >
         <Menu className="size-5" />
-        <span className="sr-only">Open navigation</span>
-      </SheetTrigger>
+      </Button>
       <SheetContent side="left" className="w-64 p-0">
         <SheetHeader className="h-16 justify-center border-b px-0">
           <SheetTitle className="sr-only">{APP_NAME}</SheetTitle>
           <Brand />
         </SheetHeader>
         <div className="py-4">
-          <NavLinks />
+          <NavLinks onNavigate={() => setOpen(false)} />
         </div>
         <div className="mt-auto">
           <Separator />

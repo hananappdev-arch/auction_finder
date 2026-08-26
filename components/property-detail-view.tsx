@@ -41,6 +41,7 @@ function InfoRow({ label, value }: { label: string; value: React.ReactNode }) {
 export function PropertyDetailView({ auction }: { auction: Auction }) {
   const source = getSourceById(auction.sourceId);
   const { getNotes, setNotes } = useWatchlist();
+  const [tab, setTab] = useState("overview");
   const storedNotes = getNotes(auction.id);
   const [notes, setLocalNotes] = useState(storedNotes || auction.notes);
 
@@ -116,7 +117,11 @@ export function PropertyDetailView({ auction }: { auction: Auction }) {
         </Card>
       </div>
 
-      <Tabs defaultValue="overview" className="mt-8">
+      <Tabs
+        value={tab}
+        onValueChange={(value) => setTab(String(value))}
+        className="mt-8"
+      >
         <TabsList variant="line" className="w-full justify-start overflow-x-auto">
           <TabsTrigger value="overview">Overview</TabsTrigger>
           <TabsTrigger value="timeline">Timeline</TabsTrigger>
@@ -126,7 +131,7 @@ export function PropertyDetailView({ auction }: { auction: Auction }) {
           <TabsTrigger value="history">History</TabsTrigger>
         </TabsList>
 
-        <TabsContent value="overview" className="mt-6">
+        <TabsContent value="overview" keepMounted className="mt-6">
           <div className="grid gap-4 lg:grid-cols-3">
             <Card className="border border-slate-200 bg-white shadow-sm ring-0">
               <CardHeader className="border-b pb-3">
@@ -215,13 +220,13 @@ export function PropertyDetailView({ auction }: { auction: Auction }) {
           </Card>
         </TabsContent>
 
-        <TabsContent value="timeline" className="mt-6">
+        <TabsContent value="timeline" keepMounted className="mt-6">
           <Card className="border border-slate-200 bg-white p-6 shadow-sm ring-0">
             <AuctionTimeline events={auction.timeline} />
           </Card>
         </TabsContent>
 
-        <TabsContent value="documents" className="mt-6">
+        <TabsContent value="documents" keepMounted className="mt-6">
           <Card className="border border-slate-200 bg-white shadow-sm ring-0">
             <CardContent className="divide-y divide-slate-100 p-0">
               {auction.documents.map((doc) => (
@@ -251,7 +256,7 @@ export function PropertyDetailView({ auction }: { auction: Auction }) {
           </Card>
         </TabsContent>
 
-        <TabsContent value="notes" className="mt-6">
+        <TabsContent value="notes" keepMounted className="mt-6">
           <Card className="border border-slate-200 bg-white shadow-sm ring-0">
             <CardHeader className="border-b pb-3">
               <CardTitle className="text-sm font-semibold">
@@ -270,7 +275,7 @@ export function PropertyDetailView({ auction }: { auction: Auction }) {
           </Card>
         </TabsContent>
 
-        <TabsContent value="analysis" className="mt-6">
+        <TabsContent value="analysis" keepMounted className="mt-6">
           <div className="grid gap-4 lg:grid-cols-2">
             <FinancialAnalysis data={auction.financial} />
             <Card className="border border-slate-200 bg-white shadow-sm ring-0">
@@ -301,7 +306,7 @@ export function PropertyDetailView({ auction }: { auction: Auction }) {
           </div>
         </TabsContent>
 
-        <TabsContent value="history" className="mt-6">
+        <TabsContent value="history" keepMounted className="mt-6">
           <Card className="border border-slate-200 bg-white p-6 shadow-sm ring-0">
             <ol className="space-y-4">
               {auction.history.map((event) => (
