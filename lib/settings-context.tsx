@@ -34,7 +34,14 @@ function read(): UserSettings {
       memory = DEFAULT_SETTINGS;
       return memory;
     }
-    memory = { ...DEFAULT_SETTINGS, ...(JSON.parse(raw) as UserSettings) };
+    const parsed = JSON.parse(raw) as UserSettings;
+    memory = {
+      ...DEFAULT_SETTINGS,
+      ...parsed,
+      disabledSourceIds: Array.isArray(parsed.disabledSourceIds)
+        ? parsed.disabledSourceIds
+        : [],
+    };
     return memory;
   } catch {
     memory = DEFAULT_SETTINGS;

@@ -11,7 +11,7 @@ import {
 } from "date-fns";
 
 import catalog from "@/data/sales.json";
-import { NEAR_ME_COUNTIES } from "@/lib/constants";
+import zhvi from "@/data/zhvi.json";
 import type {
   Auction,
   AuctionDocument,
@@ -19,10 +19,12 @@ import type {
   FinancialAnalysis,
   HistoryEvent,
   TimelineEvent,
+  ZestimateScope,
 } from "@/lib/types";
 
 export const NOW = new Date(catalog.generatedAt);
 export const DATASET_AS_OF = catalog.asOf;
+export const ZHVI_AS_OF = zhvi.asOf;
 
 interface RawListing {
   id: string;
@@ -70,14 +72,47 @@ interface RawSource {
   notes?: string;
 }
 
-function unpublishedFinancial(startingBid: number): FinancialAnalysis {
+const ZHVI_ZIPS = zhvi.zips as Record<string, number>;
+const ZHVI_COUNTIES = zhvi.counties as Record<string, number>;
+
+function resolveZestimate(zip: string, county: string): {
+  zestimate: number;
+  zestimateScope: ZestimateScope;
+  zestimateAsOf: string;
+} {
+  const zipValue = ZHVI_ZIPS[zip];
+  if (zipValue) {
+    return { zestimate: zipValue, zestimateScope: "zip", zestimateAsOf: ZHVI_AS_OF };
+  }
+  const countyValue = ZHVI_COUNTIES[county];
+  if (countyValue) {
+    return {
+      zestimate: countyValue,
+      zestimateScope: "county",
+      zestimateAsOf: ZHVI_AS_OF,
+    };
+  }
+  return { zestimate: 0, zestimateScope: "none", zestimateAsOf: ZHVI_AS_OF };
+}
+
+export function zillowSearchUrl(address: string, city: string, zip: string): string {
+  const slug = `${address} ${city} NC ${zip}`
+    .replace(/#/g, " ")
+    .replace(/\s+/g, "-");
+  return `https://www.zillow.com/homes/${encodeURIComponent(slug)}_rb/`;
+}
+
+function financialFromEstimate(
+  startingBid: number,
+  zestimate: number
+): FinancialAnalysis {
   return {
-    marketValue: 0,
+    marketValue: zestimate,
     maxBid: startingBid,
     renovation: 0,
     closingCosts: 0,
     totalInvestment: startingBid,
-    estimatedEquity: 0,
+    estimatedEquity: zestimate && startingBid ? zestimate - startingBid : 0,
     estimatedProfit: 0,
   };
 }
@@ -141,6 +176,7 @@ export const auctions: Auction[] = (catalog.listings as RawListing[]).map(
     const listedAt = catalog.generatedAt;
     const name = sourceName(row.sourceId);
     const past = parseISO(row.auctionDate) < NOW;
+    const estimate = resolveZestimate(row.zip, row.county);
     return {
       ...row,
       currentBid: row.startingBid || undefined,
@@ -148,12 +184,16 @@ export const auctions: Auction[] = (catalog.listings as RawListing[]).map(
       lastUpdated: listedAt,
       listedAt,
       photos: [],
-      financial: unpublishedFinancial(row.startingBid),
+      financial: financialFromEstimate(row.startingBid, estimate.zestimate),
       timeline: timeline(row.auctionDate, name),
       documents: documents(listedAt, row.originalNoticeUrl, row.spNumber),
       history: history(listedAt, name, row.startingBid),
       status: past ? "upcoming" : row.status,
       watched: false,
+      zestimate: estimate.zestimate,
+      zestimateScope: estimate.zestimateScope,
+      zestimateAsOf: estimate.zestimateAsOf,
+      zillowUrl: zillowSearchUrl(row.address, row.city, row.zip),
     };
   }
 );
@@ -182,68 +222,71 @@ export function getSourceById(id: string): DataSource | undefined {
   return sources.find((source) => source.id === id);
 }
 
-export function getUpcomingAuctions(limit = 8): Auction[] {
-  return auctions
-    .filter(
+export function sortByAuctionDate(pool: Auction[]): Auction[] {
+  return [...pool].sort(
+    (a, b) =>
+      parseISO(a.auctionDate).getTime() - parseISO(b.auctionDate).getTime()
+  );
+}
+
+export function getUpcomingFrom(pool: Auction[], limit = 8): Auction[] {
+  return sortByAuctionDate(
+    pool.filter(
       (auction) =>
         (auction.status === "upcoming" || auction.status === "active") &&
         parseISO(auction.auctionDate) >= subDays(NOW, 1)
     )
-    .sort(
-      (a, b) =>
-        parseISO(a.auctionDate).getTime() - parseISO(b.auctionDate).getTime()
-    )
-    .slice(0, limit);
+  ).slice(0, limit);
 }
 
-export function getRecentlyAdded(limit = 4): Auction[] {
-  return [...auctions]
-    .sort(
-      (a, b) => parseISO(a.auctionDate).getTime() - parseISO(b.auctionDate).getTime()
-    )
-    .slice(0, limit);
+export function getUpcomingAuctions(limit = 8): Auction[] {
+  return getUpcomingFrom(auctions, limit);
 }
 
-export function getRecentlyUpdated(limit = 5): Auction[] {
-  return getUpcomingAuctions(limit);
+export function getRecentlyAdded(limit = 4, pool: Auction[] = auctions): Auction[] {
+  return sortByAuctionDate(pool).slice(0, limit);
+}
+
+export function getRecentlyUpdated(limit = 5, pool: Auction[] = auctions): Auction[] {
+  return getUpcomingFrom(pool, limit);
 }
 
 export function getDefaultWatchedIds(): string[] {
   return [];
 }
 
-export function getDashboardMetrics(watchedIds: string[]) {
-  const upcoming = auctions.filter(
+export function getDashboardMetrics(pool: Auction[], watchedIds: string[]) {
+  const upcoming = pool.filter(
     (auction) =>
       (auction.status === "upcoming" || auction.status === "active") &&
       parseISO(auction.auctionDate) >= subDays(NOW, 1)
   );
   const weekStart = startOfWeek(NOW, { weekStartsOn: 1 });
   const weekEnd = endOfWeek(NOW, { weekStartsOn: 1 });
-  const thisWeek = auctions.filter((auction) =>
+  const thisWeek = pool.filter((auction) =>
     isWithinInterval(parseISO(auction.auctionDate), {
       start: weekStart,
       end: weekEnd,
     })
   );
-  const newAuctions = auctions.filter(
+  const newAuctions = pool.filter(
     (auction) => parseISO(auction.listedAt) >= subDays(NOW, 7)
-  );
-  const nearMe = upcoming.filter((auction) =>
-    NEAR_ME_COUNTIES.includes(auction.county)
   );
   const publishedBids = upcoming.filter((auction) => auction.startingBid > 0);
   const opportunity = publishedBids.reduce(
     (sum, auction) => sum + auction.startingBid,
     0
   );
+  const counties = new Set(pool.map((auction) => auction.county));
 
   return {
     upcoming: upcoming.length,
     thisWeek: thisWeek.length,
-    watched: watchedIds.length,
+    watched: watchedIds.filter((id) => pool.some((auction) => auction.id === id))
+      .length,
     newAuctions: newAuctions.length,
-    nearMe: nearMe.length,
+    matching: pool.length,
+    counties: counties.size,
     opportunity,
     publishedBidCount: publishedBids.length,
   };

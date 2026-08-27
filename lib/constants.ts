@@ -84,15 +84,24 @@ export const DEFAULT_FILTERS: AuctionFilters = {
   sort: "date-asc",
 };
 
+export const RADIUS_OPTIONS = [
+  { value: "county", label: "This county only" },
+  { value: "10", label: "10 miles" },
+  { value: "25", label: "25 miles" },
+  { value: "50", label: "50 miles" },
+  { value: "100", label: "100 miles" },
+] as const;
+
 export const DEFAULT_SETTINGS: UserSettings = {
   defaultCounty: "Guilford",
-  searchRadius: "25",
+  searchRadius: "county",
   dateRange: "next-30",
   onlineOnly: false,
   autoRefresh: true,
   emailNotifications: true,
   watchlistAlerts: true,
   statusChangeAlerts: true,
+  disabledSourceIds: [],
 };
 
 export const NEAR_ME_COUNTIES = [

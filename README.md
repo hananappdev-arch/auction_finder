@@ -1,17 +1,31 @@
 # NC Auction Finder
 
-A research dashboard for upcoming North Carolina foreclosure auctions. Listings are pulled from public trustee and county calendars — not invented inventory.
+A research dashboard for upcoming North Carolina foreclosure auctions. Listings come from public trustee and county calendars — not invented inventory.
 
 Guilford County is a good example of why that matters: Brock & Scott’s county dropdown shows a file count, but the actual sale cards, Hutchens Law Firm’s pending-sales grid, and other substitute-trustee notices are different sets. This app shows the sale cards.
 
 ## What is included
 
-- **Dashboard, Auctions, Map, Calendar, Watchlist, Properties, Sources, Analytics, Settings**
-- Property detail with the published case / SP number, deed-of-trust book/page, and a link back to the original calendar
+- **Dashboard** — only listings that match **Settings** (county, radius, date range, online-only, enabled sources)
+- **Auctions, Map, Properties** — full snapshot with filters that stay in this browser until you click **Clear filters**
+- **Calendar, Watchlist, Sources, Analytics**
+- Property detail with case / SP number, deed-of-trust book/page, original calendar link, and a **Zillow estimate**
 - No stock house photos — trustee calendars do not publish listing photography
-- Opening bid of **Not published** when the trustee has not posted a figure (common in NC; often confirmed the morning of sale)
+- Opening bid of **Not published** when the trustee has not posted a figure (common in NC)
 
-## Sources checked
+## Zillow estimate
+
+Zillow retired the public Zestimate API. Each listing shows the **Zillow Home Value Index (ZHVI)** for its ZIP code, falling back to the county typical-home value. That is an area index, not a property-level Zestimate. The property page also links to a Zillow address search.
+
+Refresh ZHVI after downloading the research CSVs:
+
+```bash
+python3 scripts/attach-zillow-and-sources.py
+```
+
+## Sources
+
+Public trustee calendars (listings in this snapshot):
 
 | Source | Type | URL |
 | --- | --- | --- |
@@ -19,17 +33,29 @@ Guilford County is a good example of why that matters: Brock & Scott’s county 
 | Hutchens Law Firm | Substitute trustee | [Pending NC sales](https://sales.hutchenslawfirm.com/NCfcSalesList.aspx) |
 | The Ingle Firm | Substitute trustee | [Sales calendar](https://www.theinglefirm.com/Sales.aspx) |
 | Anchor Trustee / NoticeRegistry | Legal notice | [NC foreclosure notices](https://www.noticeregistry.com/north-carolina/category/foreclosure) |
-| Guilford County Tax | County | [Foreclosures](https://www.guilfordcountync.gov/government/departments-and-agencies/tax-department/foreclosures) |
-| Zacchaeus Legal Services | Tax-sale counsel | [Listings](https://zls-nc.com/listings) |
-| LOGS Legal Group | Firm dashboard | [NC sales report](https://www.logs.com/nc-upcoming-sales-report.html) |
-| NC Judicial Branch | Clerks of court | [nccourts.gov](https://www.nccourts.gov) |
 
-ZLS tax-sale parcels sit behind an on-site disclaimer (Blazor app). LOGS is a Power BI report. Those sources are registered so you can open them, but individual parcels are not copied unless they appear on a public HTML calendar.
+Public / government indexes (open on the Sources page; parcels are not copied unless they appear on a public HTML calendar):
 
-Refresh the snapshot:
+- Guilford, Wake, Mecklenburg, Durham, Forsyth, and Cumberland tax offices
+- Wake County Sheriff / civil process
+- Zacchaeus Legal Services (ZLS)
+- NC Judicial Branch / clerks of court
+- HUD Home Store, Fannie Mae HomePath, Freddie Mac HomeSteps
+- GovDeals and Public Surplus
+
+Private calendars registered the same way:
+
+- Auction.com, Hubzu, RealtyBid, Bid4Assets, Xome
+- ePreForeclosures.com
+- LOGS Legal Group, McCalla, Rubin Lublin, Quality Loan Service, Trustee Services of Carolina
+- Redfin (comps / research)
+- Zillow Research (ZHVI)
+
+Refresh listings:
 
 ```bash
 python3 scripts/ingest-public-sales.py
+python3 scripts/attach-zillow-and-sources.py
 ```
 
 ## Run locally
@@ -46,7 +72,7 @@ npm run build
 npm start
 ```
 
-Watchlist stars and settings persist in `localStorage` in this browser. There is no login, email, or billing.
+Watchlist, Settings, and Auctions filters persist in `localStorage` in this browser. There is no login, email, or billing.
 
 ## Stack
 
@@ -57,5 +83,8 @@ Next.js (App Router), TypeScript, Tailwind CSS, shadcn/ui, Recharts.
 - `app/` — dashboard routes
 - `components/` — cards, filters, map, property detail
 - `data/sales.json` — last ingested public listings
+- `data/zhvi.json` — NC ZIP / county ZHVI used for Zillow estimates
+- `data/extra-sources.json` — additional public and private calendars
 - `scripts/ingest-public-sales.py` — pulls trustee/county HTML calendars
+- `scripts/attach-zillow-and-sources.py` — ZHVI + extra sources
 - `lib/data.ts` — maps that JSON into the UI

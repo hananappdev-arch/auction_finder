@@ -25,6 +25,8 @@ export type SourceType = "County" | "Government" | "Auction Company" | "Realtor"
 
 export type SourceStatus = "active" | "manual" | "error";
 
+export type ZestimateScope = "zip" | "county" | "none";
+
 export interface TimelineEvent {
   date: string;
   title: string;
@@ -93,6 +95,10 @@ export interface Auction {
   caseNumber?: string;
   spNumber?: string;
   bookPage?: string;
+  zestimate: number;
+  zestimateScope: ZestimateScope;
+  zestimateAsOf: string;
+  zillowUrl: string;
 }
 
 export interface DataSource {
@@ -128,4 +134,5 @@ export interface UserSettings {
   emailNotifications: boolean;
   watchlistAlerts: boolean;
   statusChangeAlerts: boolean;
+  disabledSourceIds: string[];
 }

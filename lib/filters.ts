@@ -108,3 +108,33 @@ export function countActiveFilters(filters: AuctionFilters): number {
   if (filters.propertyType !== "all") count += 1;
   return count;
 }
+
+export function hasFilterParams(params: URLSearchParams): boolean {
+  return (
+    params.has("q") ||
+    params.has("county") ||
+    params.has("city") ||
+    params.has("type") ||
+    params.has("date") ||
+    params.has("price") ||
+    params.has("property") ||
+    params.has("sort")
+  );
+}
+
+export function filtersEqual(a: AuctionFilters, b: AuctionFilters): boolean {
+  return (
+    a.q === b.q &&
+    a.county === b.county &&
+    a.city === b.city &&
+    a.auctionType === b.auctionType &&
+    a.date === b.date &&
+    a.price === b.price &&
+    a.propertyType === b.propertyType &&
+    a.sort === b.sort
+  );
+}
+
+export function isDefaultFilters(filters: AuctionFilters): boolean {
+  return filtersEqual(filters, DEFAULT_FILTERS);
+}

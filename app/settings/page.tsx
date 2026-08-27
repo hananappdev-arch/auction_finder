@@ -14,7 +14,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
-import { DATE_RANGES } from "@/lib/constants";
+import { DATE_RANGES, RADIUS_OPTIONS } from "@/lib/constants";
 import { COUNTIES, getSources } from "@/lib/data";
 import { useSettings } from "@/lib/settings-context";
 import type { UserSettings } from "@/lib/types";
@@ -73,7 +73,7 @@ export default function SettingsPage() {
     <div className="mx-auto max-w-[1100px]">
       <PageHeader
         title="Settings"
-        description="Defaults for search, alerts, and data sources."
+        description="Defaults for the Dashboard. Auction page filters are saved separately until you clear them."
       />
 
       <div className="grid gap-6 lg:grid-cols-[13rem_1fr]">
@@ -103,18 +103,26 @@ export default function SettingsPage() {
             <CardContent>
               <SettingRow
                 label="Default county"
-                description="Used for Near Me and new searches."
+                description="Dashboard only shows listings in this county (or within the radius below)."
               >
                 <Select
                   value={current.defaultCounty}
+                  items={[
+                    { value: "all", label: "All counties" },
+                    ...COUNTIES.map((county) => ({
+                      value: county,
+                      label: county,
+                    })),
+                  ]}
                   onValueChange={(value) => {
-                    if (value) patch({ defaultCounty: value });
+                    if (value) patch({ defaultCounty: String(value) });
                   }}
                 >
                   <SelectTrigger className="w-full">
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent>
+                  <SelectContent alignItemWithTrigger={false}>
+                    <SelectItem value="all">All counties</SelectItem>
                     {COUNTIES.map((county) => (
                       <SelectItem key={county} value={county}>
                         {county}
@@ -125,39 +133,48 @@ export default function SettingsPage() {
               </SettingRow>
               <SettingRow
                 label="Search radius"
-                description="Distance from your default county seat."
+                description="Distance from the default county seat. Ignored when All counties is selected."
               >
                 <Select
                   value={current.searchRadius}
+                  items={RADIUS_OPTIONS.map((option) => ({
+                    value: option.value,
+                    label: option.label,
+                  }))}
                   onValueChange={(value) => {
-                    if (value) patch({ searchRadius: value });
+                    if (value) patch({ searchRadius: String(value) });
                   }}
                 >
                   <SelectTrigger className="w-full">
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="10">10 miles</SelectItem>
-                    <SelectItem value="25">25 miles</SelectItem>
-                    <SelectItem value="50">50 miles</SelectItem>
-                    <SelectItem value="100">100 miles</SelectItem>
+                  <SelectContent alignItemWithTrigger={false}>
+                    {RADIUS_OPTIONS.map((option) => (
+                      <SelectItem key={option.value} value={option.value}>
+                        {option.label}
+                      </SelectItem>
+                    ))}
                   </SelectContent>
                 </Select>
               </SettingRow>
               <SettingRow
                 label="Default auction date range"
-                description="Applied when opening Auctions and Map."
+                description="Dashboard only includes auctions in this window."
               >
                 <Select
                   value={current.dateRange}
+                  items={DATE_RANGES.map((range) => ({
+                    value: range.value,
+                    label: range.label,
+                  }))}
                   onValueChange={(value) => {
-                    if (value) patch({ dateRange: value });
+                    if (value) patch({ dateRange: String(value) });
                   }}
                 >
                   <SelectTrigger className="w-full">
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent>
+                  <SelectContent alignItemWithTrigger={false}>
                     {DATE_RANGES.map((range) => (
                       <SelectItem key={range.value} value={range.value}>
                         {range.label}
@@ -243,20 +260,39 @@ export default function SettingsPage() {
               <CardTitle className="text-sm font-semibold">Data Sources</CardTitle>
             </CardHeader>
             <CardContent className="divide-y divide-slate-100">
-              {sources.map((source) => (
-                <div
-                  key={source.id}
-                  className="flex items-center justify-between py-3"
-                >
-                  <div>
-                    <p className="text-sm font-medium text-slate-900">
-                      {source.name}
-                    </p>
-                    <p className="text-xs text-slate-500">{source.type}</p>
+              <p className="py-3 text-sm text-slate-500">
+                Turn a source off to hide its listings from the Dashboard. Auctions,
+                Map, and Properties still list the full snapshot unless you filter
+                there.
+              </p>
+              {sources.map((source) => {
+                const enabled = !current.disabledSourceIds.includes(source.id);
+                return (
+                  <div
+                    key={source.id}
+                    className="flex items-center justify-between py-3"
+                  >
+                    <div>
+                      <p className="text-sm font-medium text-slate-900">
+                        {source.name}
+                      </p>
+                      <p className="text-xs text-slate-500">{source.type}</p>
+                    </div>
+                    <Switch
+                      checked={enabled}
+                      onCheckedChange={(checked) => {
+                        const next = checked
+                          ? current.disabledSourceIds.filter((id) => id !== source.id)
+                          : [...current.disabledSourceIds, source.id];
+                        patch({ disabledSourceIds: next });
+                      }}
+                    />
                   </div>
-                  <Switch defaultChecked={source.enabled} />
-                </div>
-              ))}
+                );
+              })}
+              <div className="pt-4">
+                <Button onClick={save}>Save Preferences</Button>
+              </div>
             </CardContent>
           </Card>
         ) : null}

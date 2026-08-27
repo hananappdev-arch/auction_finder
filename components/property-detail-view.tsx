@@ -84,6 +84,23 @@ export function PropertyDetailView({ auction }: { auction: Auction }) {
                 value={formatCurrency(auction.startingBid)}
               />
               <InfoRow
+                label="Zillow estimate"
+                value={
+                  auction.zestimate ? (
+                    <a
+                      href={auction.zillowUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-blue-600 hover:text-blue-700"
+                    >
+                      {formatCurrency(auction.zestimate)}
+                    </a>
+                  ) : (
+                    "Not published"
+                  )
+                }
+              />
+              <InfoRow
                 label="Current Bid"
                 value={formatCurrency(auction.currentBid ?? auction.startingBid)}
               />
@@ -185,7 +202,7 @@ export function PropertyDetailView({ auction }: { auction: Auction }) {
               </CardContent>
             </Card>
 
-            <FinancialAnalysis data={auction.financial} />
+            <FinancialAnalysis auction={auction} />
 
             <Card className="border border-slate-200 bg-white shadow-sm ring-0">
               <CardHeader className="border-b pb-3">
@@ -307,7 +324,7 @@ export function PropertyDetailView({ auction }: { auction: Auction }) {
 
         <TabsContent value="analysis" keepMounted className="mt-6">
           <div className="grid gap-4 lg:grid-cols-2">
-            <FinancialAnalysis data={auction.financial} />
+            <FinancialAnalysis auction={auction} />
             <Card className="border border-slate-200 bg-white shadow-sm ring-0">
               <CardHeader className="border-b pb-3">
                 <CardTitle className="text-sm font-semibold">
@@ -316,20 +333,29 @@ export function PropertyDetailView({ auction }: { auction: Auction }) {
               </CardHeader>
               <CardContent className="space-y-3 pt-4 text-sm text-slate-600">
                 <p>
-                  Market value is modeled at{" "}
+                  Zillow Research puts a typical home here at{" "}
                   <span className="font-medium text-slate-900">
-                    {formatCurrency(auction.financial.marketValue)}
+                    {formatCurrency(auction.zestimate)}
                   </span>
-                  . A conservative max bid of{" "}
-                  <span className="font-medium text-slate-900">
-                    {formatCurrency(auction.financial.maxBid)}
-                  </span>{" "}
-                  leaves room for renovation and closing costs.
+                  {auction.zestimateScope === "zip"
+                    ? ` (ZIP ${auction.zip})`
+                    : auction.zestimateScope === "county"
+                      ? ` (${auction.county} County)`
+                      : ""}
+                  . That is an area index, not a property-level Zestimate.{" "}
+                  <a
+                    href={auction.zillowUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="font-medium text-blue-600 hover:text-blue-700"
+                  >
+                    Open on Zillow
+                  </a>
                 </p>
                 <p>
-                  Estimated profit assumes you bid no higher than the max bid and
-                  complete the modeled rehab. Confirm occupancy, title, and
-                  municipal liens before bidding.
+                  Trustee calendars do not publish rehab or profit. Confirm occupancy,
+                  title, and municipal liens before bidding, and run your own numbers
+                  from the tax card and a walkthrough.
                 </p>
               </CardContent>
             </Card>

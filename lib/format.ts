@@ -1,6 +1,12 @@
 import { format, formatDistanceToNow, parseISO } from "date-fns";
 
-import type { AuctionStatus, AuctionType, PropertyType } from "@/lib/types";
+import type {
+  Auction,
+  AuctionStatus,
+  AuctionType,
+  PropertyType,
+  ZestimateScope,
+} from "@/lib/types";
 
 export function formatCurrency(value: number, compact = false): string {
   if (value === 0) return "Not published";
@@ -70,4 +76,22 @@ export function propertyTypeLabel(type: PropertyType): string {
     commercial: "Commercial",
   };
   return labels[type];
+}
+
+export function zestimateCaption(
+  scope: ZestimateScope,
+  zip: string,
+  county: string,
+  asOf: string
+): string {
+  if (scope === "zip") return `Typical home in ZIP ${zip} · ${asOf}`;
+  if (scope === "county") return `Typical ${county} County home · ${asOf}`;
+  return "No Zillow index for this ZIP";
+}
+
+export function zestimateLabel(auction: Pick<Auction, "zestimate" | "zestimateScope">): string {
+  if (!auction.zestimate || auction.zestimateScope === "none") {
+    return "Zillow est. unavailable";
+  }
+  return `Zillow est. ${formatCurrency(auction.zestimate)}`;
 }

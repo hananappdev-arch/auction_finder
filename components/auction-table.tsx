@@ -33,6 +33,7 @@ export function AuctionTable({
             <TableHead className="pl-4">Property</TableHead>
             <TableHead>Auction Date</TableHead>
             <TableHead>Current Bid</TableHead>
+            <TableHead>Zillow est.</TableHead>
             <TableHead>Status</TableHead>
             <TableHead>Last Updated</TableHead>
             {showNotes ? <TableHead className="pr-4">Notes</TableHead> : null}
@@ -69,6 +70,9 @@ export function AuctionTable({
                 </TableCell>
                 <TableCell className="font-medium text-slate-900">
                   {formatCurrency(auction.currentBid ?? auction.startingBid)}
+                </TableCell>
+                <TableCell className="text-slate-700">
+                  {formatCurrency(auction.zestimate)}
                 </TableCell>
                 <TableCell>
                   <StatusBadge status={auction.status} />

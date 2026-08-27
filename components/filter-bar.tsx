@@ -1,8 +1,7 @@
 "use client";
 
-import { useRouter, useSearchParams } from "next/navigation";
 import { useState, useTransition } from "react";
-import { Filter, Search, SlidersHorizontal } from "lucide-react";
+import { Filter, Search, SlidersHorizontal, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -21,11 +20,8 @@ import {
   SORT_OPTIONS,
 } from "@/lib/constants";
 import { CITIES, COUNTIES } from "@/lib/data";
-import {
-  countActiveFilters,
-  filtersFromSearchParams,
-  filtersToSearchParams,
-} from "@/lib/filters";
+import { useAuctionFilters } from "@/lib/filter-store";
+import { countActiveFilters, isDefaultFilters } from "@/lib/filters";
 import type { AuctionFilters } from "@/lib/types";
 
 function FilterSelect({
@@ -80,28 +76,31 @@ export function FilterBar({
   showSort?: boolean;
   action?: React.ReactNode;
 }) {
-  const router = useRouter();
-  const searchParams = useSearchParams();
   const [, startTransition] = useTransition();
-  const filters = filtersFromSearchParams(searchParams);
+  const { filters, update, clear } = useAuctionFilters();
   const [query, setQuery] = useState(filters.q);
-  const [showMore, setShowMore] = useState(
-    filters.city !== "all" || filters.propertyType !== "all"
-  );
+  const [prevQ, setPrevQ] = useState(filters.q);
+  const needsMore = filters.city !== "all" || filters.propertyType !== "all";
+  const [showMore, setShowMore] = useState(needsMore);
+  const [prevNeedsMore, setPrevNeedsMore] = useState(needsMore);
 
-  function push(next: AuctionFilters) {
-    const params = filtersToSearchParams(next);
-    const qs = params.toString();
+  if (filters.q !== prevQ) {
+    setPrevQ(filters.q);
+    setQuery(filters.q);
+  }
+  if (needsMore !== prevNeedsMore) {
+    setPrevNeedsMore(needsMore);
+    if (needsMore) setShowMore(true);
+  }
+
+  function patch(next: Partial<AuctionFilters>) {
     startTransition(() => {
-      router.replace(qs ? `?${qs}` : "?", { scroll: false });
+      update(next);
     });
   }
 
-  function update(patch: Partial<AuctionFilters>) {
-    push({ ...filters, ...patch });
-  }
-
   const active = countActiveFilters(filters);
+  const canClear = !isDefaultFilters(filters) || query !== filters.q;
 
   return (
     <div className="space-y-3">
@@ -110,7 +109,7 @@ export function FilterBar({
           className="flex flex-col gap-2 sm:flex-row"
           onSubmit={(event) => {
             event.preventDefault();
-            update({ q: query });
+            patch({ q: query });
           }}
         >
           <div className="relative flex-1">
@@ -131,34 +130,67 @@ export function FilterBar({
               </span>
             ) : null}
           </Button>
+          <Button
+            type="button"
+            variant="outline"
+            className="h-10"
+            disabled={!canClear}
+            onClick={() => {
+              setQuery("");
+              startTransition(() => {
+                clear();
+              });
+            }}
+          >
+            <X className="size-4" />
+            Clear filters
+          </Button>
           {action}
         </form>
-      ) : null}
+      ) : (
+        <div className="flex justify-end">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={!canClear}
+            onClick={() => {
+              setQuery("");
+              startTransition(() => {
+                clear();
+              });
+            }}
+          >
+            <X className="size-4" />
+            Clear filters
+          </Button>
+        </div>
+      )}
 
       <div className="flex flex-wrap items-center gap-2">
         <FilterSelect
           value={filters.county}
-          onChange={(county) => update({ county })}
+          onChange={(county) => patch({ county })}
           placeholder="County"
           items={COUNTIES}
         />
         <FilterSelect
           value={filters.auctionType}
-          onChange={(auctionType) => update({ auctionType })}
+          onChange={(auctionType) => patch({ auctionType })}
           placeholder="Auction Type"
           items={AUCTION_TYPES}
           widthClass="w-[170px]"
         />
         <FilterSelect
           value={filters.date}
-          onChange={(date) => update({ date })}
+          onChange={(date) => patch({ date })}
           placeholder="Auction Date"
           items={DATE_RANGES}
           widthClass="w-[160px]"
         />
         <FilterSelect
           value={filters.price}
-          onChange={(price) => update({ price })}
+          onChange={(price) => patch({ price })}
           placeholder="Price Range"
           items={PRICE_RANGES}
           widthClass="w-[170px]"
@@ -167,13 +199,13 @@ export function FilterBar({
           <>
             <FilterSelect
               value={filters.city}
-              onChange={(city) => update({ city })}
+              onChange={(city) => patch({ city })}
               placeholder="City"
               items={CITIES}
             />
             <FilterSelect
               value={filters.propertyType}
-              onChange={(propertyType) => update({ propertyType })}
+              onChange={(propertyType) => patch({ propertyType })}
               placeholder="Property Type"
               items={PROPERTY_TYPES}
               widthClass="w-[170px]"
@@ -193,7 +225,7 @@ export function FilterBar({
           <div className="ml-auto">
             <FilterSelect
               value={filters.sort}
-              onChange={(sort) => update({ sort })}
+              onChange={(sort) => patch({ sort })}
               placeholder="Sort"
               items={SORT_OPTIONS}
               widthClass="w-[170px]"

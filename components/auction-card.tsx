@@ -10,6 +10,7 @@ import {
   formatAuctionDateTime,
   formatCurrency,
   formatRelative,
+  zestimateLabel,
 } from "@/lib/format";
 import type { Auction } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -65,6 +66,7 @@ export function AuctionCard({
               {formatCurrency(auction.startingBid)}
             </span>
           </p>
+          <p className="text-sm text-slate-500">{zestimateLabel(auction)}</p>
           <div className="flex items-center gap-1">
             <StatusBadge status={auction.status} />
             <WatchButton auctionId={auction.id} />

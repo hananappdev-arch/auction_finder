@@ -872,6 +872,14 @@ def main() -> None:
         },
     ]
 
+    extra_path = ROOT / "data" / "extra-sources.json"
+    if extra_path.exists():
+        extra = json.loads(extra_path.read_text())
+        existing_ids = {s["id"] for s in sources}
+        for source in extra:
+            if source.get("id") not in existing_ids:
+                sources.append(source)
+
     payload = {
         "generatedAt": NOW.isoformat(),
         "asOf": NOW.strftime("%Y-%m-%d"),

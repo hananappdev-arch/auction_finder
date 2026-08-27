@@ -1,18 +1,19 @@
 "use client";
 
 import { Suspense } from "react";
-import { useSearchParams } from "next/navigation";
 
 import { AuctionMap } from "@/components/auction-map";
 import { FilterBar } from "@/components/filter-bar";
 import { LoadingState } from "@/components/loading-state";
 import { getAuctions } from "@/lib/data";
-import { filterAuctions, filtersFromSearchParams } from "@/lib/filters";
+import { useAuctionFilters } from "@/lib/filter-store";
+import { filterAuctions } from "@/lib/filters";
 
 function MapContent() {
-  const searchParams = useSearchParams();
-  const filters = filtersFromSearchParams(searchParams);
+  const { filters, hydrated } = useAuctionFilters();
   const results = filterAuctions(getAuctions(), filters);
+
+  if (!hydrated) return <LoadingState />;
 
   return (
     <div className="flex h-[calc(100vh-3.5rem)] flex-col lg:h-screen">
@@ -21,7 +22,7 @@ function MapContent() {
           <div>
             <h1 className="text-lg font-semibold text-slate-900">Map</h1>
             <p className="text-sm text-slate-500">
-              {results.length} auctions across North Carolina
+              {results.length} auctions across North Carolina · filters stay until cleared
             </p>
           </div>
         </div>
