@@ -16,6 +16,8 @@ import type { AuctionFilters } from "@/lib/types";
 const STORAGE_KEY = "nc-auction-finder:filters";
 
 let memory: AuctionFilters | null = null;
+/** After Clear, ignore stale URL params until the query string catches up. */
+let preferSavedOverUrl = false;
 const listeners = new Set<() => void>();
 
 function emit() {
@@ -44,8 +46,9 @@ function read(): AuctionFilters {
   }
 }
 
-function write(next: AuctionFilters) {
+function write(next: AuctionFilters, source: "user" | "url") {
   memory = next;
+  preferSavedOverUrl = source === "user" && isDefaultFilters(next);
   if (typeof window !== "undefined") {
     if (isDefaultFilters(next)) {
       window.localStorage.removeItem(STORAGE_KEY);
@@ -79,24 +82,34 @@ export function useAuctionFilters() {
     [searchParams]
   );
 
-  const filters = !hydrated ? urlFilters : urlHas ? urlFilters : saved;
+  const filters =
+    !hydrated || (urlHas && !preferSavedOverUrl) ? urlFilters : saved;
 
   useEffect(() => {
     if (!hydrated) return;
-    if (urlHas) {
-      if (!filtersEqual(urlFilters, saved)) write(urlFilters);
+
+    if (preferSavedOverUrl) {
+      if (urlHas) {
+        router.replace("?", { scroll: false });
+      }
       return;
     }
+
+    if (urlHas) {
+      if (!filtersEqual(urlFilters, saved)) write(urlFilters, "url");
+      return;
+    }
+
     if (isDefaultFilters(saved)) return;
     const qs = filtersToSearchParams(saved).toString();
     if (qs !== searchParams.toString()) {
-      router.replace(qs ? `?${qs}` : "?", { scroll: false });
+      router.replace(`?${qs}`, { scroll: false });
     }
   }, [hydrated, router, saved, searchParams, urlFilters, urlHas]);
 
   const persistAndPush = useCallback(
     (next: AuctionFilters) => {
-      write(next);
+      write(next, "user");
       const qs = filtersToSearchParams(next).toString();
       if (qs !== searchParams.toString()) {
         router.replace(qs ? `?${qs}` : "?", { scroll: false });
