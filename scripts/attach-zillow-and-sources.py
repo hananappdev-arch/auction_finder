@@ -308,7 +308,7 @@ def extra_sources() -> list[dict]:
             "enabled": True,
             "errors": 0,
             "listings": 0,
-            "notes": "Public Zillow Home Value Index used for the typical-home estimate on each listing (ZIP, else county). Not a property-level Zestimate.",
+            "notes": "Zillow Home Value Index is used only when a property-level tax estimate is unavailable. Listing values prefer NC OneMap assessed value adjusted by the NCDOR county sales ratio.",
         },
     ]
 
@@ -336,6 +336,8 @@ def main() -> None:
 
     zip_hits = county_hits = missing = 0
     for item in payload["listings"]:
+        if item.get("zestimateScope") == "property" and item.get("zestimate"):
+            continue
         z = str(item.get("zip") or "")
         county = item.get("county") or ""
         value = zip_vals.get(z)

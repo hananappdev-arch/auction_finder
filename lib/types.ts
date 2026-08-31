@@ -25,7 +25,7 @@ export type SourceType = "County" | "Government" | "Auction Company" | "Realtor"
 
 export type SourceStatus = "active" | "manual" | "error";
 
-export type ZestimateScope = "zip" | "county" | "none";
+export type ZestimateScope = "property" | "zip" | "county" | "none";
 
 export interface TimelineEvent {
   date: string;
@@ -76,6 +76,7 @@ export interface Auction {
   sqft: number;
   lotSize: string;
   yearBuilt: number;
+  taxValue: number;
   zoning: string;
   parcelId: string;
   photos: string[];
@@ -122,6 +123,7 @@ export interface AuctionFilters {
   date: string;
   price: string;
   propertyType: string;
+  yearBuilt: string;
   sort: string;
 }
 

@@ -21,7 +21,7 @@ function PropertiesContent() {
     <div className="mx-auto max-w-[1200px] space-y-6">
       <PageHeader
         title="Properties"
-        description="All auction properties in the current research set. Filters stay until you clear them."
+        description="All auction properties in the current research set. Includes year built and estimated value when the tax card matches."
       />
       <FilterBar />
       <p className="text-sm text-slate-500">{results.length} properties</p>

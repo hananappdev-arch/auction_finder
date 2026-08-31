@@ -53,7 +53,7 @@ function DashboardContent() {
     <div className="mx-auto max-w-[1400px] space-y-6">
       <PageHeader
         title="Dashboard"
-        description={`Showing listings that match your Settings: ${summary}. Snapshot as of ${DATASET_AS_OF}.`}
+        description={`Listings that match your Settings: ${summary}. Snapshot as of ${DATASET_AS_OF}.`}
         actions={
           <Link
             href="/settings"

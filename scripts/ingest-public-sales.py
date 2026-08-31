@@ -404,6 +404,7 @@ def listing(
         "sqft": 0,
         "lotSize": "Not published",
         "yearBuilt": 0,
+        "taxValue": 0,
         "zoning": "Not published",
         "parcelId": parcel_id or sp_number or "Not published",
         "caseNumber": case_number,

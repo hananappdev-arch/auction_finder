@@ -3,13 +3,13 @@
 import Link from "next/link";
 
 import { AuctionTypeBadge } from "@/components/auction-type-badge";
+import { PropertyFacts } from "@/components/property-facts";
 import { PropertyImage } from "@/components/property-image";
 import { StatusBadge } from "@/components/status-badge";
 import { WatchButton } from "@/components/watch-button";
 import {
   formatAuctionDateTime,
   formatCurrency,
-  formatRelative,
   zestimateLabel,
 } from "@/lib/format";
 import type { Auction } from "@/lib/types";
@@ -26,7 +26,7 @@ export function AuctionCard({
     <Link
       href={`/auctions/${auction.id}`}
       className={cn(
-        "group flex gap-4 rounded-xl border border-slate-200 bg-white p-3 shadow-sm transition-colors hover:border-blue-200 hover:bg-slate-50/60",
+        "group flex gap-4 rounded-xl border border-slate-200 bg-white p-3 shadow-sm transition hover:border-blue-300 hover:shadow-md",
         compact && "p-2.5"
       )}
     >
@@ -40,37 +40,31 @@ export function AuctionCard({
         iconClassName={compact ? "size-5" : "size-7"}
       />
       <div className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
-        <div className="min-w-0 space-y-1.5">
-          <p className="truncate font-semibold text-slate-900">
+        <div className="min-w-0 space-y-1">
+          <p className="truncate font-semibold tracking-tight text-slate-900">
             {auction.address}
           </p>
           <p className="truncate text-sm text-slate-500">
-            {auction.city}, {auction.county} County, NC {auction.zip}
+            {auction.city}, {auction.county} County · {auction.zip}
           </p>
-          <div className="flex flex-wrap items-center gap-2">
+          <PropertyFacts auction={auction} />
+          <div className="flex flex-wrap items-center gap-2 pt-0.5">
             <AuctionTypeBadge type={auction.auctionType} />
-            {!compact ? (
-              <span className="text-xs text-slate-400">
-                Last verified {formatRelative(auction.lastVerified)}
-              </span>
-            ) : null}
+            <StatusBadge status={auction.status} />
           </div>
         </div>
-        <div className="flex shrink-0 flex-col items-start gap-1.5 sm:items-end sm:text-right">
+        <div className="flex shrink-0 flex-col items-start gap-1 sm:items-end sm:text-right">
           <p className="text-sm font-medium text-slate-900">
             {formatAuctionDateTime(auction.auctionDate)}
           </p>
           <p className="text-sm text-slate-500">
-            Starting bid{" "}
+            Opening bid{" "}
             <span className="font-semibold text-slate-900">
               {formatCurrency(auction.startingBid)}
             </span>
           </p>
           <p className="text-sm text-slate-500">{zestimateLabel(auction)}</p>
-          <div className="flex items-center gap-1">
-            <StatusBadge status={auction.status} />
-            <WatchButton auctionId={auction.id} />
-          </div>
+          <WatchButton auctionId={auction.id} />
         </div>
       </div>
     </Link>

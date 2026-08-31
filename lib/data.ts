@@ -46,6 +46,7 @@ interface RawListing {
   sqft: number;
   lotSize: string;
   yearBuilt: number;
+  taxValue?: number;
   zoning: string;
   parcelId: string;
   caseNumber?: string;
@@ -58,6 +59,9 @@ interface RawListing {
   condition: string;
   originalNoticeUrl: string;
   watched: boolean;
+  zestimate?: number;
+  zestimateScope?: ZestimateScope;
+  zestimateAsOf?: string;
 }
 
 interface RawSource {
@@ -75,16 +79,23 @@ interface RawSource {
 const ZHVI_ZIPS = zhvi.zips as Record<string, number>;
 const ZHVI_COUNTIES = zhvi.counties as Record<string, number>;
 
-function resolveZestimate(zip: string, county: string): {
+function resolveZestimate(row: RawListing): {
   zestimate: number;
   zestimateScope: ZestimateScope;
   zestimateAsOf: string;
 } {
-  const zipValue = ZHVI_ZIPS[zip];
+  if (row.zestimateScope === "property" && row.zestimate) {
+    return {
+      zestimate: row.zestimate,
+      zestimateScope: "property",
+      zestimateAsOf: row.zestimateAsOf || ZHVI_AS_OF,
+    };
+  }
+  const zipValue = ZHVI_ZIPS[row.zip];
   if (zipValue) {
     return { zestimate: zipValue, zestimateScope: "zip", zestimateAsOf: ZHVI_AS_OF };
   }
-  const countyValue = ZHVI_COUNTIES[county];
+  const countyValue = ZHVI_COUNTIES[row.county];
   if (countyValue) {
     return {
       zestimate: countyValue,
@@ -95,10 +106,28 @@ function resolveZestimate(zip: string, county: string): {
   return { zestimate: 0, zestimateScope: "none", zestimateAsOf: ZHVI_AS_OF };
 }
 
+const STREET_ABBREV: Record<string, string> = {
+  Boulevard: "Blvd",
+  Street: "St",
+  Drive: "Dr",
+  Road: "Rd",
+  Lane: "Ln",
+  Court: "Ct",
+  Circle: "Cir",
+  Place: "Pl",
+  Avenue: "Ave",
+  Highway: "Hwy",
+  Parkway: "Pkwy",
+  Terrace: "Ter",
+  Trail: "Trl",
+};
+
 export function zillowSearchUrl(address: string, city: string, zip: string): string {
-  const slug = `${address} ${city} NC ${zip}`
-    .replace(/#/g, " ")
-    .replace(/\s+/g, "-");
+  let street = address.replace(/#/g, " ").replace(/[.,]/g, "");
+  for (const [full, short] of Object.entries(STREET_ABBREV)) {
+    street = street.replace(new RegExp(`\\b${full}\\b`, "ig"), short);
+  }
+  const slug = `${street} ${city} NC ${zip}`.replace(/\s+/g, "-");
   return `https://www.zillow.com/homes/${encodeURIComponent(slug)}_rb/`;
 }
 
@@ -176,9 +205,10 @@ export const auctions: Auction[] = (catalog.listings as RawListing[]).map(
     const listedAt = catalog.generatedAt;
     const name = sourceName(row.sourceId);
     const past = parseISO(row.auctionDate) < NOW;
-    const estimate = resolveZestimate(row.zip, row.county);
+    const estimate = resolveZestimate(row);
     return {
       ...row,
+      taxValue: row.taxValue ?? 0,
       currentBid: row.startingBid || undefined,
       lastVerified: listedAt,
       lastUpdated: listedAt,
@@ -205,6 +235,17 @@ export const COUNTIES = [
 export const CITIES = [
   ...new Set(auctions.map((auction) => auction.city)),
 ].sort((a, b) => a.localeCompare(b));
+
+export function citiesForCounty(county: string): string[] {
+  if (county === "all") return CITIES;
+  return [
+    ...new Set(
+      auctions
+        .filter((auction) => auction.county === county)
+        .map((auction) => auction.city)
+    ),
+  ].sort((a, b) => a.localeCompare(b));
+}
 
 export function getAuctions(): Auction[] {
   return auctions;

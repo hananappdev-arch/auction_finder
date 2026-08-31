@@ -15,7 +15,7 @@ const ROWS: {
   label: string;
   emphasize?: boolean;
 }[] = [
-  { key: "marketValue", label: "Zillow estimate" },
+  { key: "marketValue", label: "Est. market value" },
   { key: "maxBid", label: "Published opening bid" },
   { key: "renovation", label: "Renovation" },
   { key: "closingCosts", label: "Closing Costs" },
@@ -38,13 +38,20 @@ export function FinancialAnalysis({ auction }: { auction: Auction }) {
       <CardContent className="pt-2">
         <p className="py-3 text-sm text-slate-500">
           {hasEstimate
-            ? `Zillow Research typical-home value (${zestimateCaption(
-                auction.zestimateScope,
-                auction.zip,
-                auction.county,
-                auction.zestimateAsOf
-              )}). This is not a property-level Zestimate.`
-            : "No Zillow Home Value Index is published for this ZIP or county. Trustee calendars also do not publish rehab or equity estimates."}
+            ? auction.zestimateScope === "property"
+              ? `This address · tax value adjusted by the county sales ratio (${zestimateCaption(
+                  auction.zestimateScope,
+                  auction.zip,
+                  auction.county,
+                  auction.zestimateAsOf
+                )}). Confirm the live Zestimate on Zillow before bidding.`
+              : `Area typical-home value (${zestimateCaption(
+                  auction.zestimateScope,
+                  auction.zip,
+                  auction.county,
+                  auction.zestimateAsOf
+                )}). Not a property-level Zestimate.`
+            : "No tax card or Zillow index is published for this address. Trustee calendars also do not publish rehab or equity estimates."}
         </p>
         <dl className="divide-y divide-slate-100">
           {ROWS.map((row) => {

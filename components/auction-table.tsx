@@ -32,8 +32,9 @@ export function AuctionTable({
           <TableRow className="hover:bg-transparent">
             <TableHead className="pl-4">Property</TableHead>
             <TableHead>Auction Date</TableHead>
-            <TableHead>Current Bid</TableHead>
-            <TableHead>Zillow est.</TableHead>
+            <TableHead>Year</TableHead>
+            <TableHead>Opening bid</TableHead>
+            <TableHead>Est. value</TableHead>
             <TableHead>Status</TableHead>
             <TableHead>Last Updated</TableHead>
             {showNotes ? <TableHead className="pr-4">Notes</TableHead> : null}
@@ -67,6 +68,9 @@ export function AuctionTable({
                 </TableCell>
                 <TableCell className="whitespace-nowrap text-slate-600">
                   {formatAuctionDate(auction.auctionDate)}
+                </TableCell>
+                <TableCell className="tabular-nums text-slate-600">
+                  {auction.yearBuilt || "—"}
                 </TableCell>
                 <TableCell className="font-medium text-slate-900">
                   {formatCurrency(auction.currentBid ?? auction.startingBid)}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { Filter, Search, SlidersHorizontal, X } from "lucide-react";
+import { Search, SlidersHorizontal, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -18,8 +18,9 @@ import {
   PRICE_RANGES,
   PROPERTY_TYPES,
   SORT_OPTIONS,
+  YEAR_BUILT_RANGES,
 } from "@/lib/constants";
-import { CITIES, COUNTIES } from "@/lib/data";
+import { COUNTIES, citiesForCounty } from "@/lib/data";
 import { useAuctionFilters } from "@/lib/filter-store";
 import { countActiveFilters, isDefaultFilters } from "@/lib/filters";
 import type { AuctionFilters } from "@/lib/types";
@@ -67,6 +68,31 @@ function FilterSelect({
   );
 }
 
+const CHIP_LABELS: { key: keyof AuctionFilters; all: string; prefix?: string }[] = [
+  { key: "county", all: "all" },
+  { key: "city", all: "all" },
+  { key: "auctionType", all: "all" },
+  { key: "date", all: "all" },
+  { key: "price", all: "all" },
+  { key: "yearBuilt", all: "all", prefix: "Built" },
+  { key: "propertyType", all: "all" },
+];
+
+function chipText(key: keyof AuctionFilters, value: string): string {
+  const lists = {
+    auctionType: AUCTION_TYPES,
+    date: DATE_RANGES,
+    price: PRICE_RANGES,
+    yearBuilt: YEAR_BUILT_RANGES,
+    propertyType: PROPERTY_TYPES,
+  } as const;
+  if (key in lists) {
+    const match = lists[key as keyof typeof lists].find((item) => item.value === value);
+    if (match) return match.label;
+  }
+  return value;
+}
+
 export function FilterBar({
   showSearch = true,
   showSort = true,
@@ -80,7 +106,8 @@ export function FilterBar({
   const { filters, update, clear } = useAuctionFilters();
   const [query, setQuery] = useState(filters.q);
   const [prevQ, setPrevQ] = useState(filters.q);
-  const needsMore = filters.city !== "all" || filters.propertyType !== "all";
+  const cityOptions = citiesForCounty(filters.county);
+  const needsMore = filters.propertyType !== "all";
   const [showMore, setShowMore] = useState(needsMore);
   const [prevNeedsMore, setPrevNeedsMore] = useState(needsMore);
 
@@ -101,6 +128,7 @@ export function FilterBar({
 
   const active = countActiveFilters(filters);
   const canClear = !isDefaultFilters(filters) || query !== filters.q;
+  const chips = CHIP_LABELS.filter(({ key, all }) => filters[key] && filters[key] !== all);
 
   return (
     <div className="space-y-3">
@@ -117,15 +145,14 @@ export function FilterBar({
             <Input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search address, city, county, ZIP, parcel ID..."
+              placeholder="Search address, city, ZIP, parcel, or year built"
               className="h-10 bg-white pl-9"
             />
           </div>
-          <Button type="submit" variant="default" className="h-10">
-            <Filter className="size-4" />
+          <Button type="submit" variant="default" className="h-10 px-4">
             Search
             {active > 0 ? (
-              <span className="ml-1 rounded-full bg-white/20 px-1.5 text-xs">
+              <span className="ml-1 rounded-full bg-white/20 px-1.5 text-xs tabular-nums">
                 {active}
               </span>
             ) : null}
@@ -143,7 +170,7 @@ export function FilterBar({
             }}
           >
             <X className="size-4" />
-            Clear filters
+            Clear
           </Button>
           {action}
         </form>
@@ -162,7 +189,7 @@ export function FilterBar({
             }}
           >
             <X className="size-4" />
-            Clear filters
+            Clear
           </Button>
         </div>
       )}
@@ -170,47 +197,59 @@ export function FilterBar({
       <div className="flex flex-wrap items-center gap-2">
         <FilterSelect
           value={filters.county}
-          onChange={(county) => patch({ county })}
+          onChange={(county) => {
+            const cities = citiesForCounty(county);
+            const city =
+              filters.city !== "all" && cities.includes(filters.city)
+                ? filters.city
+                : "all";
+            patch({ county, city });
+          }}
           placeholder="County"
           items={COUNTIES}
         />
         <FilterSelect
+          value={cityOptions.includes(filters.city) ? filters.city : "all"}
+          onChange={(city) => patch({ city })}
+          placeholder="City"
+          items={cityOptions}
+        />
+        <FilterSelect
           value={filters.auctionType}
           onChange={(auctionType) => patch({ auctionType })}
-          placeholder="Auction Type"
+          placeholder="Auction type"
           items={AUCTION_TYPES}
-          widthClass="w-[170px]"
+          widthClass="w-[160px]"
         />
         <FilterSelect
           value={filters.date}
           onChange={(date) => patch({ date })}
-          placeholder="Auction Date"
+          placeholder="Auction date"
           items={DATE_RANGES}
-          widthClass="w-[160px]"
+          widthClass="w-[150px]"
         />
         <FilterSelect
           value={filters.price}
           onChange={(price) => patch({ price })}
-          placeholder="Price Range"
+          placeholder="Opening bid"
           items={PRICE_RANGES}
-          widthClass="w-[170px]"
+          widthClass="w-[150px]"
+        />
+        <FilterSelect
+          value={filters.yearBuilt}
+          onChange={(yearBuilt) => patch({ yearBuilt })}
+          placeholder="Year built"
+          items={YEAR_BUILT_RANGES}
+          widthClass="w-[150px]"
         />
         {showMore ? (
-          <>
-            <FilterSelect
-              value={filters.city}
-              onChange={(city) => patch({ city })}
-              placeholder="City"
-              items={CITIES}
-            />
-            <FilterSelect
-              value={filters.propertyType}
-              onChange={(propertyType) => patch({ propertyType })}
-              placeholder="Property Type"
-              items={PROPERTY_TYPES}
-              widthClass="w-[170px]"
-            />
-          </>
+          <FilterSelect
+            value={filters.propertyType}
+            onChange={(propertyType) => patch({ propertyType })}
+            placeholder="Property type"
+            items={PROPERTY_TYPES}
+            widthClass="w-[160px]"
+          />
         ) : null}
         <Button
           variant="ghost"
@@ -219,7 +258,7 @@ export function FilterBar({
           onClick={() => setShowMore((value) => !value)}
         >
           <SlidersHorizontal className="size-3.5" />
-          {showMore ? "Fewer filters" : "More filters"}
+          {showMore ? "Fewer filters" : "More"}
         </Button>
         {showSort ? (
           <div className="ml-auto">
@@ -228,11 +267,41 @@ export function FilterBar({
               onChange={(sort) => patch({ sort })}
               placeholder="Sort"
               items={SORT_OPTIONS}
-              widthClass="w-[170px]"
+              widthClass="w-[160px]"
             />
           </div>
         ) : null}
       </div>
+
+      {chips.length > 0 || filters.q ? (
+        <div className="flex flex-wrap gap-1.5">
+          {filters.q ? (
+            <button
+              type="button"
+              onClick={() => {
+                setQuery("");
+                patch({ q: "" });
+              }}
+              className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-2.5 py-0.5 text-xs text-slate-600 hover:border-slate-300"
+            >
+              “{filters.q}”
+              <X className="size-3" />
+            </button>
+          ) : null}
+          {chips.map(({ key, prefix }) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => patch({ [key]: "all" })}
+              className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-2.5 py-0.5 text-xs text-slate-600 hover:border-slate-300"
+            >
+              {prefix ? `${prefix} ` : ""}
+              {chipText(key, filters[key])}
+              <X className="size-3" />
+            </button>
+          ))}
+        </div>
+      ) : null}
     </div>
   );
 }

@@ -4,6 +4,17 @@ import { DEFAULT_FILTERS } from "@/lib/constants";
 import { isInDateRange } from "@/lib/data";
 import type { Auction, AuctionFilters } from "@/lib/types";
 
+export function matchesYearBuilt(yearBuilt: number, range: string): boolean {
+  if (range === "unknown") return !yearBuilt;
+  if (!yearBuilt) return false;
+  if (range === "pre-1960") return yearBuilt < 1960;
+  if (range === "1960-1979") return yearBuilt >= 1960 && yearBuilt <= 1979;
+  if (range === "1980-1999") return yearBuilt >= 1980 && yearBuilt <= 1999;
+  if (range === "2000-2009") return yearBuilt >= 2000 && yearBuilt <= 2009;
+  if (range === "2010-plus") return yearBuilt >= 2010;
+  return true;
+}
+
 export function filtersFromSearchParams(
   params: URLSearchParams
 ): AuctionFilters {
@@ -15,6 +26,7 @@ export function filtersFromSearchParams(
     date: params.get("date") ?? DEFAULT_FILTERS.date,
     price: params.get("price") ?? DEFAULT_FILTERS.price,
     propertyType: params.get("property") ?? DEFAULT_FILTERS.propertyType,
+    yearBuilt: params.get("year") ?? DEFAULT_FILTERS.yearBuilt,
     sort: params.get("sort") ?? DEFAULT_FILTERS.sort,
   };
 }
@@ -28,6 +40,7 @@ export function filtersToSearchParams(filters: AuctionFilters): URLSearchParams 
   if (filters.date !== "all") params.set("date", filters.date);
   if (filters.price !== "all") params.set("price", filters.price);
   if (filters.propertyType !== "all") params.set("property", filters.propertyType);
+  if (filters.yearBuilt !== "all") params.set("year", filters.yearBuilt);
   if (filters.sort !== "date-asc") params.set("sort", filters.sort);
   return params;
 }
@@ -46,6 +59,7 @@ export function filterAuctions(
         auction.county,
         auction.zip,
         auction.parcelId,
+        auction.yearBuilt ? String(auction.yearBuilt) : "",
       ]
         .join(" ")
         .toLowerCase();
@@ -81,6 +95,9 @@ export function filterAuctions(
       }
       if (filters.price === "500-plus" && bid < 500000) return false;
     }
+    if (filters.yearBuilt !== "all" && !matchesYearBuilt(auction.yearBuilt, filters.yearBuilt)) {
+      return false;
+    }
     return true;
   });
 
@@ -90,6 +107,13 @@ export function filterAuctions(
     }
     if (filters.sort === "price-asc") return a.startingBid - b.startingBid;
     if (filters.sort === "price-desc") return b.startingBid - a.startingBid;
+    if (filters.sort === "value-desc") return (b.zestimate || 0) - (a.zestimate || 0);
+    if (filters.sort === "year-desc") return (b.yearBuilt || 0) - (a.yearBuilt || 0);
+    if (filters.sort === "year-asc") {
+      const ay = a.yearBuilt || 9999;
+      const by = b.yearBuilt || 9999;
+      return ay - by;
+    }
     if (filters.sort === "verified") {
       return parseISO(b.lastVerified).getTime() - parseISO(a.lastVerified).getTime();
     }
@@ -106,6 +130,7 @@ export function countActiveFilters(filters: AuctionFilters): number {
   if (filters.date !== "all") count += 1;
   if (filters.price !== "all") count += 1;
   if (filters.propertyType !== "all") count += 1;
+  if (filters.yearBuilt !== "all") count += 1;
   return count;
 }
 
@@ -118,6 +143,7 @@ export function hasFilterParams(params: URLSearchParams): boolean {
     params.has("date") ||
     params.has("price") ||
     params.has("property") ||
+    params.has("year") ||
     params.has("sort")
   );
 }
@@ -131,6 +157,7 @@ export function filtersEqual(a: AuctionFilters, b: AuctionFilters): boolean {
     a.date === b.date &&
     a.price === b.price &&
     a.propertyType === b.propertyType &&
+    a.yearBuilt === b.yearBuilt &&
     a.sort === b.sort
   );
 }

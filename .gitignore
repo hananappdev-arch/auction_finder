@@ -39,4 +39,5 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-assets/
+# local parcel lookup cache
+/data/parcel-cache.json

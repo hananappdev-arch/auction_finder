@@ -21,7 +21,7 @@ function AuctionsContent() {
     <div className="mx-auto max-w-[1100px] space-y-6">
       <PageHeader
         title="Auctions"
-        description="Public trustee and county calendars for North Carolina. Filters stay in this browser until you click Clear filters."
+        description="Public trustee and county calendars for North Carolina. Filter by county, bid, or year built — filters stay until you clear them."
       />
       <FilterBar />
       <p className="text-sm text-slate-500">

@@ -65,11 +65,23 @@ export const PRICE_RANGES = [
   { value: "500-plus", label: "$500k+" },
 ] as const;
 
+export const YEAR_BUILT_RANGES = [
+  { value: "pre-1960", label: "Before 1960" },
+  { value: "1960-1979", label: "1960–1979" },
+  { value: "1980-1999", label: "1980–1999" },
+  { value: "2000-2009", label: "2000–2009" },
+  { value: "2010-plus", label: "2010 or newer" },
+  { value: "unknown", label: "Year unknown" },
+] as const;
+
 export const SORT_OPTIONS = [
   { value: "date-asc", label: "Auction Date" },
   { value: "date-desc", label: "Date (Latest)" },
   { value: "price-asc", label: "Starting Bid" },
   { value: "price-desc", label: "Bid (High–Low)" },
+  { value: "value-desc", label: "Est. value" },
+  { value: "year-desc", label: "Newest homes" },
+  { value: "year-asc", label: "Oldest homes" },
   { value: "verified", label: "Recently Verified" },
 ] as const;
 
@@ -81,6 +93,7 @@ export const DEFAULT_FILTERS: AuctionFilters = {
   date: "all",
   price: "all",
   propertyType: "all",
+  yearBuilt: "all",
   sort: "date-asc",
 };
 

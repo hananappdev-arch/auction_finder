@@ -84,7 +84,7 @@ export function PropertyDetailView({ auction }: { auction: Auction }) {
                 value={formatCurrency(auction.startingBid)}
               />
               <InfoRow
-                label="Zillow estimate"
+                label="Est. value"
                 value={
                   auction.zestimate ? (
                     <a
@@ -188,6 +188,12 @@ export function PropertyDetailView({ auction }: { auction: Auction }) {
                     label="Year Built"
                     value={auction.yearBuilt || "—"}
                   />
+                  {auction.taxValue ? (
+                    <InfoRow
+                      label="Tax value"
+                      value={formatCurrency(auction.taxValue)}
+                    />
+                  ) : null}
                   <InfoRow label="Zoning" value={auction.zoning} />
                   <InfoRow label="Parcel / SP #" value={auction.parcelId} />
                   {auction.caseNumber ? (
@@ -333,24 +339,26 @@ export function PropertyDetailView({ auction }: { auction: Auction }) {
               </CardHeader>
               <CardContent className="space-y-3 pt-4 text-sm text-slate-600">
                 <p>
-                  Zillow Research puts a typical home here at{" "}
-                  <span className="font-medium text-slate-900">
-                    {formatCurrency(auction.zestimate)}
-                  </span>
-                  {auction.zestimateScope === "zip"
-                    ? ` (ZIP ${auction.zip})`
-                    : auction.zestimateScope === "county"
-                      ? ` (${auction.county} County)`
-                      : ""}
-                  . That is an area index, not a property-level Zestimate.{" "}
+                  {auction.zestimateScope === "property"
+                    ? "Estimated market value for this address uses the county tax assessment adjusted by North Carolina’s published sales-assessment ratio — the public-records baseline Zillow uses for off-market homes."
+                    : auction.zestimate
+                      ? `No tax card matched this address, so the figure is Zillow’s typical-home index${
+                          auction.zestimateScope === "zip"
+                            ? ` for ZIP ${auction.zip}`
+                            : auction.zestimateScope === "county"
+                              ? ` for ${auction.county} County`
+                              : ""
+                        }.`
+                      : "No estimate is published for this address."}{" "}
                   <a
                     href={auction.zillowUrl}
                     target="_blank"
                     rel="noreferrer"
                     className="font-medium text-blue-600 hover:text-blue-700"
                   >
-                    Open on Zillow
+                    Open the live Zestimate on Zillow
                   </a>
+                  .
                 </p>
                 <p>
                   Trustee calendars do not publish rehab or profit. Confirm occupancy,

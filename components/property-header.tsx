@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, Share2 } from "lucide-react";
+import { ArrowLeft, ExternalLink, Share2 } from "lucide-react";
 import { toast } from "sonner";
 
+import { PropertyFacts } from "@/components/property-facts";
 import { StatusBadge } from "@/components/status-badge";
 import { WatchButton } from "@/components/watch-button";
-import { Button } from "@/components/ui/button";
-import { formatAuctionDateTime } from "@/lib/format";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { formatAuctionDateTime, formatCurrency } from "@/lib/format";
 import type { Auction } from "@/lib/types";
 
 export function PropertyHeader({ auction }: { auction: Auction }) {
@@ -41,12 +42,28 @@ export function PropertyHeader({ auction }: { auction: Auction }) {
           <p className="mt-1 text-sm text-slate-500">
             {auction.city}, {auction.county} County, NC {auction.zip}
           </p>
-          <p className="mt-1 text-sm font-medium text-slate-700">
+          <PropertyFacts auction={auction} className="mt-1.5 text-sm" />
+          <p className="mt-1.5 text-sm font-medium text-slate-700">
             Auction {formatAuctionDateTime(auction.auctionDate)}
+            {auction.zestimate ? (
+              <span className="font-normal text-slate-500">
+                {" "}
+                · Est. {formatCurrency(auction.zestimate)}
+              </span>
+            ) : null}
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <WatchButton auctionId={auction.id} variant="button" />
+          <a
+            href={auction.zillowUrl}
+            target="_blank"
+            rel="noreferrer"
+            className={buttonVariants({ variant: "outline" })}
+          >
+            <ExternalLink className="size-4" />
+            Zillow
+          </a>
           <Button variant="outline" onClick={share}>
             <Share2 className="size-4" />
             Share

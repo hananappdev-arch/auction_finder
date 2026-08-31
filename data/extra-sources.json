@@ -250,6 +250,6 @@
     "enabled": true,
     "errors": 0,
     "listings": 0,
-    "notes": "Public Zillow Home Value Index used for the typical-home estimate on each listing (ZIP, else county). Not a property-level Zestimate."
+    "notes": "Zillow Home Value Index is the fallback when a tax card is not matched. Listing estimates prefer NC OneMap assessed value adjusted by the NCDOR county sales ratio."
   }
 ]

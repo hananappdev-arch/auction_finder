@@ -84,14 +84,21 @@ export function zestimateCaption(
   county: string,
   asOf: string
 ): string {
+  if (scope === "property") return `This property · ${asOf}`;
   if (scope === "zip") return `Typical home in ZIP ${zip} · ${asOf}`;
   if (scope === "county") return `Typical ${county} County home · ${asOf}`;
-  return "No Zillow index for this ZIP";
+  return "No estimate published";
 }
 
-export function zestimateLabel(auction: Pick<Auction, "zestimate" | "zestimateScope">): string {
+export function zestimateLabel(
+  auction: Pick<Auction, "zestimate" | "zestimateScope">
+): string {
   if (!auction.zestimate || auction.zestimateScope === "none") {
-    return "Zillow est. unavailable";
+    return "Est. value unavailable";
   }
-  return `Zillow est. ${formatCurrency(auction.zestimate)}`;
+  return `Est. value ${formatCurrency(auction.zestimate)}`;
+}
+
+export function formatYearBuilt(year: number): string {
+  return year ? String(year) : "—";
 }

@@ -15,15 +15,17 @@ export default function WatchlistPage() {
   const auctions = getAuctions().filter((auction) => ids.includes(auction.id));
 
   function exportCsv() {
-    const header = "Address,City,County,Auction Date,Current Bid,Status\n";
+    const header = "Address,City,County,Year Built,Auction Date,Opening Bid,Est Value,Status\n";
     const rows = auctions
       .map((auction) =>
         [
           auction.address,
           auction.city,
           auction.county,
+          auction.yearBuilt || "",
           auction.auctionDate,
           auction.currentBid ?? auction.startingBid,
+          auction.zestimate || "",
           auction.status,
         ].join(",")
       )

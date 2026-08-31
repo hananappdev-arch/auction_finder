@@ -25,18 +25,31 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { APP_NAME } from "@/lib/constants";
+import { DATASET_AS_OF } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
-const NAV_ITEMS = [
-  { href: "/", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/auctions", label: "Auctions", icon: Gavel },
-  { href: "/map", label: "Map", icon: Map },
-  { href: "/watchlist", label: "Watchlist", icon: Star },
-  { href: "/calendar", label: "Calendar", icon: Calendar },
-  { href: "/properties", label: "Properties", icon: Building2 },
-  { href: "/sources", label: "Sources", icon: Database },
-  { href: "/analytics", label: "Analytics", icon: BarChart3 },
-  { href: "/settings", label: "Settings", icon: Settings },
+const NAV_GROUPS = [
+  {
+    label: "Research",
+    items: [
+      { href: "/", label: "Dashboard", icon: LayoutDashboard },
+      { href: "/auctions", label: "Auctions", icon: Gavel },
+      { href: "/map", label: "Map", icon: Map },
+      { href: "/calendar", label: "Calendar", icon: Calendar },
+    ],
+  },
+  {
+    label: "Saved",
+    items: [{ href: "/watchlist", label: "Watchlist", icon: Star }],
+  },
+  {
+    label: "Data",
+    items: [
+      { href: "/properties", label: "Properties", icon: Building2 },
+      { href: "/sources", label: "Sources", icon: Database },
+      { href: "/analytics", label: "Analytics", icon: BarChart3 },
+    ],
+  },
 ];
 
 function isActivePath(pathname: string, href: string) {
@@ -48,32 +61,64 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
 
   return (
-    <nav className="flex flex-col gap-0.5 px-3">
-      {NAV_ITEMS.map((item) => {
-        const active = isActivePath(pathname, item.href);
-        const Icon = item.icon;
-        return (
-          <Link
-            key={item.href}
-            href={item.href}
-            onClick={onNavigate}
+    <nav className="flex flex-col gap-5 px-3">
+      {NAV_GROUPS.map((group) => (
+        <div key={group.label}>
+          <p className="px-3 pb-1.5 text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+            {group.label}
+          </p>
+          <div className="flex flex-col gap-0.5">
+            {group.items.map((item) => {
+              const active = isActivePath(pathname, item.href);
+              const Icon = item.icon;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={onNavigate}
+                  className={cn(
+                    "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                    active
+                      ? "bg-blue-50 text-blue-700"
+                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                  )}
+                >
+                  <Icon
+                    className={cn(
+                      "size-4 shrink-0",
+                      active ? "text-blue-600" : "text-slate-400"
+                    )}
+                  />
+                  {item.label}
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      ))}
+      <div>
+        <p className="px-3 pb-1.5 text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+          Account
+        </p>
+        <Link
+          href="/settings"
+          onClick={onNavigate}
+          className={cn(
+            "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+            isActivePath(pathname, "/settings")
+              ? "bg-blue-50 text-blue-700"
+              : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+          )}
+        >
+          <Settings
             className={cn(
-              "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
-              active
-                ? "bg-blue-50 text-blue-700"
-                : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+              "size-4 shrink-0",
+              isActivePath(pathname, "/settings") ? "text-blue-600" : "text-slate-400"
             )}
-          >
-            <Icon
-              className={cn(
-                "size-4 shrink-0",
-                active ? "text-blue-600" : "text-slate-400"
-              )}
-            />
-            {item.label}
-          </Link>
-        );
-      })}
+          />
+          Settings
+        </Link>
+      </div>
     </nav>
   );
 }
@@ -84,8 +129,11 @@ function Brand() {
       <span className="flex size-8 items-center justify-center rounded-lg bg-blue-600 text-white shadow-sm">
         <Building2 className="size-4" />
       </span>
-      <span className="text-[15px] font-semibold tracking-tight text-slate-900">
-        {APP_NAME}
+      <span>
+        <span className="block text-[15px] font-semibold tracking-tight text-slate-900">
+          {APP_NAME}
+        </span>
+        <span className="block text-[11px] text-slate-400">NC foreclosure research</span>
       </span>
     </Link>
   );
@@ -94,10 +142,10 @@ function Brand() {
 function SidebarFooter() {
   return (
     <div className="space-y-2 px-5 py-4 text-xs text-slate-500">
-      <p>Data updated: 12m ago</p>
+      <p>Snapshot {DATASET_AS_OF}</p>
       <p className="flex items-center gap-2">
         <span className="size-1.5 rounded-full bg-emerald-500" />
-        All systems operational
+        Public calendars loaded
       </p>
     </div>
   );

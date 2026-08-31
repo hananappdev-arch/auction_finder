@@ -22,7 +22,7 @@ function MapContent() {
           <div>
             <h1 className="text-lg font-semibold text-slate-900">Map</h1>
             <p className="text-sm text-slate-500">
-              {results.length} auctions across North Carolina · filters stay until cleared
+              {results.length} auctions across North Carolina
             </p>
           </div>
         </div>
