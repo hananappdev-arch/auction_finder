@@ -17,6 +17,7 @@ import { EmptyState } from "@/components/empty-state";
 import { MapPreview } from "@/components/map-preview";
 import { PageHeader } from "@/components/page-header";
 import { StatusBadge } from "@/components/status-badge";
+import { NotifyButton } from "@/components/notify-button";
 import { WatchButton } from "@/components/watch-button";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -216,6 +217,7 @@ function DashboardContent() {
                           {auction.city} · {formatCurrency(auction.startingBid)}
                         </p>
                       </Link>
+                      <NotifyButton auction={auction} />
                       <WatchButton auctionId={auction.id} />
                     </div>
                   ))

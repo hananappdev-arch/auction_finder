@@ -6,6 +6,7 @@ import { AuctionTypeBadge } from "@/components/auction-type-badge";
 import { PropertyFacts } from "@/components/property-facts";
 import { PropertyImage } from "@/components/property-image";
 import { StatusBadge } from "@/components/status-badge";
+import { NotifyButton } from "@/components/notify-button";
 import { WatchButton } from "@/components/watch-button";
 import {
   formatAuctionDateTime,
@@ -62,7 +63,10 @@ export function AuctionCard({
               {formatCurrency(auction.startingBid)}
             </span>
           </p>
-          <WatchButton auctionId={auction.id} />
+          <div className="flex items-center gap-0.5">
+            <NotifyButton auction={auction} />
+            <WatchButton auctionId={auction.id} />
+          </div>
         </div>
       </div>
     </Link>

@@ -5,7 +5,8 @@ export type PlanFeature =
   | "mlsComps"
   | "saleLienHistory"
   | "payoff"
-  | "propertyDetails";
+  | "propertyDetails"
+  | "alerts";
 
 export interface PlanDefinition {
   id: PlanId;
@@ -29,6 +30,7 @@ export const PLANS: Record<PlanId, PlanDefinition> = {
       saleLienHistory: false,
       payoff: false,
       propertyDetails: false,
+      alerts: false,
     },
   },
   investor: {
@@ -43,6 +45,7 @@ export const PLANS: Record<PlanId, PlanDefinition> = {
       saleLienHistory: false,
       payoff: false,
       propertyDetails: true,
+      alerts: true,
     },
   },
   pro: {
@@ -57,6 +60,7 @@ export const PLANS: Record<PlanId, PlanDefinition> = {
       saleLienHistory: true,
       payoff: true,
       propertyDetails: true,
+      alerts: true,
     },
   },
 };

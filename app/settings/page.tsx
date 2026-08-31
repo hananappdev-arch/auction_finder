@@ -288,6 +288,11 @@ export default function SettingsPage() {
               <CardTitle className="text-sm font-semibold">Notifications</CardTitle>
             </CardHeader>
             <CardContent>
+              <p className="border-b border-slate-100 py-4 text-sm text-slate-600">
+                In-app alerts (Investor and Pro) use the bell in the top-right.
+                Watch a listing, or get notified when a new auction is added to
+                a city or county. Email delivery is not connected yet.
+              </p>
               <SettingRow
                 label="Email notifications"
                 description="Digest of new auctions matching your defaults."

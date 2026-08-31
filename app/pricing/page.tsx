@@ -18,7 +18,7 @@ const HIGHLIGHTS: Record<PlanId, string[]> = {
   ],
   investor: [
     "Full property tabs and research notes",
-    "Unlimited watchlist and in-app estimates",
+    "Unlimited watchlist, estimates, and alerts",
     "Everything on Free",
   ],
   pro: [

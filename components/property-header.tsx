@@ -6,6 +6,7 @@ import { toast } from "sonner";
 
 import { PropertyFacts } from "@/components/property-facts";
 import { StatusBadge } from "@/components/status-badge";
+import { NotifyButton } from "@/components/notify-button";
 import { WatchButton } from "@/components/watch-button";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { formatAuctionDateTime } from "@/lib/format";
@@ -49,6 +50,7 @@ export function PropertyHeader({ auction }: { auction: Auction }) {
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <WatchButton auctionId={auction.id} variant="button" />
+          <NotifyButton auction={auction} variant="button" />
           <a
             href={auction.zillowUrl}
             target="_blank"
