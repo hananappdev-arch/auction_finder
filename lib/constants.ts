@@ -1,6 +1,6 @@
 import type { AuctionFilters, UserSettings } from "@/lib/types";
 
-export const APP_NAME = "NC Auction Finder";
+export const APP_NAME = "Auction Finder";
 
 export const COUNTIES = [
   "Guilford",

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { toast } from "sonner";
 
 import { PageHeader } from "@/components/page-header";
@@ -14,8 +15,10 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
+import { useAccount } from "@/lib/account-store";
 import { DATE_RANGES, RADIUS_OPTIONS } from "@/lib/constants";
 import { COUNTIES, getSources } from "@/lib/data";
+import { PLAN_ORDER, PLANS, type PlanId } from "@/lib/plans";
 import { useSettings } from "@/lib/settings-context";
 import type { UserSettings } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -49,6 +52,77 @@ function SettingRow({
       </div>
       <div className="sm:w-56">{children}</div>
     </div>
+  );
+}
+
+function AccountSettings() {
+  const { account, signedIn, plan, setPlan, signOut } = useAccount();
+
+  return (
+    <>
+      {signedIn && account ? (
+        <>
+          <p>
+            Signed in as{" "}
+            <span className="font-medium text-slate-900">{account.name}</span>{" "}
+            ({account.email}). Identity stays in this browser.
+          </p>
+          <SettingRow
+            label="Plan"
+            description="Stripe is not connected. Changing plan only previews Investor/Pro features."
+          >
+            <Select
+              value={plan}
+              items={PLAN_ORDER.map((id) => ({
+                value: id,
+                label: PLANS[id].name,
+              }))}
+              onValueChange={(value) => {
+                if (value) setPlan(String(value) as PlanId);
+              }}
+            >
+              <SelectTrigger className="w-full">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent alignItemWithTrigger={false}>
+                {PLAN_ORDER.map((id) => (
+                  <SelectItem key={id} value={id}>
+                    {PLANS[id].name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </SettingRow>
+          <div className="flex flex-wrap gap-2 pt-2">
+            <Button type="button" variant="outline" onClick={() => signOut()}>
+              Sign out
+            </Button>
+            <Button render={<Link href="/pricing" />} nativeButton={false}>
+              Compare plans
+            </Button>
+          </div>
+        </>
+      ) : (
+        <>
+          <p>
+            You are on the Free plan as a guest. Sign in to attach a plan to an
+            email on this device.
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <Button render={<Link href="/login" />} nativeButton={false}>
+              Sign in
+            </Button>
+            <Button
+              render={<Link href="/pricing" />}
+              nativeButton={false}
+              variant="outline"
+            >
+              Plans
+            </Button>
+          </div>
+        </>
+      )}
+    </>
   );
 }
 
@@ -305,7 +379,7 @@ export default function SettingsPage() {
             <CardContent className="space-y-3 py-4 text-sm text-slate-600">
               <p>Environment: personal / local mock data.</p>
               <p>Last successful source check: 12 minutes ago.</p>
-              <p>Scraping, email delivery, and multi-user accounts are not enabled yet.</p>
+              <p>Scraping, email delivery, and Stripe billing are not enabled yet.</p>
             </CardContent>
           </Card>
         ) : null}
@@ -315,12 +389,8 @@ export default function SettingsPage() {
             <CardHeader className="border-b">
               <CardTitle className="text-sm font-semibold">Account</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-3 py-4 text-sm text-slate-600">
-              <p>This build is private and does not include authentication.</p>
-              <p>
-                Watchlist and settings are stored in this browser so the app is
-                ready to swap in a user profile later.
-              </p>
+            <CardContent className="space-y-4 py-4 text-sm text-slate-600">
+              <AccountSettings />
             </CardContent>
           </Card>
         ) : null}

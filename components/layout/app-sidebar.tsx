@@ -7,6 +7,7 @@ import {
   BarChart3,
   Building2,
   Calendar,
+  CreditCard,
   Database,
   Gavel,
   LayoutDashboard,
@@ -24,6 +25,7 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
+import { useAccount } from "@/lib/account-store";
 import { APP_NAME } from "@/lib/constants";
 import { DATASET_AS_OF } from "@/lib/data";
 import { cn } from "@/lib/utils";
@@ -62,6 +64,19 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
 
   return (
     <nav className="flex flex-col gap-5 px-3">
+      <Link
+        href="/pricing"
+        onClick={onNavigate}
+        className={cn(
+          "flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors",
+          isActivePath(pathname, "/pricing")
+            ? "bg-blue-800"
+            : "bg-blue-600 hover:bg-blue-700"
+        )}
+      >
+        <CreditCard className="size-4 shrink-0" />
+        Plans
+      </Link>
       {NAV_GROUPS.map((group) => (
         <div key={group.label}>
           <p className="px-3 pb-1.5 text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
@@ -118,8 +133,38 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
           />
           Settings
         </Link>
+        <AccountNav onNavigate={onNavigate} />
       </div>
     </nav>
+  );
+}
+
+function AccountNav({ onNavigate }: { onNavigate?: () => void }) {
+  const pathname = usePathname();
+  const { signedIn, account, planInfo } = useAccount();
+
+  if (signedIn && account) {
+    return (
+      <div className="px-3 pt-2 text-xs text-slate-500">
+        <p className="truncate font-medium text-slate-700">{account.name}</p>
+        <p className="truncate">{planInfo.name} plan</p>
+      </div>
+    );
+  }
+
+  return (
+    <Link
+      href="/login"
+      onClick={onNavigate}
+      className={cn(
+        "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+        isActivePath(pathname, "/login")
+          ? "bg-blue-50 text-blue-700"
+          : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+      )}
+    >
+      Sign in
+    </Link>
   );
 }
 
@@ -133,7 +178,7 @@ function Brand() {
         <span className="block text-[15px] font-semibold tracking-tight text-slate-900">
           {APP_NAME}
         </span>
-        <span className="block text-[11px] text-slate-400">NC foreclosure research</span>
+        <span className="block text-[11px] text-slate-400">Foreclosure research</span>
       </span>
     </Link>
   );

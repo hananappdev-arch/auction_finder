@@ -10,7 +10,9 @@ export default function NotFound() {
         title="Page not found"
         description="That auction or route is not in the current dataset."
         action={
-          <Button render={<Link href="/auctions" />}>Back to Auctions</Button>
+          <Button render={<Link href="/auctions" />} nativeButton={false}>
+            Back to Auctions
+          </Button>
         }
       />
     </div>

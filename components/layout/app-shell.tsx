@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { AppSidebar, MobileNav } from "@/components/layout/app-sidebar";
@@ -17,6 +18,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <header className="flex h-14 items-center gap-3 border-b border-slate-200 bg-white px-4 lg:hidden">
           <MobileNav />
           <span className="text-sm font-semibold text-slate-900">{APP_NAME}</span>
+          <Link
+            href="/pricing"
+            className={cn(
+              "ml-auto rounded-lg px-3 py-1.5 text-sm font-semibold text-white",
+              pathname === "/pricing" ? "bg-blue-800" : "bg-blue-600 hover:bg-blue-700"
+            )}
+          >
+            Plans
+          </Link>
         </header>
         <main
           className={cn(

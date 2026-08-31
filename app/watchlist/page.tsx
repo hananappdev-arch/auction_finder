@@ -33,7 +33,7 @@ export default function WatchlistPage() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = "nc-auction-watchlist.csv";
+    link.download = "auction-finder-watchlist.csv";
     link.click();
     URL.revokeObjectURL(url);
     toast.success("Watchlist exported");
@@ -43,7 +43,7 @@ export default function WatchlistPage() {
     <div className="mx-auto max-w-[1200px]">
       <PageHeader
         title="Watchlist"
-        description="Properties you are actively tracking."
+        description="Properties you are actively tracking. Free plans are capped at 5."
         actions={
           <Button variant="outline" onClick={exportCsv} disabled={auctions.length === 0}>
             <Download className="size-4" />

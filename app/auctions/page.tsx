@@ -1,19 +1,61 @@
 "use client";
 
-import { Suspense } from "react";
+import { Suspense, useEffect, useState } from "react";
 
 import { AuctionCard } from "@/components/auction-card";
 import { EmptyState } from "@/components/empty-state";
 import { FilterBar } from "@/components/filter-bar";
+import { FreeAd } from "@/components/free-ad";
 import { LoadingState } from "@/components/loading-state";
 import { PageHeader } from "@/components/page-header";
+import { PaginationBar, PAGE_SIZES } from "@/components/pagination-bar";
+import { useAccount } from "@/lib/account-store";
 import { getAuctions } from "@/lib/data";
 import { useAuctionFilters } from "@/lib/filter-store";
 import { filterAuctions, isDefaultFilters } from "@/lib/filters";
 
+const PAGE_SIZE_KEY = "nc-auction-finder:page-size";
+
+function readPageSize(): number {
+  if (typeof window === "undefined") return 25;
+  const raw = window.localStorage.getItem(PAGE_SIZE_KEY);
+  const n = Number(raw);
+  return PAGE_SIZES.includes(n as (typeof PAGE_SIZES)[number]) ? n : 25;
+}
+
 function AuctionsContent() {
   const { filters, hydrated, clear } = useAuctionFilters();
+  const { planInfo } = useAccount();
   const results = filterAuctions(getAuctions(), filters);
+  const [pageSize, setPageSize] = useState(25);
+  const [page, setPage] = useState(1);
+
+  const filterKey = JSON.stringify(filters);
+
+  useEffect(() => {
+    setPageSize(readPageSize());
+  }, []);
+
+  useEffect(() => {
+    setPage(1);
+  }, [filterKey, pageSize]);
+
+  const totalPages = Math.max(1, Math.ceil(results.length / pageSize));
+  const currentPage = Math.min(page, totalPages);
+  const pageItems = results.slice(
+    (currentPage - 1) * pageSize,
+    currentPage * pageSize
+  );
+
+  function changePageSize(size: number) {
+    setPageSize(size);
+    window.localStorage.setItem(PAGE_SIZE_KEY, String(size));
+  }
+
+  function goToPage(next: number) {
+    setPage(next);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
 
   if (!hydrated) return <LoadingState />;
 
@@ -24,6 +66,7 @@ function AuctionsContent() {
         description="Public trustee and county calendars for North Carolina. Filter by county, bid, or year built — filters stay until you clear them."
       />
       <FilterBar />
+      {planInfo.ads ? <FreeAd /> : null}
       <p className="text-sm text-slate-500">
         {results.length} listing{results.length === 1 ? "" : "s"}
         {!isDefaultFilters(filters) ? " · filters saved" : ""}
@@ -43,11 +86,29 @@ function AuctionsContent() {
           }
         />
       ) : (
-        <div className="space-y-3">
-          {results.map((auction) => (
-            <AuctionCard key={auction.id} auction={auction} />
-          ))}
-        </div>
+        <>
+          <PaginationBar
+            total={results.length}
+            page={currentPage}
+            pageSize={pageSize}
+            onPageChange={goToPage}
+            onPageSizeChange={changePageSize}
+          />
+          <div className="space-y-3">
+            {pageItems.map((auction) => (
+              <AuctionCard key={auction.id} auction={auction} />
+            ))}
+          </div>
+          {results.length > pageSize ? (
+            <PaginationBar
+              total={results.length}
+              page={currentPage}
+              pageSize={pageSize}
+              onPageChange={goToPage}
+              onPageSizeChange={changePageSize}
+            />
+          ) : null}
+        </>
       )}
     </div>
   );

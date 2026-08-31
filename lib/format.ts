@@ -4,6 +4,7 @@ import type {
   AuctionStatus,
   AuctionType,
   PropertyType,
+  ZestimateScope,
 } from "@/lib/types";
 
 export function formatCurrency(value: number, compact = false): string {
@@ -47,6 +48,19 @@ export function formatParcelDate(value: string): string {
 
 export function formatNumber(value: number): string {
   return new Intl.NumberFormat("en-US").format(value);
+}
+
+export function estimateSourceLabel(scope: ZestimateScope): string {
+  if (scope === "property") {
+    return "Implied market from county assessed value and the NCDOR sales-assessment ratio — not a Zestimate";
+  }
+  if (scope === "zip") {
+    return "Typical home value for this ZIP (Zillow ZHVI) — not a property-level Zestimate";
+  }
+  if (scope === "county") {
+    return "Typical home value for this county (Zillow ZHVI) — not a property-level Zestimate";
+  }
+  return "No public-records estimate available";
 }
 
 export function formatAuctionDate(iso: string): string {

@@ -4,6 +4,8 @@ import { Star } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
+import { useAccount } from "@/lib/account-store";
+import { watchlistLimit } from "@/lib/plans";
 import { useWatchlist } from "@/lib/watchlist-context";
 import { cn } from "@/lib/utils";
 
@@ -14,12 +16,20 @@ export function WatchButton({
   auctionId: string;
   variant?: "icon" | "button";
 }) {
-  const { isWatched, toggleWatch } = useWatchlist();
+  const { isWatched, toggleWatch, ids } = useWatchlist();
+  const { plan, planInfo } = useAccount();
   const watched = isWatched(auctionId);
+  const limit = watchlistLimit(plan);
 
   function handleClick(event: React.MouseEvent) {
     event.preventDefault();
     event.stopPropagation();
+    if (!watched && limit !== null && ids.length >= limit) {
+      toast.error(
+        `${planInfo.name} watchlist is capped at ${limit}. Choose Investor or Pro in Plans (Stripe not connected yet).`
+      );
+      return;
+    }
     toggleWatch(auctionId);
     toast.success(watched ? "Removed from watchlist" : "Added to watchlist");
   }

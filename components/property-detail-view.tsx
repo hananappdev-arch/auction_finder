@@ -2,16 +2,22 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ExternalLink, FileText } from "lucide-react";
+import { ExternalLink, FileText, Lock } from "lucide-react";
 import { toast } from "sonner";
 
 import { AuctionMap } from "@/components/auction-map";
 import { AuctionTimeline } from "@/components/auction-timeline";
 import { AuctionTypeBadge } from "@/components/auction-type-badge";
 import { FinancialAnalysis } from "@/components/financial-analysis";
+import { FreeAd } from "@/components/free-ad";
+import { MarketValueCard } from "@/components/market-value-card";
+import { MlsComps } from "@/components/mls-comps";
+import { MortgagePayoff } from "@/components/mortgage-payoff";
 import { NearbyComps } from "@/components/nearby-comps";
+import { PlanGate } from "@/components/plan-gate";
 import { PropertyHeader } from "@/components/property-header";
 import { PropertyPhotos } from "@/components/property-photos";
+import { SaleLienHistory } from "@/components/sale-lien-history";
 import { SourceBadge } from "@/components/source-badge";
 import { StatusBadge } from "@/components/status-badge";
 import { Button } from "@/components/ui/button";
@@ -29,7 +35,18 @@ import {
   propertyTypeLabel,
 } from "@/lib/format";
 import type { Auction } from "@/lib/types";
+import { useAccount } from "@/lib/account-store";
+import { hasFeature } from "@/lib/plans";
 import { useWatchlist } from "@/lib/watchlist-context";
+
+const DETAIL_TABS = [
+  { value: "overview", label: "Overview" },
+  { value: "timeline", label: "Timeline" },
+  { value: "documents", label: "Documents" },
+  { value: "notes", label: "Notes" },
+  { value: "analysis", label: "Analysis" },
+  { value: "history", label: "History" },
+] as const;
 
 function InfoRow({ label, value }: { label: string; value: React.ReactNode }) {
   return (
@@ -43,6 +60,8 @@ function InfoRow({ label, value }: { label: string; value: React.ReactNode }) {
 export function PropertyDetailView({ auction }: { auction: Auction }) {
   const source = getSourceById(auction.sourceId);
   const { getNotes, setNotes } = useWatchlist();
+  const { plan, planInfo } = useAccount();
+  const canOpenTabs = hasFeature(plan, "propertyDetails");
   const [tab, setTab] = useState("overview");
   const storedNotes = getNotes(auction.id);
   const [notes, setLocalNotes] = useState(storedNotes || auction.notes);
@@ -55,12 +74,19 @@ export function PropertyDetailView({ auction }: { auction: Auction }) {
   return (
     <div className="mx-auto max-w-[1200px]">
       <PropertyHeader auction={auction} />
+      {planInfo.ads ? <div className="mb-6"><FreeAd /></div> : null}
 
-      <div className="grid gap-6 lg:grid-cols-5">
-        <div className="lg:col-span-3">
-          <PropertyPhotos auction={auction} />
-        </div>
-        <Card className="border border-slate-200 bg-white shadow-sm ring-0 lg:col-span-2">
+      <div className={canOpenTabs ? "grid gap-6 lg:grid-cols-5" : undefined}>
+        {canOpenTabs ? (
+          <div className="lg:col-span-3">
+            <PropertyPhotos auction={auction} />
+          </div>
+        ) : null}
+        <Card
+          className={`border border-slate-200 bg-white shadow-sm ring-0 ${
+            canOpenTabs ? "lg:col-span-2" : ""
+          }`}
+        >
           <CardHeader className="border-b pb-3">
             <CardTitle className="text-sm font-semibold">
               Auction Information
@@ -134,14 +160,26 @@ export function PropertyDetailView({ auction }: { auction: Auction }) {
         className="mt-8"
       >
         <TabsList variant="line" className="w-full justify-start overflow-x-auto">
-          <TabsTrigger value="overview">Overview</TabsTrigger>
-          <TabsTrigger value="timeline">Timeline</TabsTrigger>
-          <TabsTrigger value="documents">Documents</TabsTrigger>
-          <TabsTrigger value="notes">Notes</TabsTrigger>
-          <TabsTrigger value="analysis">Analysis</TabsTrigger>
-          <TabsTrigger value="history">History</TabsTrigger>
+          {DETAIL_TABS.map((item) => (
+            <TabsTrigger key={item.value} value={item.value}>
+              {item.label}
+              {canOpenTabs ? null : <Lock className="size-3 opacity-50" />}
+            </TabsTrigger>
+          ))}
         </TabsList>
 
+        {canOpenTabs ? null : (
+          <>
+            {DETAIL_TABS.map((item) => (
+              <TabsContent key={item.value} value={item.value} className="mt-6">
+                <PlanGate feature="propertyDetails" title={item.label} />
+              </TabsContent>
+            ))}
+          </>
+        )}
+
+        {canOpenTabs ? (
+        <>
         <TabsContent value="overview" keepMounted className="mt-6">
           <div className="grid gap-4 lg:grid-cols-3">
             <Card className="border border-slate-200 bg-white shadow-sm ring-0">
@@ -292,6 +330,12 @@ export function PropertyDetailView({ auction }: { auction: Auction }) {
           </div>
 
           <div className="mt-4">
+            <PlanGate feature="avm" title="Estimated market value">
+              <MarketValueCard auction={auction} />
+            </PlanGate>
+          </div>
+
+          <div className="mt-4">
             <NearbyComps auction={auction} />
           </div>
 
@@ -370,15 +414,16 @@ export function PropertyDetailView({ auction }: { auction: Auction }) {
                 </CardHeader>
                 <CardContent className="space-y-3 pt-4 text-sm text-slate-600">
                   <p>
-                    Enter your own after-repair value. We do not display an
-                    in-app estimate.{" "}
+                    Run your own ARV in the calculator. Investor and Pro also
+                    show an in-app estimate from tax records or ZHVI — still not
+                    a live Zestimate.{" "}
                     <a
                       href={auction.zillowUrl}
                       target="_blank"
                       rel="noreferrer"
                       className="font-medium text-blue-600 hover:text-blue-700"
                     >
-                      Check the live Zestimate on Zillow
+                      Check Zillow
                     </a>
                     .
                   </p>
@@ -390,6 +435,12 @@ export function PropertyDetailView({ auction }: { auction: Auction }) {
                 </CardContent>
               </Card>
               <NearbyComps auction={auction} />
+              <PlanGate feature="mlsComps" title="MLS-style comps">
+                <MlsComps auction={auction} />
+              </PlanGate>
+              <PlanGate feature="payoff" title="Mortgage payoff">
+                <MortgagePayoff auction={auction} />
+              </PlanGate>
             </div>
           </div>
         </TabsContent>
@@ -415,7 +466,14 @@ export function PropertyDetailView({ auction }: { auction: Auction }) {
               ))}
             </ol>
           </Card>
+          <div className="mt-4">
+            <PlanGate feature="saleLienHistory" title="Sale and lien history">
+              <SaleLienHistory auction={auction} />
+            </PlanGate>
+          </div>
         </TabsContent>
+        </>
+        ) : null}
       </Tabs>
     </div>
   );
