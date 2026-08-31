@@ -8,7 +8,7 @@ import { PropertyFacts } from "@/components/property-facts";
 import { StatusBadge } from "@/components/status-badge";
 import { WatchButton } from "@/components/watch-button";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { formatAuctionDateTime, formatCurrency } from "@/lib/format";
+import { formatAuctionDateTime } from "@/lib/format";
 import type { Auction } from "@/lib/types";
 
 export function PropertyHeader({ auction }: { auction: Auction }) {
@@ -45,12 +45,6 @@ export function PropertyHeader({ auction }: { auction: Auction }) {
           <PropertyFacts auction={auction} className="mt-1.5 text-sm" />
           <p className="mt-1.5 text-sm font-medium text-slate-700">
             Auction {formatAuctionDateTime(auction.auctionDate)}
-            {auction.zestimate ? (
-              <span className="font-normal text-slate-500">
-                {" "}
-                · Est. {formatCurrency(auction.zestimate)}
-              </span>
-            ) : null}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">

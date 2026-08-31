@@ -79,7 +79,6 @@ export const SORT_OPTIONS = [
   { value: "date-desc", label: "Date (Latest)" },
   { value: "price-asc", label: "Starting Bid" },
   { value: "price-desc", label: "Bid (High–Low)" },
-  { value: "value-desc", label: "Est. value" },
   { value: "year-desc", label: "Newest homes" },
   { value: "year-asc", label: "Oldest homes" },
   { value: "verified", label: "Recently Verified" },

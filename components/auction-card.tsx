@@ -10,7 +10,6 @@ import { WatchButton } from "@/components/watch-button";
 import {
   formatAuctionDateTime,
   formatCurrency,
-  zestimateLabel,
 } from "@/lib/format";
 import type { Auction } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -63,7 +62,6 @@ export function AuctionCard({
               {formatCurrency(auction.startingBid)}
             </span>
           </p>
-          <p className="text-sm text-slate-500">{zestimateLabel(auction)}</p>
           <WatchButton auctionId={auction.id} />
         </div>
       </div>

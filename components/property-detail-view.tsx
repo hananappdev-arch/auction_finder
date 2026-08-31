@@ -84,23 +84,6 @@ export function PropertyDetailView({ auction }: { auction: Auction }) {
                 value={formatCurrency(auction.startingBid)}
               />
               <InfoRow
-                label="Est. value"
-                value={
-                  auction.zestimate ? (
-                    <a
-                      href={auction.zillowUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-blue-600 hover:text-blue-700"
-                    >
-                      {formatCurrency(auction.zestimate)}
-                    </a>
-                  ) : (
-                    "Not published"
-                  )
-                }
-              />
-              <InfoRow
                 label="Current Bid"
                 value={formatCurrency(auction.currentBid ?? auction.startingBid)}
               />
@@ -339,24 +322,15 @@ export function PropertyDetailView({ auction }: { auction: Auction }) {
               </CardHeader>
               <CardContent className="space-y-3 pt-4 text-sm text-slate-600">
                 <p>
-                  {auction.zestimateScope === "property"
-                    ? "Estimated market value for this address uses the county tax assessment adjusted by North Carolina’s published sales-assessment ratio — the public-records baseline Zillow uses for off-market homes."
-                    : auction.zestimate
-                      ? `No tax card matched this address, so the figure is Zillow’s typical-home index${
-                          auction.zestimateScope === "zip"
-                            ? ` for ZIP ${auction.zip}`
-                            : auction.zestimateScope === "county"
-                              ? ` for ${auction.county} County`
-                              : ""
-                        }.`
-                      : "No estimate is published for this address."}{" "}
+                  Market value is not published on trustee calendars, and we do not
+                  display a Zestimate here.{" "}
                   <a
                     href={auction.zillowUrl}
                     target="_blank"
                     rel="noreferrer"
                     className="font-medium text-blue-600 hover:text-blue-700"
                   >
-                    Open the live Zestimate on Zillow
+                    Check the live Zestimate on Zillow
                   </a>
                   .
                 </p>

@@ -107,7 +107,6 @@ export function filterAuctions(
     }
     if (filters.sort === "price-asc") return a.startingBid - b.startingBid;
     if (filters.sort === "price-desc") return b.startingBid - a.startingBid;
-    if (filters.sort === "value-desc") return (b.zestimate || 0) - (a.zestimate || 0);
     if (filters.sort === "year-desc") return (b.yearBuilt || 0) - (a.yearBuilt || 0);
     if (filters.sort === "year-asc") {
       const ay = a.yearBuilt || 9999;
