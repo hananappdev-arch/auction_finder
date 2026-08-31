@@ -47,6 +47,9 @@ interface RawListing {
   lotSize: string;
   yearBuilt: number;
   taxValue?: number;
+  landValue?: number;
+  improvementValue?: number;
+  lastSaleDate?: string;
   zoning: string;
   parcelId: string;
   caseNumber?: string;
@@ -176,18 +179,48 @@ function documents(listedAt: string, url: string, sp?: string): AuctionDocument[
   return docs;
 }
 
-function history(listedAt: string, sourceName: string, bid: number): HistoryEvent[] {
+function historyIso(value: string, fallback: string): string {
+  if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return `${value}T12:00:00`;
+  if (value) return value;
+  return fallback;
+}
+
+function history(
+  listedAt: string,
+  sourceName: string,
+  bid: number,
+  lastSaleDate?: string,
+  bookPage?: string
+): HistoryEvent[] {
   const bidText =
     bid > 0
       ? `published opening bid ${bid.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 })}`
       : "no published opening bid (often posted the morning of sale)";
-  return [
+  const events: HistoryEvent[] = [
     {
       date: listedAt,
-      label: "Ingested from public calendar",
-      detail: `${sourceName} — ${bidText}.`,
+      label: "Listed on public trustee calendar",
+      detail: `${sourceName} — ${bidText}. Ingested into this research set from the firm or county sale grid.`,
     },
   ];
+  if (lastSaleDate) {
+    events.push({
+      date: historyIso(lastSaleDate, listedAt),
+      label: "Last recorded parcel sale",
+      detail:
+        "Date from the county tax card (NC OneMap). Confirm on county GIS — parcel matches can be wrong. This is not a Zestimate or market value.",
+    });
+  }
+  if (bookPage && bookPage !== "Not published") {
+    events.push({
+      date: listedAt,
+      label: "Deed of trust book/page",
+      detail: `${bookPage}. Use this with the trustee to look up the instrument. It is not a published loan balance or payoff amount.`,
+    });
+  }
+  return events.sort(
+    (a, b) => parseISO(b.date).getTime() - parseISO(a.date).getTime()
+  );
 }
 
 export const sources: DataSource[] = (catalog.sources as RawSource[]).map(
@@ -209,6 +242,9 @@ export const auctions: Auction[] = (catalog.listings as RawListing[]).map(
     return {
       ...row,
       taxValue: row.taxValue ?? 0,
+      landValue: row.landValue ?? 0,
+      improvementValue: row.improvementValue ?? 0,
+      lastSaleDate: row.lastSaleDate ?? "",
       currentBid: row.startingBid || undefined,
       lastVerified: listedAt,
       lastUpdated: listedAt,
@@ -217,7 +253,13 @@ export const auctions: Auction[] = (catalog.listings as RawListing[]).map(
       financial: financialFromEstimate(row.startingBid, estimate.zestimate),
       timeline: timeline(row.auctionDate, name),
       documents: documents(listedAt, row.originalNoticeUrl, row.spNumber),
-      history: history(listedAt, name, row.startingBid),
+      history: history(
+        listedAt,
+        name,
+        row.startingBid,
+        row.lastSaleDate,
+        row.bookPage
+      ),
       status: past ? "upcoming" : row.status,
       watched: false,
       zestimate: estimate.zestimate,

@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
-"""Attach year built, coordinates, and a property-level market estimate.
+"""Attach year built, coordinates, and county tax-card fields from NC OneMap.
 
-Zillow does not publish a self-serve Zestimate API. This script looks up each
-address in NC OneMap (county tax parcels) and converts assessed value to an
-estimated market value with the NCDOR county sales-assessment ratio — the
-same public-records inputs Zillow's model is anchored to for off-market homes.
+Looks up each address in NC OneMap (public GIS, $0) and stores assessed
+value, land/improvement value, and last recorded sale date when present.
+Also converts assessed value to an internal research estimate with the
+NCDOR county sales-assessment ratio — never shown in-app as a Zestimate.
 
 Run after ingest:  py scripts/enrich-parcels.py
+Cache-only backfill:  py scripts/enrich-parcels.py --cache-only
+Refresh sale dates:   py scripts/enrich-parcels.py --refresh-sale
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import re
 import time
@@ -18,6 +21,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -95,7 +99,8 @@ def query_parcels(where: str, limit: int = 40) -> list[dict]:
         "where": where,
         "outFields": (
             "siteadd,saddno,saddstr,structyear,parval,improvval,landval,"
-            "gisacres,recareano,recareatx,szip,scity,cntyname,parusedesc,parno"
+            "gisacres,recareano,recareatx,szip,scity,cntyname,parusedesc,parno,"
+            "saledate,saledatetx"
         ),
         "f": "json",
         "returnGeometry": "true",
@@ -191,6 +196,48 @@ def lookup_chunk(county: str, chunk: list[dict]) -> dict[str, dict | None]:
     return found
 
 
+def money_field(value: object) -> int:
+    if isinstance(value, (int, float)) and value > 0:
+        return int(round(float(value)))
+    return 0
+
+
+def format_sale_date(attrs: dict) -> str:
+    text = attrs.get("saledatetx")
+    if isinstance(text, str):
+        raw = text.strip()
+        if raw and raw.lower() not in ("0", "none", "null", "n/a", "na"):
+            date_part = raw.split()[0].replace(".", "/").replace("-", "/")
+            for fmt in ("%Y/%m/%d", "%m/%d/%Y", "%Y%m%d", "%m/%d/%y"):
+                try:
+                    return datetime.strptime(date_part, fmt).strftime("%Y-%m-%d")
+                except ValueError:
+                    continue
+            compact = re.sub(r"\D", "", raw)[:8]
+            if len(compact) == 8 and compact.startswith(("19", "20")):
+                try:
+                    return datetime.strptime(compact, "%Y%m%d").strftime("%Y-%m-%d")
+                except ValueError:
+                    pass
+    ms = attrs.get("saledate")
+    if isinstance(ms, (int, float)) and ms > 0:
+        seconds = ms / 1000.0 if ms > 1e11 else float(ms)
+        try:
+            dt = datetime.fromtimestamp(seconds, tz=timezone.utc)
+            if 1900 <= dt.year <= 2030:
+                return dt.strftime("%Y-%m-%d")
+        except (OSError, OverflowError, ValueError):
+            pass
+    return ""
+
+
+def cache_has_sale_fields(cached: dict | None) -> bool:
+    if not cached or not cached.get("ok") or not cached.get("parcel"):
+        return False
+    attrs = (cached.get("parcel") or {}).get("attributes") or {}
+    return "saledate" in attrs or "saledatetx" in attrs
+
+
 def format_acres(recareano: float | None, gisacres: float | None) -> str | None:
     acres = None
     for value in (recareano, gisacres):
@@ -248,12 +295,36 @@ def apply_parcel(item: dict, parcel: dict) -> None:
     zoning = attrs.get("parusedesc")
     if zoning and (item.get("zoning") in (None, "", "Not published")):
         item["zoning"] = str(zoning)
+    land = money_field(attrs.get("landval"))
+    if land:
+        item["landValue"] = land
+    improv = money_field(attrs.get("improvval"))
+    if improv:
+        item["improvementValue"] = improv
+    if isinstance(parval, (int, float)) and parval >= 1000:
+        item["taxValue"] = int(round(parval))
+    sale = format_sale_date(attrs)
+    if sale:
+        item["lastSaleDate"] = sale
 
 
 CHUNK = 12
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--cache-only",
+        action="store_true",
+        help="Apply cached parcels only; skip live NC OneMap lookups",
+    )
+    parser.add_argument(
+        "--refresh-sale",
+        action="store_true",
+        help="Re-query parcels whose cache is missing saledate fields",
+    )
+    args = parser.parse_args()
+
     payload = json.loads(SALES.read_text(encoding="utf-8"))
     listings: list[dict] = payload["listings"]
     cache = load_cache()
@@ -265,10 +336,19 @@ def main() -> None:
     pending: dict[str, list[dict]] = {}
     for item in listings:
         cached = cache.get(item["id"])
-        if cached and cached.get("ok") and cached.get("parcel"):
+        complete = cached and cached.get("ok") and cached.get("parcel")
+        if complete and (not args.refresh_sale or cache_has_sale_fields(cached)):
             apply_parcel(item, cached["parcel"])
             hits += 1
             from_cache += 1
+            continue
+        if args.cache_only:
+            if complete:
+                apply_parcel(item, cached["parcel"])
+                hits += 1
+                from_cache += 1
+            else:
+                misses += 1
             continue
         pending.setdefault(item.get("county") or "", []).append(item)
 
@@ -278,39 +358,43 @@ def main() -> None:
             jobs.append((county, rows[i : i + CHUNK]))
     print(f"live chunks {len(jobs)} pending {sum(len(r) for r in pending.values())}", flush=True)
 
-    with ThreadPoolExecutor(max_workers=WORKERS) as pool:
-        futures = {pool.submit(lookup_chunk, county, chunk): (county, chunk) for county, chunk in jobs}
-        done = 0
-        for fut in as_completed(futures):
-            county, chunk = futures[fut]
-            try:
-                found = fut.result()
-            except Exception as exc:
-                print(f"chunk error {county}: {exc}", flush=True)
-                found = {item["id"]: None for item in chunk}
-            for item in chunk:
-                parcel = found.get(item["id"])
-                if parcel:
-                    apply_parcel(item, parcel)
-                    cache[item["id"]] = {"ok": True, "parcel": parcel}
-                    hits += 1
-                else:
-                    cache[item["id"]] = {"ok": False, "parcel": None}
-                    misses += 1
-            done += 1
-            print(
-                f"  chunk {done}/{len(jobs)} {county} n={len(chunk)} hits={hits} miss={misses}",
-                flush=True,
-            )
+    if jobs:
+        with ThreadPoolExecutor(max_workers=WORKERS) as pool:
+            futures = {pool.submit(lookup_chunk, county, chunk): (county, chunk) for county, chunk in jobs}
+            done = 0
+            for fut in as_completed(futures):
+                county, chunk = futures[fut]
+                try:
+                    found = fut.result()
+                except Exception as exc:
+                    print(f"chunk error {county}: {exc}", flush=True)
+                    found = {item["id"]: None for item in chunk}
+                for item in chunk:
+                    parcel = found.get(item["id"])
+                    if parcel:
+                        apply_parcel(item, parcel)
+                        cache[item["id"]] = {"ok": True, "parcel": parcel}
+                        hits += 1
+                    else:
+                        cache[item["id"]] = {"ok": False, "parcel": None}
+                        misses += 1
+                done += 1
+                print(
+                    f"  chunk {done}/{len(jobs)} {county} n={len(chunk)} hits={hits} miss={misses}",
+                    flush=True,
+                )
 
     CACHE.write_text(json.dumps(cache), encoding="utf-8")
     payload["listings"] = listings
     SALES.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     years = sum(1 for row in listings if row.get("yearBuilt"))
     props = sum(1 for row in listings if row.get("zestimateScope") == "property")
+    land = sum(1 for row in listings if row.get("landValue"))
+    sales = sum(1 for row in listings if row.get("lastSaleDate"))
     print(
         f"wrote {SALES} yearBuilt={years} propertyEstimates={props} "
-        f"miss={misses} cacheHits={from_cache} {time.time() - t0:.1f}s",
+        f"land={land} lastSale={sales} miss={misses} cacheHits={from_cache} "
+        f"{time.time() - t0:.1f}s",
         flush=True,
     )
 

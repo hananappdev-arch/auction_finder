@@ -27,6 +27,8 @@ export function filtersFromSearchParams(
     price: params.get("price") ?? DEFAULT_FILTERS.price,
     propertyType: params.get("property") ?? DEFAULT_FILTERS.propertyType,
     yearBuilt: params.get("year") ?? DEFAULT_FILTERS.yearBuilt,
+    bidPublished: params.get("bid") ?? DEFAULT_FILTERS.bidPublished,
+    tax: params.get("tax") ?? DEFAULT_FILTERS.tax,
     sort: params.get("sort") ?? DEFAULT_FILTERS.sort,
   };
 }
@@ -41,6 +43,8 @@ export function filtersToSearchParams(filters: AuctionFilters): URLSearchParams 
   if (filters.price !== "all") params.set("price", filters.price);
   if (filters.propertyType !== "all") params.set("property", filters.propertyType);
   if (filters.yearBuilt !== "all") params.set("year", filters.yearBuilt);
+  if (filters.bidPublished !== "all") params.set("bid", filters.bidPublished);
+  if (filters.tax !== "all") params.set("tax", filters.tax);
   if (filters.sort !== "date-asc") params.set("sort", filters.sort);
   return params;
 }
@@ -98,6 +102,24 @@ export function filterAuctions(
     if (filters.yearBuilt !== "all" && !matchesYearBuilt(auction.yearBuilt, filters.yearBuilt)) {
       return false;
     }
+    if (filters.bidPublished === "published" && !(auction.startingBid > 0)) {
+      return false;
+    }
+    if (filters.bidPublished === "unpublished" && auction.startingBid > 0) {
+      return false;
+    }
+    if (filters.tax !== "all") {
+      const tax = auction.taxValue;
+      if (!tax) return false;
+      if (filters.tax === "0-100" && tax >= 100000) return false;
+      if (filters.tax === "100-250" && (tax < 100000 || tax >= 250000)) {
+        return false;
+      }
+      if (filters.tax === "250-500" && (tax < 250000 || tax >= 500000)) {
+        return false;
+      }
+      if (filters.tax === "500-plus" && tax < 500000) return false;
+    }
     return true;
   });
 
@@ -130,6 +152,8 @@ export function countActiveFilters(filters: AuctionFilters): number {
   if (filters.price !== "all") count += 1;
   if (filters.propertyType !== "all") count += 1;
   if (filters.yearBuilt !== "all") count += 1;
+  if (filters.bidPublished !== "all") count += 1;
+  if (filters.tax !== "all") count += 1;
   return count;
 }
 
@@ -143,6 +167,8 @@ export function hasFilterParams(params: URLSearchParams): boolean {
     params.has("price") ||
     params.has("property") ||
     params.has("year") ||
+    params.has("bid") ||
+    params.has("tax") ||
     params.has("sort")
   );
 }
@@ -157,6 +183,8 @@ export function filtersEqual(a: AuctionFilters, b: AuctionFilters): boolean {
     a.price === b.price &&
     a.propertyType === b.propertyType &&
     a.yearBuilt === b.yearBuilt &&
+    a.bidPublished === b.bidPublished &&
+    a.tax === b.tax &&
     a.sort === b.sort
   );
 }

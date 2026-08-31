@@ -9,6 +9,7 @@ import { AuctionMap } from "@/components/auction-map";
 import { AuctionTimeline } from "@/components/auction-timeline";
 import { AuctionTypeBadge } from "@/components/auction-type-badge";
 import { FinancialAnalysis } from "@/components/financial-analysis";
+import { NearbyComps } from "@/components/nearby-comps";
 import { PropertyHeader } from "@/components/property-header";
 import { PropertyPhotos } from "@/components/property-photos";
 import { SourceBadge } from "@/components/source-badge";
@@ -23,6 +24,7 @@ import {
   formatAuctionTime,
   formatCurrency,
   formatNumber,
+  formatParcelDate,
   formatRelative,
   propertyTypeLabel,
 } from "@/lib/format";
@@ -173,8 +175,26 @@ export function PropertyDetailView({ auction }: { auction: Auction }) {
                   />
                   {auction.taxValue ? (
                     <InfoRow
-                      label="Tax value"
+                      label="Tax assessed"
                       value={formatCurrency(auction.taxValue)}
+                    />
+                  ) : null}
+                  {auction.landValue ? (
+                    <InfoRow
+                      label="Land (tax card)"
+                      value={formatCurrency(auction.landValue)}
+                    />
+                  ) : null}
+                  {auction.improvementValue ? (
+                    <InfoRow
+                      label="Building (tax card)"
+                      value={formatCurrency(auction.improvementValue)}
+                    />
+                  ) : null}
+                  {auction.lastSaleDate ? (
+                    <InfoRow
+                      label="Last recorded sale"
+                      value={formatParcelDate(auction.lastSaleDate)}
                     />
                   ) : null}
                   <InfoRow label="Zoning" value={auction.zoning} />
@@ -183,15 +203,38 @@ export function PropertyDetailView({ auction }: { auction: Auction }) {
                     <InfoRow label="Case #" value={auction.caseNumber} />
                   ) : null}
                   {auction.bookPage && auction.bookPage !== "Not published" ? (
-                    <InfoRow label="Deed of trust" value={auction.bookPage} />
+                    <InfoRow
+                      label="Deed of trust book/page"
+                      value={
+                        <span className="inline-flex flex-col items-end">
+                          <span>{auction.bookPage}</span>
+                          <span className="text-xs font-normal text-slate-500">
+                            Filing reference, not a loan balance
+                          </span>
+                        </span>
+                      }
+                    />
                   ) : null}
                   <InfoRow label="Occupancy" value={auction.occupancy} />
                   <InfoRow label="Condition" value={auction.condition} />
                 </dl>
+                {auction.taxValue ||
+                auction.landValue ||
+                auction.improvementValue ||
+                auction.lastSaleDate ? (
+                  <p className="pt-3 text-xs text-slate-500">
+                    County tax card via NC OneMap — not a Zestimate. Parcel
+                    matches can be wrong; confirm on county GIS.
+                  </p>
+                ) : null}
               </CardContent>
             </Card>
 
-            <FinancialAnalysis auction={auction} />
+            <FinancialAnalysis
+              auction={auction}
+              compact
+              onOpen={() => setTab("analysis")}
+            />
 
             <Card className="border border-slate-200 bg-white shadow-sm ring-0">
               <CardHeader className="border-b pb-3">
@@ -246,6 +289,10 @@ export function PropertyDetailView({ auction }: { auction: Auction }) {
                 ) : null}
               </CardContent>
             </Card>
+          </div>
+
+          <div className="mt-4">
+            <NearbyComps auction={auction} />
           </div>
 
           <Card className="mt-4 overflow-hidden border border-slate-200 bg-white shadow-sm ring-0">
@@ -314,38 +361,46 @@ export function PropertyDetailView({ auction }: { auction: Auction }) {
         <TabsContent value="analysis" keepMounted className="mt-6">
           <div className="grid gap-4 lg:grid-cols-2">
             <FinancialAnalysis auction={auction} />
-            <Card className="border border-slate-200 bg-white shadow-sm ring-0">
-              <CardHeader className="border-b pb-3">
-                <CardTitle className="text-sm font-semibold">
-                  Bid framing
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-3 pt-4 text-sm text-slate-600">
-                <p>
-                  Market value is not published on trustee calendars, and we do not
-                  display a Zestimate here.{" "}
-                  <a
-                    href={auction.zillowUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="font-medium text-blue-600 hover:text-blue-700"
-                  >
-                    Check the live Zestimate on Zillow
-                  </a>
-                  .
-                </p>
-                <p>
-                  Trustee calendars do not publish rehab or profit. Confirm occupancy,
-                  title, and municipal liens before bidding, and run your own numbers
-                  from the tax card and a walkthrough.
-                </p>
-              </CardContent>
-            </Card>
+            <div className="space-y-4">
+              <Card className="border border-slate-200 bg-white shadow-sm ring-0">
+                <CardHeader className="border-b pb-3">
+                  <CardTitle className="text-sm font-semibold">
+                    Bid framing
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-3 pt-4 text-sm text-slate-600">
+                  <p>
+                    Enter your own after-repair value. We do not display an
+                    in-app estimate.{" "}
+                    <a
+                      href={auction.zillowUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="font-medium text-blue-600 hover:text-blue-700"
+                    >
+                      Check the live Zestimate on Zillow
+                    </a>
+                    .
+                  </p>
+                  <p>
+                    Trustee calendars do not publish rehab, equity, or mortgage
+                    payoff. Confirm occupancy, title, and municipal liens before
+                    bidding.
+                  </p>
+                </CardContent>
+              </Card>
+              <NearbyComps auction={auction} />
+            </div>
           </div>
         </TabsContent>
 
         <TabsContent value="history" keepMounted className="mt-6">
           <Card className="border border-slate-200 bg-white p-6 shadow-sm ring-0">
+            <p className="mb-4 text-sm text-slate-600">
+              Auction history from this ingest and the county tax card when a
+              parcel match exists. Deed of trust book/page is a filing reference
+              to confirm with the trustee — not a published loan balance.
+            </p>
             <ol className="space-y-4">
               {auction.history.map((event) => (
                 <li key={`${event.date}-${event.label}`}>

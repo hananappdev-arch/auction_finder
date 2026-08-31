@@ -74,6 +74,18 @@ export const YEAR_BUILT_RANGES = [
   { value: "unknown", label: "Year unknown" },
 ] as const;
 
+export const BID_PUBLISHED = [
+  { value: "published", label: "Has published bid" },
+  { value: "unpublished", label: "Bid not published" },
+] as const;
+
+export const TAX_VALUE_RANGES = [
+  { value: "0-100", label: "Tax under $100k" },
+  { value: "100-250", label: "Tax $100k – $250k" },
+  { value: "250-500", label: "Tax $250k – $500k" },
+  { value: "500-plus", label: "Tax $500k+" },
+] as const;
+
 export const SORT_OPTIONS = [
   { value: "date-asc", label: "Auction Date" },
   { value: "date-desc", label: "Date (Latest)" },
@@ -93,6 +105,8 @@ export const DEFAULT_FILTERS: AuctionFilters = {
   price: "all",
   propertyType: "all",
   yearBuilt: "all",
+  bidPublished: "all",
+  tax: "all",
   sort: "date-asc",
 };
 

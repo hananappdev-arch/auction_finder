@@ -8,6 +8,10 @@ import type {
 
 export function formatCurrency(value: number, compact = false): string {
   if (value === 0) return "Not published";
+  return formatMoney(value, compact);
+}
+
+export function formatMoney(value: number, compact = false): string {
   if (compact && Math.abs(value) >= 1_000_000) {
     return `$${(value / 1_000_000).toFixed(1)}M`;
   }
@@ -19,6 +23,26 @@ export function formatCurrency(value: number, compact = false): string {
     currency: "USD",
     maximumFractionDigits: 0,
   }).format(value);
+}
+
+export function formatPercent(value: number): string {
+  if (!Number.isFinite(value)) return "—";
+  return `${(value * 100).toFixed(1)}%`;
+}
+
+export function formatParcelDate(value: string): string {
+  if (!value) return "—";
+  const iso = /^\d{4}-\d{2}-\d{2}$/.test(value)
+    ? `${value}T12:00:00`
+    : value;
+  if (/^\d{4}-\d{2}-\d{2}/.test(value)) {
+    try {
+      return formatAuctionDate(iso);
+    } catch {
+      return value;
+    }
+  }
+  return value;
 }
 
 export function formatNumber(value: number): string {

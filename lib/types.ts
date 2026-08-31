@@ -77,6 +77,9 @@ export interface Auction {
   lotSize: string;
   yearBuilt: number;
   taxValue: number;
+  landValue: number;
+  improvementValue: number;
+  lastSaleDate: string;
   zoning: string;
   parcelId: string;
   photos: string[];
@@ -124,6 +127,8 @@ export interface AuctionFilters {
   price: string;
   propertyType: string;
   yearBuilt: string;
+  bidPublished: string;
+  tax: string;
   sort: string;
 }
 

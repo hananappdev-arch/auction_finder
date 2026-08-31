@@ -382,7 +382,9 @@
       "zestimate": 144900,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 146200
+      "taxValue": 146200,
+      "landValue": 20000,
+      "improvementValue": 83980
     },
     {
       "id": "auc-src-hutchens-26sp000173-280",
@@ -419,7 +421,9 @@
       "zestimate": 399500,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 269860
+      "taxValue": 269860,
+      "landValue": 33680,
+      "improvementValue": 236180
     },
     {
       "id": "auc-src-hutchens-26sp000440-250",
@@ -427,8 +431,8 @@
       "city": "Fayetteville",
       "county": "Cumberland",
       "zip": "28301",
-      "lat": 35.04987,
-      "lng": -78.87598,
+      "lat": 35.087146,
+      "lng": -78.898184,
       "auctionType": "foreclosure",
       "status": "upcoming",
       "auctionDate": "2026-08-24T00:00:00-04:00",
@@ -439,9 +443,9 @@
       "beds": 0,
       "baths": 0,
       "sqft": 0,
-      "lotSize": "Not published",
-      "yearBuilt": 0,
-      "zoning": "Not published",
+      "lotSize": "9,583 sqft lot",
+      "yearBuilt": 1958,
+      "zoning": "R101-RES",
       "parcelId": "26SP000440-250",
       "caseNumber": "",
       "spNumber": "26SP000440-250",
@@ -453,9 +457,12 @@
       "condition": "Sold as-is per trustee notice",
       "originalNoticeUrl": "https://sales.hutchenslawfirm.com/NCfcSalesList.aspx",
       "watched": false,
-      "zestimate": 146945,
-      "zestimateScope": "zip",
-      "zestimateAsOf": "2026-07"
+      "zestimate": 197000,
+      "zestimateScope": "property",
+      "zestimateAsOf": "2025-01",
+      "taxValue": 198800,
+      "landValue": 20000,
+      "improvementValue": 123562
     },
     {
       "id": "auc-src-hutchens-24sp000442-730",
@@ -492,7 +499,9 @@
       "zestimate": 321300,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 308424
+      "taxValue": 308424,
+      "landValue": 30000,
+      "improvementValue": 278424
     },
     {
       "id": "auc-src-hutchens-25sp001339-780",
@@ -609,8 +618,8 @@
       "city": "Greensboro",
       "county": "Guilford",
       "zip": "27408",
-      "lat": 36.07502,
-      "lng": -79.791,
+      "lat": 36.092651,
+      "lng": -79.83747,
       "auctionType": "foreclosure",
       "status": "upcoming",
       "auctionDate": "2026-08-25T00:00:00-04:00",
@@ -621,9 +630,9 @@
       "beds": 0,
       "baths": 0,
       "sqft": 0,
-      "lotSize": "Not published",
-      "yearBuilt": 0,
-      "zoning": "Not published",
+      "lotSize": "11,761 sqft lot",
+      "yearBuilt": 1963,
+      "zoning": "RESIDENTIAL",
       "parcelId": "26SP000809-400",
       "caseNumber": "",
       "spNumber": "26SP000809-400",
@@ -635,9 +644,12 @@
       "condition": "Sold as-is per trustee notice",
       "originalNoticeUrl": "https://sales.hutchenslawfirm.com/NCfcSalesList.aspx",
       "watched": false,
-      "zestimate": 350006,
-      "zestimateScope": "zip",
-      "zestimateAsOf": "2026-07"
+      "zestimate": 605600,
+      "zestimateScope": "property",
+      "zestimateAsOf": "2025-01",
+      "taxValue": 413700,
+      "landValue": 90000,
+      "improvementValue": 323700
     },
     {
       "id": "auc-src-brock-scott-25sp000721-500",
@@ -710,7 +722,10 @@
       "zestimate": 345500,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 298300
+      "taxValue": 298300,
+      "landValue": 40000,
+      "improvementValue": 258300,
+      "lastSaleDate": "2022-04-19"
     },
     {
       "id": "auc-src-brock-scott-25sp001684-640",
@@ -718,8 +733,8 @@
       "city": "Wilmington",
       "county": "New Hanover",
       "zip": "28405",
-      "lat": 34.22862,
-      "lng": -77.94362,
+      "lat": 34.274994,
+      "lng": -77.859517,
       "auctionType": "foreclosure",
       "status": "upcoming",
       "auctionDate": "2026-08-25T13:30:00-04:00",
@@ -732,7 +747,7 @@
       "sqft": 0,
       "lotSize": "Not published",
       "yearBuilt": 0,
-      "zoning": "Not published",
+      "zoning": "Residential",
       "parcelId": "25SP001684-640",
       "caseNumber": "25-34075-FC01",
       "spNumber": "25SP001684-640",
@@ -744,9 +759,13 @@
       "condition": "Sold as-is per trustee notice",
       "originalNoticeUrl": "https://www.brockandscott.com/foreclosure-sales/?_sft_foreclosure_state=nc",
       "watched": false,
-      "zestimate": 376659,
-      "zestimateScope": "zip",
-      "zestimateAsOf": "2026-07"
+      "zestimate": 361600,
+      "zestimateScope": "property",
+      "zestimateAsOf": "2025-01",
+      "taxValue": 360900,
+      "landValue": 50000,
+      "improvementValue": 310900,
+      "lastSaleDate": "2022-06-17"
     },
     {
       "id": "auc-src-hutchens-26sp000100-090",
@@ -819,7 +838,10 @@
       "zestimate": 222600,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 168200
+      "taxValue": 168200,
+      "landValue": 34700,
+      "improvementValue": 133500,
+      "lastSaleDate": "2025-04-21"
     },
     {
       "id": "auc-src-brock-scott-26sp000146-090",
@@ -856,7 +878,9 @@
       "zestimate": 347300,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 312030
+      "taxValue": 312030,
+      "landValue": 26000,
+      "improvementValue": 286030
     },
     {
       "id": "auc-src-brock-scott-26sp000106-280",
@@ -864,8 +888,8 @@
       "city": "Lexington",
       "county": "Davidson",
       "zip": "27292",
-      "lat": 35.82117,
-      "lng": -80.25232,
+      "lat": 35.743698,
+      "lng": -80.103935,
       "auctionType": "foreclosure",
       "status": "active",
       "auctionDate": "2026-08-26T11:00:00-04:00",
@@ -876,7 +900,7 @@
       "beds": 0,
       "baths": 0,
       "sqft": 0,
-      "lotSize": "Not published",
+      "lotSize": "3.79 acres",
       "yearBuilt": 0,
       "zoning": "Not published",
       "parcelId": "26SP000106-280",
@@ -890,9 +914,12 @@
       "condition": "Sold as-is per trustee notice",
       "originalNoticeUrl": "https://www.brockandscott.com/foreclosure-sales/?_sft_foreclosure_state=nc",
       "watched": false,
-      "zestimate": 253507,
-      "zestimateScope": "zip",
-      "zestimateAsOf": "2026-07"
+      "zestimate": 300200,
+      "zestimateScope": "property",
+      "zestimateAsOf": "2025-01",
+      "taxValue": 202790,
+      "landValue": 71710,
+      "improvementValue": 131080
     },
     {
       "id": "auc-src-brock-scott-22sp000526-250",
@@ -929,7 +956,9 @@
       "zestimate": 192400,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 194100
+      "taxValue": 194100,
+      "landValue": 28000,
+      "improvementValue": 103753
     },
     {
       "id": "auc-src-hutchens-25sp000147-420",
@@ -1109,7 +1138,8 @@
       "watched": false,
       "zestimate": 421397,
       "zestimateScope": "zip",
-      "zestimateAsOf": "2026-07"
+      "zestimateAsOf": "2026-07",
+      "lastSaleDate": "2017-05-04"
     },
     {
       "id": "auc-src-brock-scott-26sp000544-590",
@@ -1146,7 +1176,10 @@
       "zestimate": 261200,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 231900
+      "taxValue": 231900,
+      "landValue": 60000,
+      "improvementValue": 171900,
+      "lastSaleDate": "2023-03-31"
     },
     {
       "id": "auc-src-brock-scott-26sp001648-590",
@@ -1183,7 +1216,10 @@
       "zestimate": 360300,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 319900
+      "taxValue": 319900,
+      "landValue": 67500,
+      "improvementValue": 252400,
+      "lastSaleDate": "2025-09-29"
     },
     {
       "id": "auc-src-brock-scott-26sp001287-590",
@@ -1220,7 +1256,10 @@
       "zestimate": 354800,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 315000
+      "taxValue": 315000,
+      "landValue": 85000,
+      "improvementValue": 230000,
+      "lastSaleDate": "2020-07-10"
     },
     {
       "id": "auc-src-brock-scott-23sp000123-300",
@@ -1257,7 +1296,10 @@
       "zestimate": 140500,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 137800
+      "taxValue": 137800,
+      "landValue": 69400,
+      "improvementValue": 68400,
+      "lastSaleDate": "2022-05-12"
     },
     {
       "id": "auc-src-anchor-3369-wiliton-way",
@@ -1265,8 +1307,8 @@
       "city": "High Point",
       "county": "Guilford",
       "zip": "27260",
-      "lat": 35.95395,
-      "lng": -80.00647,
+      "lat": 35.968718,
+      "lng": -79.943128,
       "auctionType": "foreclosure",
       "status": "upcoming",
       "auctionDate": "2026-08-28T10:00:00-04:00",
@@ -1278,8 +1320,8 @@
       "baths": 0,
       "sqft": 0,
       "lotSize": "Not published",
-      "yearBuilt": 0,
-      "zoning": "Not published",
+      "yearBuilt": 2003,
+      "zoning": "RESIDENTIAL",
       "parcelId": "0211930",
       "caseNumber": "",
       "spNumber": "",
@@ -1291,9 +1333,13 @@
       "condition": "Sold as-is per trustee notice",
       "originalNoticeUrl": "https://www.noticeregistry.com/north-carolina/notice/foreclosure-high-point-959311",
       "watched": false,
-      "zestimate": 140993,
-      "zestimateScope": "zip",
-      "zestimateAsOf": "2026-07"
+      "zestimate": 396100,
+      "zestimateScope": "property",
+      "zestimateAsOf": "2025-01",
+      "taxValue": 270600,
+      "landValue": 50000,
+      "improvementValue": 219500,
+      "lastSaleDate": "2003-07-15"
     },
     {
       "id": "auc-src-hutchens-24sp000102-910",
@@ -1330,7 +1376,10 @@
       "zestimate": 291900,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 278409
+      "taxValue": 278409,
+      "landValue": 100000,
+      "improvementValue": 178409,
+      "lastSaleDate": "2015-01-23"
     },
     {
       "id": "auc-src-hutchens-24sp001265-910",
@@ -1367,7 +1416,10 @@
       "zestimate": 565200,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 539162
+      "taxValue": 539162,
+      "landValue": 80000,
+      "improvementValue": 459162,
+      "lastSaleDate": "2020-05-11"
     },
     {
       "id": "auc-src-hutchens-26sp000057-120",
@@ -1411,8 +1463,8 @@
       "city": "Nashville",
       "county": "Nash",
       "zip": "27856",
-      "lat": 35.50067,
-      "lng": -79.80083,
+      "lat": 36.075962,
+      "lng": -77.996474,
       "auctionType": "foreclosure",
       "status": "upcoming",
       "auctionDate": "2026-08-31T00:00:00-04:00",
@@ -1423,9 +1475,9 @@
       "beds": 0,
       "baths": 0,
       "sqft": 0,
-      "lotSize": "Not published",
-      "yearBuilt": 0,
-      "zoning": "Not published",
+      "lotSize": "1.72 acres",
+      "yearBuilt": 2008,
+      "zoning": "D-Dwelling",
       "parcelId": "26SP000067-630",
       "caseNumber": "",
       "spNumber": "26SP000067-630",
@@ -1437,9 +1489,13 @@
       "condition": "Sold as-is per trustee notice",
       "originalNoticeUrl": "https://sales.hutchenslawfirm.com/NCfcSalesList.aspx",
       "watched": false,
-      "zestimate": 258300,
-      "zestimateScope": "zip",
-      "zestimateAsOf": "2026-07"
+      "zestimate": 322600,
+      "zestimateScope": "property",
+      "zestimateAsOf": "2025-01",
+      "taxValue": 287200,
+      "landValue": 12090,
+      "improvementValue": 275110,
+      "lastSaleDate": "2007-12-03"
     },
     {
       "id": "auc-src-hutchens-26sp000409-910",
@@ -1476,7 +1532,10 @@
       "zestimate": 457200,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 436083
+      "taxValue": 436083,
+      "landValue": 90000,
+      "improvementValue": 346083,
+      "lastSaleDate": "2022-07-11"
     },
     {
       "id": "auc-src-hutchens-26sp001289-910",
@@ -1513,7 +1572,10 @@
       "zestimate": 423700,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 404179
+      "taxValue": 404179,
+      "landValue": 100000,
+      "improvementValue": 304179,
+      "lastSaleDate": "2022-06-17"
     },
     {
       "id": "auc-src-hutchens-26sp001000-910",
@@ -1550,7 +1612,10 @@
       "zestimate": 261300,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 249295
+      "taxValue": 249295,
+      "landValue": 60000,
+      "improvementValue": 189295,
+      "lastSaleDate": "2024-09-06"
     },
     {
       "id": "auc-src-hutchens-26sp000744-910",
@@ -1587,7 +1652,9 @@
       "zestimate": 54500,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 52000
+      "taxValue": 52000,
+      "landValue": 52000,
+      "lastSaleDate": "2001-01-01"
     },
     {
       "id": "auc-src-hutchens-26sp001050-910",
@@ -1624,7 +1691,10 @@
       "zestimate": 585000,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 558004
+      "taxValue": 558004,
+      "landValue": 100000,
+      "improvementValue": 458004,
+      "lastSaleDate": "2023-06-28"
     },
     {
       "id": "auc-src-brock-scott-25sp001591-400",
@@ -1632,8 +1702,8 @@
       "city": "Greensboro",
       "county": "Guilford",
       "zip": "27407",
-      "lat": 36.07027,
-      "lng": -79.79258,
+      "lat": 35.977963,
+      "lng": -79.900079,
       "auctionType": "foreclosure",
       "status": "upcoming",
       "auctionDate": "2026-08-31T12:30:00-04:00",
@@ -1644,9 +1714,9 @@
       "beds": 0,
       "baths": 0,
       "sqft": 0,
-      "lotSize": "Not published",
-      "yearBuilt": 0,
-      "zoning": "Not published",
+      "lotSize": "23,522 sqft lot",
+      "yearBuilt": 1963,
+      "zoning": "RESIDENTIAL",
       "parcelId": "25SP001591-400",
       "caseNumber": "25-26349-FC01",
       "spNumber": "25SP001591-400",
@@ -1658,9 +1728,12 @@
       "condition": "Sold as-is per trustee notice",
       "originalNoticeUrl": "https://www.brockandscott.com/foreclosure-sales/?_sft_foreclosure_state=nc",
       "watched": false,
-      "zestimate": 244286,
-      "zestimateScope": "zip",
-      "zestimateAsOf": "2026-07"
+      "zestimate": 414100,
+      "zestimateScope": "property",
+      "zestimateAsOf": "2025-01",
+      "taxValue": 282900,
+      "landValue": 70000,
+      "improvementValue": 212900
     },
     {
       "id": "auc-src-hutchens-25sp000046-980",
@@ -1697,7 +1770,10 @@
       "zestimate": 268000,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 196925
+      "taxValue": 196925,
+      "landValue": 18150,
+      "improvementValue": 178775,
+      "lastSaleDate": "2019-02-13"
     },
     {
       "id": "auc-src-hutchens-16sp001277-590",
@@ -1734,7 +1810,10 @@
       "zestimate": 349300,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 310100
+      "taxValue": 310100,
+      "landValue": 60000,
+      "improvementValue": 249200,
+      "lastSaleDate": "1999-03-26"
     },
     {
       "id": "auc-src-hutchens-25sp001359-590",
@@ -1771,7 +1850,10 @@
       "zestimate": 332800,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 295500
+      "taxValue": 295500,
+      "landValue": 80000,
+      "improvementValue": 215500,
+      "lastSaleDate": "2021-09-08"
     },
     {
       "id": "auc-src-hutchens-25sp001524-400",
@@ -1779,8 +1861,8 @@
       "city": "Greensboro",
       "county": "Guilford",
       "zip": "27405",
-      "lat": 36.07493,
-      "lng": -79.79083,
+      "lat": 36.088415,
+      "lng": -79.750344,
       "auctionType": "foreclosure",
       "status": "upcoming",
       "auctionDate": "2026-09-01T00:00:00-04:00",
@@ -1791,9 +1873,9 @@
       "beds": 0,
       "baths": 0,
       "sqft": 0,
-      "lotSize": "Not published",
-      "yearBuilt": 0,
-      "zoning": "Not published",
+      "lotSize": "8,276 sqft lot",
+      "yearBuilt": 1924,
+      "zoning": "RESIDENTIAL",
       "parcelId": "25SP001524-400",
       "caseNumber": "",
       "spNumber": "25SP001524-400",
@@ -1805,9 +1887,12 @@
       "condition": "Sold as-is per trustee notice",
       "originalNoticeUrl": "https://sales.hutchenslawfirm.com/NCfcSalesList.aspx",
       "watched": false,
-      "zestimate": 219186,
-      "zestimateScope": "zip",
-      "zestimateAsOf": "2026-07"
+      "zestimate": 182700,
+      "zestimateScope": "property",
+      "zestimateAsOf": "2025-01",
+      "taxValue": 124800,
+      "landValue": 35000,
+      "improvementValue": 89800
     },
     {
       "id": "auc-src-hutchens-25sp001550-400",
@@ -1815,8 +1900,8 @@
       "city": "Greensboro",
       "county": "Guilford",
       "zip": "27407",
-      "lat": 36.07152,
-      "lng": -79.79367,
+      "lat": 35.989394,
+      "lng": -79.909755,
       "auctionType": "foreclosure",
       "status": "upcoming",
       "auctionDate": "2026-09-01T00:00:00-04:00",
@@ -1827,9 +1912,9 @@
       "beds": 0,
       "baths": 0,
       "sqft": 0,
-      "lotSize": "Not published",
-      "yearBuilt": 0,
-      "zoning": "Not published",
+      "lotSize": "43,124 sqft lot",
+      "yearBuilt": 1972,
+      "zoning": "RESIDENTIAL",
       "parcelId": "25SP001550-400",
       "caseNumber": "",
       "spNumber": "25SP001550-400",
@@ -1841,9 +1926,12 @@
       "condition": "Sold as-is per trustee notice",
       "originalNoticeUrl": "https://sales.hutchenslawfirm.com/NCfcSalesList.aspx",
       "watched": false,
-      "zestimate": 244286,
-      "zestimateScope": "zip",
-      "zestimateAsOf": "2026-07"
+      "zestimate": 527300,
+      "zestimateScope": "property",
+      "zestimateAsOf": "2025-01",
+      "taxValue": 360200,
+      "landValue": 90000,
+      "improvementValue": 270200
     },
     {
       "id": "auc-src-hutchens-26sp000082-730",
@@ -1923,8 +2011,8 @@
       "city": "Greensboro",
       "county": "Guilford",
       "zip": "27406",
-      "lat": 36.07443,
-      "lng": -79.78958,
+      "lat": 35.924227,
+      "lng": -79.8106,
       "auctionType": "foreclosure",
       "status": "upcoming",
       "auctionDate": "2026-09-01T00:00:00-04:00",
@@ -1935,9 +2023,9 @@
       "beds": 0,
       "baths": 0,
       "sqft": 0,
-      "lotSize": "Not published",
-      "yearBuilt": 0,
-      "zoning": "Not published",
+      "lotSize": "37,462 sqft lot",
+      "yearBuilt": 2005,
+      "zoning": "RESIDENTIAL",
       "parcelId": "26SP000713-400",
       "caseNumber": "",
       "spNumber": "26SP000713-400",
@@ -1949,9 +2037,13 @@
       "condition": "Sold as-is per trustee notice",
       "originalNoticeUrl": "https://sales.hutchenslawfirm.com/NCfcSalesList.aspx",
       "watched": false,
-      "zestimate": 229765,
-      "zestimateScope": "zip",
-      "zestimateAsOf": "2026-07"
+      "zestimate": 534000,
+      "zestimateScope": "property",
+      "zestimateAsOf": "2025-01",
+      "taxValue": 364800,
+      "landValue": 60000,
+      "improvementValue": 303400,
+      "lastSaleDate": "2005-05-15"
     },
     {
       "id": "auc-src-brock-scott-26sp000001-060",
@@ -1988,7 +2080,10 @@
       "zestimate": 86000,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 85611
+      "taxValue": 85611,
+      "landValue": 12320,
+      "improvementValue": 73291,
+      "lastSaleDate": "1999-08-18"
     },
     {
       "id": "auc-src-brock-scott-25sp001640-660",
@@ -2025,7 +2120,9 @@
       "zestimate": 228900,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 174225
+      "taxValue": 174225,
+      "landValue": 60000,
+      "improvementValue": 114225
     },
     {
       "id": "auc-src-brock-scott-26sp000245-120",
@@ -2134,7 +2231,10 @@
       "zestimate": 87900,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 77890
+      "taxValue": 77890,
+      "landValue": 19500,
+      "improvementValue": 58390,
+      "lastSaleDate": "1985-10-01"
     },
     {
       "id": "auc-src-hutchens-25sp000234-790",
@@ -2171,7 +2271,10 @@
       "zestimate": 123100,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 105374
+      "taxValue": 105374,
+      "landValue": 31800,
+      "improvementValue": 73574,
+      "lastSaleDate": "2020-07-21"
     },
     {
       "id": "auc-src-hutchens-26sp000117-770",
@@ -2208,7 +2311,9 @@
       "zestimate": 326200,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 312700
+      "taxValue": 312700,
+      "landValue": 37500,
+      "improvementValue": 275200
     },
     {
       "id": "auc-src-hutchens-25sp001749-350",
@@ -2245,7 +2350,10 @@
       "zestimate": 260200,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 230710
+      "taxValue": 230710,
+      "landValue": 15000,
+      "improvementValue": 215710,
+      "lastSaleDate": "2005-10-05"
     },
     {
       "id": "auc-src-hutchens-26sp000090-350",
@@ -2282,7 +2390,10 @@
       "zestimate": 369900,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 327960
+      "taxValue": 327960,
+      "landValue": 20340,
+      "improvementValue": 307620,
+      "lastSaleDate": "2021-09-23"
     },
     {
       "id": "auc-src-hutchens-26sp000133-970",
@@ -2319,7 +2430,10 @@
       "zestimate": 183700,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 170700
+      "taxValue": 170700,
+      "landValue": 15000,
+      "improvementValue": 155700,
+      "lastSaleDate": "1999-10-25"
     },
     {
       "id": "auc-src-brock-scott-25sp001687-350",
@@ -2356,7 +2470,10 @@
       "zestimate": 308600,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 273610
+      "taxValue": 273610,
+      "landValue": 32000,
+      "improvementValue": 241610,
+      "lastSaleDate": "2024-06-25"
     },
     {
       "id": "auc-src-brock-scott-25sp001864-910",
@@ -2393,7 +2510,10 @@
       "zestimate": 317600,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 302968
+      "taxValue": 302968,
+      "landValue": 80000,
+      "improvementValue": 222968,
+      "lastSaleDate": "1994-06-28"
     },
     {
       "id": "auc-src-brock-scott-26sp000755-910",
@@ -2430,7 +2550,10 @@
       "zestimate": 680500,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 649085
+      "taxValue": 649085,
+      "landValue": 200000,
+      "improvementValue": 449085,
+      "lastSaleDate": "2006-10-16"
     },
     {
       "id": "auc-src-brock-scott-26sp000185-730",
@@ -2467,7 +2590,9 @@
       "zestimate": 250000,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 240020
+      "taxValue": 240020,
+      "landValue": 26000,
+      "improvementValue": 214020
     },
     {
       "id": "auc-src-brock-scott-25sp000128-730",
@@ -2540,7 +2665,10 @@
       "zestimate": 167400,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 99200
+      "taxValue": 99200,
+      "landValue": 35000,
+      "improvementValue": 64200,
+      "lastSaleDate": "1992-05-15"
     },
     {
       "id": "auc-src-hutchens-25sp001532-480",
@@ -2577,7 +2705,9 @@
       "zestimate": 25100,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 22845
+      "taxValue": 22845,
+      "landValue": 15345,
+      "improvementValue": 7500
     },
     {
       "id": "auc-src-hutchens-26sp000036-450",
@@ -2614,7 +2744,10 @@
       "zestimate": 98500,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 76090
+      "taxValue": 76090,
+      "landValue": 12067,
+      "improvementValue": 64023,
+      "lastSaleDate": "1995-05-17"
     },
     {
       "id": "auc-src-brock-scott-25sp001718-330",
@@ -2651,7 +2784,9 @@
       "zestimate": 179900,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 182000
+      "taxValue": 182000,
+      "landValue": 26000,
+      "improvementValue": 129400
     },
     {
       "id": "auc-src-brock-scott-25sp002013-330",
@@ -2688,7 +2823,9 @@
       "zestimate": 281800,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 285100
+      "taxValue": 285100,
+      "landValue": 37000,
+      "improvementValue": 248100
     },
     {
       "id": "auc-src-brock-scott-25sp001829-330",
@@ -2725,7 +2862,9 @@
       "zestimate": 295100,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 298500
+      "taxValue": 298500,
+      "landValue": 40500,
+      "improvementValue": 258000
     },
     {
       "id": "auc-src-brock-scott-26sp000102-950",
@@ -2762,7 +2901,9 @@
       "zestimate": 140900,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 140520
+      "taxValue": 140520,
+      "landValue": 10400,
+      "improvementValue": 130120
     },
     {
       "id": "auc-src-brock-scott-24sp000197-420",
@@ -2799,7 +2940,9 @@
       "zestimate": 452900,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 356800
+      "taxValue": 356800,
+      "landValue": 70000,
+      "improvementValue": 286800
     },
     {
       "id": "auc-src-brock-scott-25sp000089-710",
@@ -2872,7 +3015,10 @@
       "zestimate": 363000,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 363870
+      "taxValue": 363870,
+      "landValue": 148750,
+      "improvementValue": 215120,
+      "lastSaleDate": "2023-09-01"
     },
     {
       "id": "auc-src-brock-scott-26sp000651-310",
@@ -2909,7 +3055,10 @@
       "zestimate": 332500,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 333312
+      "taxValue": 333312,
+      "landValue": 75000,
+      "improvementValue": 258312,
+      "lastSaleDate": "2018-10-29"
     },
     {
       "id": "auc-src-brock-scott-26sp000022-310",
@@ -2946,7 +3095,10 @@
       "zestimate": 427100,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 428052
+      "taxValue": 428052,
+      "landValue": 91640,
+      "improvementValue": 336412,
+      "lastSaleDate": "1899-12-30"
     },
     {
       "id": "auc-src-brock-scott-22sp000700-590",
@@ -2983,7 +3135,10 @@
       "zestimate": 399900,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 355000
+      "taxValue": 355000,
+      "landValue": 138800,
+      "improvementValue": 214900,
+      "lastSaleDate": "2015-08-20"
     },
     {
       "id": "auc-src-brock-scott-26sp000036-730",
@@ -3020,7 +3175,9 @@
       "zestimate": 163900,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 157330
+      "taxValue": 157330,
+      "landValue": 20000,
+      "improvementValue": 137330
     },
     {
       "id": "auc-src-brock-scott-26sp000161-790",
@@ -3057,7 +3214,10 @@
       "zestimate": 252900,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 216434
+      "taxValue": 216434,
+      "landValue": 15000,
+      "improvementValue": 201434,
+      "lastSaleDate": "1979-01-01"
     },
     {
       "id": "auc-src-hutchens-23sp000111-060",
@@ -3094,7 +3254,10 @@
       "zestimate": 281400,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 280216
+      "taxValue": 280216,
+      "landValue": 19190,
+      "improvementValue": 261026,
+      "lastSaleDate": "2024-03-26"
     },
     {
       "id": "auc-src-hutchens-25sp000214-540",
@@ -3131,7 +3294,10 @@
       "zestimate": 301300,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 264416
+      "taxValue": 264416,
+      "landValue": 24000,
+      "improvementValue": 240416,
+      "lastSaleDate": "2024-08-29"
     },
     {
       "id": "auc-src-hutchens-26sp000118-540",
@@ -3204,7 +3370,9 @@
       "zestimate": 120200,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 106741
+      "taxValue": 106741,
+      "improvementValue": 106741,
+      "lastSaleDate": "2025-01-21"
     },
     {
       "id": "auc-src-hutchens-26sp000038-540",
@@ -3313,7 +3481,10 @@
       "zestimate": 301200,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 264325
+      "taxValue": 264325,
+      "landValue": 24700,
+      "improvementValue": 239625,
+      "lastSaleDate": "2024-05-22"
     },
     {
       "id": "auc-src-hutchens-26sp000070-060",
@@ -3350,7 +3521,10 @@
       "zestimate": 145300,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 144659
+      "taxValue": 144659,
+      "landValue": 23800,
+      "improvementValue": 120859,
+      "lastSaleDate": "2025-05-27"
     },
     {
       "id": "auc-src-hutchens-26sp000378-640",
@@ -3358,8 +3532,8 @@
       "city": "Wilmington",
       "county": "New Hanover",
       "zip": "28411",
-      "lat": 34.22337,
-      "lng": -77.94628,
+      "lat": 34.277793,
+      "lng": -77.762388,
       "auctionType": "foreclosure",
       "status": "upcoming",
       "auctionDate": "2026-09-08T00:00:00-04:00",
@@ -3370,9 +3544,9 @@
       "beds": 0,
       "baths": 0,
       "sqft": 0,
-      "lotSize": "Not published",
+      "lotSize": "17,000 sqft lot",
       "yearBuilt": 0,
-      "zoning": "Not published",
+      "zoning": "Residential",
       "parcelId": "26SP000378-640",
       "caseNumber": "",
       "spNumber": "26SP000378-640",
@@ -3384,9 +3558,13 @@
       "condition": "Sold as-is per trustee notice",
       "originalNoticeUrl": "https://sales.hutchenslawfirm.com/NCfcSalesList.aspx",
       "watched": false,
-      "zestimate": 468601,
-      "zestimateScope": "zip",
-      "zestimateAsOf": "2026-07"
+      "zestimate": 373700,
+      "zestimateScope": "property",
+      "zestimateAsOf": "2025-01",
+      "taxValue": 373000,
+      "landValue": 138800,
+      "improvementValue": 234200,
+      "lastSaleDate": "2019-09-25"
     },
     {
       "id": "auc-src-brock-scott-26sp000178-480",
@@ -3459,7 +3637,10 @@
       "zestimate": 134300,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 133900
+      "taxValue": 133900,
+      "landValue": 26000,
+      "improvementValue": 107900,
+      "lastSaleDate": "1988-03-28"
     },
     {
       "id": "auc-src-brock-scott-22sp000061-550",
@@ -3496,7 +3677,9 @@
       "zestimate": 174100,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 147020
+      "taxValue": 147020,
+      "landValue": 26620,
+      "improvementValue": 119900
     },
     {
       "id": "auc-src-brock-scott-26sp000048-230",
@@ -3533,7 +3716,10 @@
       "zestimate": 227100,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 200000
+      "taxValue": 200000,
+      "landValue": 26600,
+      "improvementValue": 65900,
+      "lastSaleDate": "2023-09-26"
     },
     {
       "id": "auc-src-brock-scott-26sp000357-400",
@@ -3541,8 +3727,8 @@
       "city": "Greensboro",
       "county": "Guilford",
       "zip": "27406",
-      "lat": 35.992366,
-      "lng": -77.878635,
+      "lat": 36.041527,
+      "lng": -79.763546,
       "auctionType": "foreclosure",
       "status": "upcoming",
       "auctionDate": "2026-09-08T12:30:00-04:00",
@@ -3553,8 +3739,8 @@
       "beds": 0,
       "baths": 0,
       "sqft": 0,
-      "lotSize": "1.05 acres",
-      "yearBuilt": 1995,
+      "lotSize": "11,761 sqft lot",
+      "yearBuilt": 1986,
       "zoning": "D-Dwelling",
       "parcelId": "26SP000357-400",
       "caseNumber": "26-05159-FC01",
@@ -3567,10 +3753,12 @@
       "condition": "Sold as-is per trustee notice",
       "originalNoticeUrl": "https://www.brockandscott.com/foreclosure-sales/?_sft_foreclosure_state=nc",
       "watched": false,
-      "zestimate": 298800,
+      "zestimate": 237000,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 204090
+      "taxValue": 161900,
+      "landValue": 35000,
+      "improvementValue": 126500
     },
     {
       "id": "auc-src-brock-scott-26sp000374-120",
@@ -3643,7 +3831,8 @@
       "zestimate": 114800,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 114260
+      "taxValue": 114260,
+      "lastSaleDate": "2006-05-04"
     },
     {
       "id": "auc-src-hutchens-26sp000316-660",
@@ -3680,7 +3869,9 @@
       "zestimate": 445200,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 338828
+      "taxValue": 338828,
+      "landValue": 50000,
+      "improvementValue": 288828
     },
     {
       "id": "auc-src-hutchens-26sp000182-110",
@@ -3717,7 +3908,9 @@
       "zestimate": 355000,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 280111
+      "taxValue": 280111,
+      "landValue": 26451,
+      "improvementValue": 253660
     },
     {
       "id": "auc-src-hutchens-26sp000244-350",
@@ -3754,7 +3947,10 @@
       "zestimate": 307100,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 272240
+      "taxValue": 272240,
+      "landValue": 28000,
+      "improvementValue": 244240,
+      "lastSaleDate": "2006-03-30"
     },
     {
       "id": "auc-src-hutchens-26sp000133-110",
@@ -3791,7 +3987,9 @@
       "zestimate": 320900,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 253260
+      "taxValue": 253260,
+      "landValue": 31160,
+      "improvementValue": 222100
     },
     {
       "id": "auc-src-hutchens-26sp000044-570",
@@ -3828,7 +4026,8 @@
       "zestimate": 200200,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 199210
+      "taxValue": 199210,
+      "lastSaleDate": "1999-09-09"
     },
     {
       "id": "auc-src-brock-scott-26sp000189-730",
@@ -3865,7 +4064,9 @@
       "zestimate": 241700,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 231980
+      "taxValue": 231980,
+      "landValue": 45000,
+      "improvementValue": 186980
     },
     {
       "id": "auc-src-brock-scott-22-sp-390",
@@ -3902,7 +4103,9 @@
       "zestimate": 185300,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 175731
+      "taxValue": 175731,
+      "landValue": 13458,
+      "improvementValue": 162273
     },
     {
       "id": "auc-src-brock-scott-24-sp-309",
@@ -3939,7 +4142,9 @@
       "zestimate": 97700,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 92646
+      "taxValue": 92646,
+      "landValue": 17500,
+      "improvementValue": 75146
     },
     {
       "id": "auc-src-brock-scott-26sp000943-910",
@@ -3976,7 +4181,10 @@
       "zestimate": 602400,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 574665
+      "taxValue": 574665,
+      "landValue": 130000,
+      "improvementValue": 444665,
+      "lastSaleDate": "2008-07-18"
     },
     {
       "id": "auc-src-brock-scott-26sp000008-490",
@@ -4013,7 +4221,10 @@
       "zestimate": 289600,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 289699
+      "taxValue": 289699,
+      "landValue": 82390,
+      "improvementValue": 207309,
+      "lastSaleDate": "2023-12-22"
     },
     {
       "id": "auc-src-brock-scott-25sp001255-630",
@@ -4050,7 +4261,10 @@
       "zestimate": 329400,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 293210
+      "taxValue": 293210,
+      "landValue": 15250,
+      "improvementValue": 277960,
+      "lastSaleDate": "2023-06-28"
     },
     {
       "id": "auc-src-ingle-25sp001248-630",
@@ -4087,7 +4301,10 @@
       "zestimate": 71700,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 63820
+      "taxValue": 63820,
+      "landValue": 16010,
+      "improvementValue": 47810,
+      "lastSaleDate": "1988-10-03"
     },
     {
       "id": "auc-src-hutchens-26sp000038-450",
@@ -4124,7 +4341,10 @@
       "zestimate": 40000,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 30905
+      "taxValue": 30905,
+      "landValue": 16133,
+      "improvementValue": 14772,
+      "lastSaleDate": "2020-09-16"
     },
     {
       "id": "auc-src-brock-scott-26sp000291-330",
@@ -4161,7 +4381,9 @@
       "zestimate": 226600,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 229200
+      "taxValue": 229200,
+      "landValue": 32000,
+      "improvementValue": 197200
     },
     {
       "id": "auc-src-brock-scott-22sp000545-330",
@@ -4198,7 +4420,9 @@
       "zestimate": 306100,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 309700
+      "taxValue": 309700,
+      "landValue": 52000,
+      "improvementValue": 257700
     },
     {
       "id": "auc-src-brock-scott-26sp000002-330",
@@ -4235,7 +4459,9 @@
       "zestimate": 138100,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 139700
+      "taxValue": 139700,
+      "landValue": 28000,
+      "improvementValue": 111700
     },
     {
       "id": "auc-src-brock-scott-25sp000170-420",
@@ -4308,7 +4534,10 @@
       "zestimate": 289300,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 256800
+      "taxValue": 256800,
+      "landValue": 70000,
+      "improvementValue": 186800,
+      "lastSaleDate": "2018-05-11"
     },
     {
       "id": "auc-src-brock-scott-24sp001069-260",
@@ -4316,8 +4545,8 @@
       "city": "Moyock",
       "county": "Currituck",
       "zip": "27958",
-      "lat": 35.5,
-      "lng": -79.80158,
+      "lat": 36.471495,
+      "lng": -76.042499,
       "auctionType": "foreclosure",
       "status": "upcoming",
       "auctionDate": "2026-09-10T13:00:00-04:00",
@@ -4328,9 +4557,9 @@
       "beds": 0,
       "baths": 0,
       "sqft": 0,
-      "lotSize": "Not published",
-      "yearBuilt": 0,
-      "zoning": "Not published",
+      "lotSize": "2.78 acres",
+      "yearBuilt": 2001,
+      "zoning": "Residential Improved",
       "parcelId": "24SP001069-260",
       "caseNumber": "24-21893-FC01",
       "spNumber": "24SP001069-260",
@@ -4342,9 +4571,13 @@
       "condition": "Sold as-is per trustee notice",
       "originalNoticeUrl": "https://www.brockandscott.com/foreclosure-sales/?_sft_foreclosure_state=nc",
       "watched": false,
-      "zestimate": 503439,
-      "zestimateScope": "zip",
-      "zestimateAsOf": "2026-07"
+      "zestimate": 353700,
+      "zestimateScope": "property",
+      "zestimateAsOf": "2025-01",
+      "taxValue": 228600,
+      "landValue": 94500,
+      "improvementValue": 134100,
+      "lastSaleDate": "2025-06-13"
     },
     {
       "id": "auc-src-hutchens-25sp000223-380",
@@ -4381,7 +4614,9 @@
       "zestimate": 114800,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 111739
+      "taxValue": 111739,
+      "landValue": 34272,
+      "improvementValue": 77467
     },
     {
       "id": "auc-src-hutchens-26sp000125-380",
@@ -4418,7 +4653,9 @@
       "zestimate": 246300,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 239716
+      "taxValue": 239716,
+      "landValue": 63259,
+      "improvementValue": 176457
     },
     {
       "id": "auc-src-hutchens-23sp000189-910",
@@ -4455,7 +4692,10 @@
       "zestimate": 457600,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 436529
+      "taxValue": 436529,
+      "landValue": 85000,
+      "improvementValue": 351529,
+      "lastSaleDate": "2007-03-30"
     },
     {
       "id": "auc-src-hutchens-25sp000044-480",
@@ -4528,7 +4768,9 @@
       "zestimate": 175500,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 167370
+      "taxValue": 167370,
+      "landValue": 167370,
+      "lastSaleDate": "2001-01-01"
     },
     {
       "id": "auc-src-hutchens-26sp000454-250",
@@ -4565,7 +4807,9 @@
       "zestimate": 157500,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 158899
+      "taxValue": 158899,
+      "landValue": 6438,
+      "improvementValue": 152461
     },
     {
       "id": "auc-src-hutchens-26sp000745-250",
@@ -4602,7 +4846,9 @@
       "zestimate": 375300,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 378700
+      "taxValue": 378700,
+      "landValue": 47000,
+      "improvementValue": 288244
     },
     {
       "id": "auc-src-hutchens-26sp000064-120",
@@ -4675,7 +4921,9 @@
       "zestimate": 254200,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 256500
+      "taxValue": 256500,
+      "landValue": 43000,
+      "improvementValue": 159916
     },
     {
       "id": "auc-src-hutchens-26sp001302-910",
@@ -4748,7 +4996,9 @@
       "zestimate": 248700,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 250900
+      "taxValue": 250900,
+      "landValue": 40000,
+      "improvementValue": 156327
     },
     {
       "id": "auc-src-brock-scott-26sp000009-020",
@@ -4785,7 +5035,10 @@
       "zestimate": 36700,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 29900
+      "taxValue": 29900,
+      "landValue": 29900,
+      "improvementValue": 83100,
+      "lastSaleDate": "2017-08-24"
     },
     {
       "id": "auc-src-brock-scott-26sp000194-890",
@@ -4822,7 +5075,8 @@
       "zestimate": 336400,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 335900
+      "taxValue": 335900,
+      "lastSaleDate": "2017-07-28"
     },
     {
       "id": "auc-src-brock-scott-26sp000051-580",
@@ -4895,7 +5149,10 @@
       "zestimate": 172300,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 165200
+      "taxValue": 165200,
+      "landValue": 16500,
+      "improvementValue": 148700,
+      "lastSaleDate": "2021-12-15"
     },
     {
       "id": "auc-src-brock-scott-24sp000483-790",
@@ -4932,7 +5189,10 @@
       "zestimate": 288700,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 247041
+      "taxValue": 247041,
+      "landValue": 47854,
+      "improvementValue": 199187,
+      "lastSaleDate": "2025-01-09"
     },
     {
       "id": "auc-src-hutchens-25sp000351-000",
@@ -5005,7 +5265,9 @@
       "zestimate": 169000,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 144208
+      "taxValue": 144208,
+      "landValue": 23400,
+      "improvementValue": 120808
     },
     {
       "id": "auc-src-hutchens-26sp000087-700",
@@ -5114,7 +5376,9 @@
       "zestimate": 210900,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 221412
+      "taxValue": 221412,
+      "landValue": 20885,
+      "improvementValue": 200527
     },
     {
       "id": "auc-src-hutchens-26sp000374-500",
@@ -5187,7 +5451,9 @@
       "zestimate": 313000,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 300420
+      "taxValue": 300420,
+      "landValue": 35000,
+      "improvementValue": 265420
     },
     {
       "id": "auc-src-hutchens-26sp000080-230",
@@ -5224,7 +5490,10 @@
       "zestimate": 147600,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 130000
+      "taxValue": 130000,
+      "landValue": 14400,
+      "improvementValue": 187800,
+      "lastSaleDate": "2000-11-17"
     },
     {
       "id": "auc-src-brock-scott-26sp000050-980",
@@ -5261,7 +5530,10 @@
       "zestimate": 143400,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 105359
+      "taxValue": 105359,
+      "landValue": 15510,
+      "improvementValue": 89849,
+      "lastSaleDate": "1979-11-01"
     },
     {
       "id": "auc-src-brock-scott-26sp000249-890",
@@ -5298,7 +5570,8 @@
       "zestimate": 314400,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 313900
+      "taxValue": 313900,
+      "lastSaleDate": "2018-03-07"
     },
     {
       "id": "auc-src-brock-scott-26sp000086-120",
@@ -5371,7 +5644,10 @@
       "zestimate": 452600,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 401270
+      "taxValue": 401270,
+      "landValue": 37000,
+      "improvementValue": 364270,
+      "lastSaleDate": "2015-07-14"
     },
     {
       "id": "auc-src-brock-scott-25sp000479-350",
@@ -5408,7 +5684,10 @@
       "zestimate": 357800,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 317260
+      "taxValue": 317260,
+      "landValue": 22320,
+      "improvementValue": 294940,
+      "lastSaleDate": "2022-10-04"
     },
     {
       "id": "auc-src-brock-scott-26sp000885-910",
@@ -5445,7 +5724,10 @@
       "zestimate": 274900,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 262235
+      "taxValue": 262235,
+      "landValue": 90000,
+      "improvementValue": 172235,
+      "lastSaleDate": "2023-09-21"
     },
     {
       "id": "auc-src-ingle-26sp000112-970",
@@ -5482,7 +5764,10 @@
       "zestimate": 183000,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 170052
+      "taxValue": 170052,
+      "landValue": 15000,
+      "improvementValue": 155052,
+      "lastSaleDate": "2017-12-07"
     },
     {
       "id": "auc-src-ingle-25sp000495-350",
@@ -5519,7 +5804,10 @@
       "zestimate": 401300,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 355800
+      "taxValue": 355800,
+      "landValue": 24000,
+      "improvementValue": 331800,
+      "lastSaleDate": "2025-07-29"
     },
     {
       "id": "auc-src-brock-scott-26sp000217-660",
@@ -5556,7 +5844,9 @@
       "zestimate": 161900,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 123174
+      "taxValue": 123174,
+      "landValue": 45000,
+      "improvementValue": 78174
     },
     {
       "id": "auc-src-brock-scott-26sp000211-750",
@@ -5593,7 +5883,10 @@
       "zestimate": 402800,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 304280
+      "taxValue": 304280,
+      "landValue": 71440,
+      "improvementValue": 232840,
+      "lastSaleDate": "2022-01-03"
     },
     {
       "id": "auc-src-brock-scott-25sp000167-250",
@@ -5630,7 +5923,9 @@
       "zestimate": 265300,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 267700
+      "taxValue": 267700,
+      "landValue": 18000,
+      "improvementValue": 132776
     },
     {
       "id": "auc-src-brock-scott-25sp001246-630",
@@ -5667,7 +5962,10 @@
       "zestimate": 346100,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 308100
+      "taxValue": 308100,
+      "landValue": 55680,
+      "improvementValue": 252420,
+      "lastSaleDate": "2024-10-14"
     },
     {
       "id": "auc-src-hutchens-24sp000035-810",
@@ -5741,7 +6039,10 @@
       "zestimate": 325300,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 192800
+      "taxValue": 192800,
+      "landValue": 22000,
+      "improvementValue": 170800,
+      "lastSaleDate": "1976-05-28"
     },
     {
       "id": "auc-src-hutchens-26sp000040-560",
@@ -5814,7 +6115,9 @@
       "zestimate": 394300,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 333030
+      "taxValue": 333030,
+      "landValue": 25000,
+      "improvementValue": 308030
     },
     {
       "id": "auc-src-brock-scott-26sp001280-590",
@@ -5851,7 +6154,10 @@
       "zestimate": 714000,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 633900
+      "taxValue": 633900,
+      "landValue": 125000,
+      "improvementValue": 508900,
+      "lastSaleDate": "2019-06-11"
     },
     {
       "id": "auc-src-brock-scott-26sp001913-590",
@@ -5888,7 +6194,10 @@
       "zestimate": 355400,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 315500
+      "taxValue": 315500,
+      "landValue": 85000,
+      "improvementValue": 227500,
+      "lastSaleDate": "2023-09-14"
     },
     {
       "id": "auc-src-brock-scott-26sp000194-170",
@@ -5925,7 +6234,9 @@
       "zestimate": 241800,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 211900
+      "taxValue": 211900,
+      "landValue": 4700,
+      "improvementValue": 207200
     },
     {
       "id": "auc-src-brock-scott-26sp000183-780",
@@ -5962,7 +6273,9 @@
       "zestimate": 181400,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 165149
+      "taxValue": 165149,
+      "landValue": 33220,
+      "improvementValue": 131929
     },
     {
       "id": "auc-src-hutchens-26sp000019-380",
@@ -5999,7 +6312,9 @@
       "zestimate": 293000,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 285219
+      "taxValue": 285219,
+      "landValue": 40000,
+      "improvementValue": 245219
     },
     {
       "id": "auc-src-brock-scott-25-sp-123",
@@ -6036,7 +6351,9 @@
       "zestimate": 155400,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 149100
+      "taxValue": 149100,
+      "landValue": 11600,
+      "improvementValue": 137500
     },
     {
       "id": "auc-src-hutchens-23sp001192-250",
@@ -6073,7 +6390,9 @@
       "zestimate": 317400,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 320300
+      "taxValue": 320300,
+      "landValue": 40000,
+      "improvementValue": 212124
     },
     {
       "id": "auc-src-hutchens-24sp001471-910",
@@ -6110,7 +6429,10 @@
       "zestimate": 603700,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 575839
+      "taxValue": 575839,
+      "landValue": 125000,
+      "improvementValue": 450839,
+      "lastSaleDate": "2014-01-23"
     },
     {
       "id": "auc-src-hutchens-26sp000604-250",
@@ -6147,7 +6469,9 @@
       "zestimate": 251600,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 253900
+      "taxValue": 253900,
+      "landValue": 35000,
+      "improvementValue": 153688
     },
     {
       "id": "auc-src-brock-scott-25sp001068-660",
@@ -6184,7 +6508,9 @@
       "zestimate": 256400,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 195109
+      "taxValue": 195109,
+      "landValue": 45000,
+      "improvementValue": 150109
     },
     {
       "id": "auc-src-brock-scott-22sp000073-260",
@@ -6192,8 +6518,8 @@
       "city": "Moyock",
       "county": "Currituck",
       "zip": "27958",
-      "lat": 36.125537,
-      "lng": -80.066868,
+      "lat": 36.494417,
+      "lng": -76.165035,
       "auctionType": "foreclosure",
       "status": "upcoming",
       "auctionDate": "2026-09-21T13:00:00-04:00",
@@ -6204,8 +6530,8 @@
       "beds": 0,
       "baths": 0,
       "sqft": 0,
-      "lotSize": "18,295 sqft lot",
-      "yearBuilt": 0,
+      "lotSize": "32,234 sqft lot",
+      "yearBuilt": 2001,
       "zoning": "1.01-SFD Dwelling",
       "parcelId": "22SP000073-260",
       "caseNumber": "19-13494-FC02",
@@ -6218,10 +6544,13 @@
       "condition": "Sold as-is per trustee notice",
       "originalNoticeUrl": "https://www.brockandscott.com/foreclosure-sales/?_sft_foreclosure_state=nc",
       "watched": false,
-      "zestimate": 186800,
+      "zestimate": 456600,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 120700
+      "taxValue": 295100,
+      "landValue": 62200,
+      "improvementValue": 232900,
+      "lastSaleDate": "2018-04-26"
     },
     {
       "id": "auc-src-brock-scott-26sp000173-790",
@@ -6258,7 +6587,10 @@
       "zestimate": 153000,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 130939
+      "taxValue": 130939,
+      "landValue": 19958,
+      "improvementValue": 110981,
+      "lastSaleDate": "2025-07-31"
     },
     {
       "id": "auc-src-hutchens-22sp000481-100",
@@ -6295,7 +6627,9 @@
       "zestimate": 702000,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 433300
+      "taxValue": 433300,
+      "landValue": 76100,
+      "improvementValue": 357200
     },
     {
       "id": "auc-src-hutchens-25sp000027-970",
@@ -6332,7 +6666,10 @@
       "zestimate": 51400,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 47812
+      "taxValue": 47812,
+      "landValue": 10000,
+      "improvementValue": 37812,
+      "lastSaleDate": "2021-02-12"
     },
     {
       "id": "auc-src-hutchens-25sp002881-590",
@@ -6369,7 +6706,10 @@
       "zestimate": 325900,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 289300
+      "taxValue": 289300,
+      "landValue": 75000,
+      "improvementValue": 214300,
+      "lastSaleDate": "2020-06-26"
     },
     {
       "id": "auc-src-hutchens-26sp001042-590",
@@ -6406,7 +6746,10 @@
       "zestimate": 675700,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 599900
+      "taxValue": 599900,
+      "landValue": 144500,
+      "improvementValue": 455400,
+      "lastSaleDate": "2022-10-17"
     },
     {
       "id": "auc-src-hutchens-26sp000932-400",
@@ -6414,8 +6757,8 @@
       "city": "Greensboro",
       "county": "Guilford",
       "zip": "27405",
-      "lat": 36.06977,
-      "lng": -79.79517,
+      "lat": 36.113821,
+      "lng": -79.761296,
       "auctionType": "foreclosure",
       "status": "upcoming",
       "auctionDate": "2026-09-22T00:00:00-04:00",
@@ -6426,9 +6769,9 @@
       "beds": 0,
       "baths": 0,
       "sqft": 0,
-      "lotSize": "Not published",
-      "yearBuilt": 0,
-      "zoning": "Not published",
+      "lotSize": "12,197 sqft lot",
+      "yearBuilt": 1957,
+      "zoning": "RESIDENTIAL",
       "parcelId": "26SP000932-400",
       "caseNumber": "",
       "spNumber": "26SP000932-400",
@@ -6440,9 +6783,12 @@
       "condition": "Sold as-is per trustee notice",
       "originalNoticeUrl": "https://sales.hutchenslawfirm.com/NCfcSalesList.aspx",
       "watched": false,
-      "zestimate": 219186,
-      "zestimateScope": "zip",
-      "zestimateAsOf": "2026-07"
+      "zestimate": 314000,
+      "zestimateScope": "property",
+      "zestimateAsOf": "2025-01",
+      "taxValue": 214500,
+      "landValue": 35000,
+      "improvementValue": 179500
     },
     {
       "id": "auc-src-hutchens-26sp000043-760",
@@ -6515,7 +6861,9 @@
       "zestimate": 155400,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 163087
+      "taxValue": 163087,
+      "landValue": 21013,
+      "improvementValue": 142074
     },
     {
       "id": "auc-src-brock-scott-25sp000201-380",
@@ -6552,7 +6900,9 @@
       "zestimate": 87700,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 85400
+      "taxValue": 85400,
+      "landValue": 10100,
+      "improvementValue": 75300
     },
     {
       "id": "auc-src-brock-scott-26sp000051-840",
@@ -6589,7 +6939,10 @@
       "zestimate": 110700,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 110400
+      "taxValue": 110400,
+      "landValue": 22000,
+      "improvementValue": 88400,
+      "lastSaleDate": "2022-08-29"
     },
     {
       "id": "auc-src-brock-scott-26sp000176-420",
@@ -6626,7 +6979,9 @@
       "zestimate": 480100,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 378205
+      "taxValue": 378205,
+      "landValue": 147956,
+      "improvementValue": 230249
     },
     {
       "id": "auc-src-brock-scott-19sp000054-820",
@@ -6670,8 +7025,8 @@
       "city": "Gibsonville",
       "county": "Guilford",
       "zip": "27249",
-      "lat": 36.10298,
-      "lng": -79.54128,
+      "lat": 36.144629,
+      "lng": -79.65807,
       "auctionType": "foreclosure",
       "status": "upcoming",
       "auctionDate": "2026-09-22T12:30:00-04:00",
@@ -6682,9 +7037,9 @@
       "beds": 0,
       "baths": 0,
       "sqft": 0,
-      "lotSize": "Not published",
-      "yearBuilt": 0,
-      "zoning": "Not published",
+      "lotSize": "19,602 sqft lot",
+      "yearBuilt": 1999,
+      "zoning": "RESIDENTIAL",
       "parcelId": "26SP000891-400",
       "caseNumber": "26-11793-FC01",
       "spNumber": "26SP000891-400",
@@ -6696,9 +7051,13 @@
       "condition": "Sold as-is per trustee notice",
       "originalNoticeUrl": "https://www.brockandscott.com/foreclosure-sales/?_sft_foreclosure_state=nc",
       "watched": false,
-      "zestimate": 291601,
-      "zestimateScope": "zip",
-      "zestimateAsOf": "2026-07"
+      "zestimate": 275100,
+      "zestimateScope": "property",
+      "zestimateAsOf": "2025-01",
+      "taxValue": 187900,
+      "landValue": 35000,
+      "improvementValue": 151600,
+      "lastSaleDate": "1999-04-15"
     },
     {
       "id": "auc-src-brock-scott-26sp000881-400",
@@ -6706,8 +7065,8 @@
       "city": "High Point",
       "county": "Guilford",
       "zip": "27260",
-      "lat": 35.95812,
-      "lng": -80.00613,
+      "lat": 35.950334,
+      "lng": -79.993949,
       "auctionType": "foreclosure",
       "status": "upcoming",
       "auctionDate": "2026-09-22T12:30:00-04:00",
@@ -6718,9 +7077,9 @@
       "beds": 0,
       "baths": 0,
       "sqft": 0,
-      "lotSize": "Not published",
-      "yearBuilt": 0,
-      "zoning": "Not published",
+      "lotSize": "4,792 sqft lot",
+      "yearBuilt": 1918,
+      "zoning": "RESIDENTIAL",
       "parcelId": "26SP000881-400",
       "caseNumber": "26-05566-FC01",
       "spNumber": "26SP000881-400",
@@ -6732,9 +7091,12 @@
       "condition": "Sold as-is per trustee notice",
       "originalNoticeUrl": "https://www.brockandscott.com/foreclosure-sales/?_sft_foreclosure_state=nc",
       "watched": false,
-      "zestimate": 140993,
-      "zestimateScope": "zip",
-      "zestimateAsOf": "2026-07"
+      "zestimate": 103500,
+      "zestimateScope": "property",
+      "zestimateAsOf": "2025-01",
+      "taxValue": 70700,
+      "landValue": 20000,
+      "improvementValue": 50700
     },
     {
       "id": "auc-src-brock-scott-25sp000747-890",
@@ -6771,7 +7133,8 @@
       "zestimate": 221100,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 220800
+      "taxValue": 220800,
+      "lastSaleDate": "2008-08-20"
     },
     {
       "id": "auc-src-brock-scott-25sp000191-110",
@@ -6808,7 +7171,9 @@
       "zestimate": 289600,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 228505
+      "taxValue": 228505,
+      "landValue": 15622,
+      "improvementValue": 212883
     },
     {
       "id": "auc-src-brock-scott-26sp000143-110",
@@ -6845,7 +7210,9 @@
       "zestimate": 421000,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 332187
+      "taxValue": 332187,
+      "landValue": 18110,
+      "improvementValue": 314077
     },
     {
       "id": "auc-src-hutchens-23sp000399-660",
@@ -6882,7 +7249,9 @@
       "zestimate": 487100,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 370692
+      "taxValue": 370692,
+      "landValue": 60300,
+      "improvementValue": 310392
     },
     {
       "id": "auc-src-hutchens-24sp000031-630",
@@ -6919,7 +7288,10 @@
       "zestimate": 248200,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 220910
+      "taxValue": 220910,
+      "landValue": 23610,
+      "improvementValue": 197300,
+      "lastSaleDate": "2020-12-09"
     },
     {
       "id": "auc-src-hutchens-26sp000244-660",
@@ -6956,7 +7328,9 @@
       "zestimate": 295600,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 224920
+      "taxValue": 224920,
+      "landValue": 50000,
+      "improvementValue": 174920
     },
     {
       "id": "auc-src-hutchens-26sp000033-220",
@@ -6993,7 +7367,9 @@
       "zestimate": 121200,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 114957
+      "taxValue": 114957,
+      "landValue": 24477,
+      "improvementValue": 90480
     },
     {
       "id": "auc-src-hutchens-25sp000473-350",
@@ -7030,7 +7406,10 @@
       "zestimate": 401900,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 356360
+      "taxValue": 356360,
+      "landValue": 33500,
+      "improvementValue": 322860,
+      "lastSaleDate": "2023-01-27"
     },
     {
       "id": "auc-src-hutchens-26sp000013-830",
@@ -7067,7 +7446,9 @@
       "zestimate": 99600,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 96255
+      "taxValue": 96255,
+      "landValue": 7050,
+      "improvementValue": 89205
     },
     {
       "id": "auc-src-hutchens-26sp000097-660",
@@ -7104,7 +7485,9 @@
       "zestimate": 242800,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 184784
+      "taxValue": 184784,
+      "landValue": 40000,
+      "improvementValue": 144784
     },
     {
       "id": "auc-src-hutchens-26sp000024-300",
@@ -7141,7 +7524,10 @@
       "zestimate": 652400,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 639900
+      "taxValue": 639900,
+      "landValue": 63900,
+      "improvementValue": 576000,
+      "lastSaleDate": "2020-09-08"
     },
     {
       "id": "auc-src-hutchens-26sp000228-750",
@@ -7178,7 +7564,10 @@
       "zestimate": 562500,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 424960
+      "taxValue": 424960,
+      "landValue": 56630,
+      "improvementValue": 368330,
+      "lastSaleDate": "2016-05-20"
     },
     {
       "id": "auc-src-brock-scott-26sp000262-350",
@@ -7215,7 +7604,10 @@
       "zestimate": 199100,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 176530
+      "taxValue": 176530,
+      "landValue": 20000,
+      "improvementValue": 156530,
+      "lastSaleDate": "2022-06-21"
     },
     {
       "id": "auc-src-brock-scott-26sp000385-910",
@@ -7252,7 +7644,10 @@
       "zestimate": 574100,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 547641
+      "taxValue": 547641,
+      "landValue": 140000,
+      "improvementValue": 407641,
+      "lastSaleDate": "2010-05-03"
     },
     {
       "id": "auc-src-brock-scott-26sp000905-910",
@@ -7289,7 +7684,10 @@
       "zestimate": 402500,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 383968
+      "taxValue": 383968,
+      "landValue": 165000,
+      "improvementValue": 218968,
+      "lastSaleDate": "2006-02-24"
     },
     {
       "id": "auc-src-brock-scott-24sp000622-910",
@@ -7326,7 +7724,10 @@
       "zestimate": 267600,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 255262
+      "taxValue": 255262,
+      "landValue": 110000,
+      "improvementValue": 145262,
+      "lastSaleDate": "1989-12-01"
     },
     {
       "id": "auc-src-brock-scott-25sp001289-090",
@@ -7363,7 +7764,9 @@
       "zestimate": 282600,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 253950
+      "taxValue": 253950,
+      "landValue": 65000,
+      "improvementValue": 188950
     },
     {
       "id": "auc-src-brock-scott-25sp001403-090",
@@ -7371,8 +7774,8 @@
       "city": "Beach",
       "county": "Brunswick",
       "zip": "28469",
-      "lat": 35.50042,
-      "lng": -79.79958,
+      "lat": 33.877228,
+      "lng": -78.472276,
       "auctionType": "foreclosure",
       "status": "upcoming",
       "auctionDate": "2026-09-23T11:00:00-04:00",
@@ -7383,9 +7786,9 @@
       "beds": 0,
       "baths": 0,
       "sqft": 0,
-      "lotSize": "Not published",
-      "yearBuilt": 0,
-      "zoning": "Not published",
+      "lotSize": "17,076 sqft lot",
+      "yearBuilt": 1982,
+      "zoning": "SFR OCEAN",
       "parcelId": "25SP001403-090",
       "caseNumber": "24-32662-FC02",
       "spNumber": "25SP001403-090",
@@ -7397,9 +7800,12 @@
       "condition": "Sold as-is per trustee notice",
       "originalNoticeUrl": "https://www.brockandscott.com/foreclosure-sales/?_sft_foreclosure_state=nc",
       "watched": false,
-      "zestimate": 536270,
-      "zestimateScope": "zip",
-      "zestimateAsOf": "2026-07"
+      "zestimate": 1989100,
+      "zestimateScope": "property",
+      "zestimateAsOf": "2025-01",
+      "taxValue": 1787200,
+      "landValue": 1225000,
+      "improvementValue": 562200
     },
     {
       "id": "auc-src-brock-scott-25sp000134-130",
@@ -7436,7 +7842,9 @@
       "zestimate": 262800,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 252200
+      "taxValue": 252200,
+      "landValue": 14300,
+      "improvementValue": 237900
     },
     {
       "id": "auc-src-ingle-26sp000301-730",
@@ -7473,7 +7881,9 @@
       "zestimate": 322700,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 309782
+      "taxValue": 309782,
+      "landValue": 40000,
+      "improvementValue": 269782
     },
     {
       "id": "auc-src-brock-scott-22sp001041-590",
@@ -7510,7 +7920,10 @@
       "zestimate": 396400,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 351900
+      "taxValue": 351900,
+      "landValue": 85000,
+      "improvementValue": 266700,
+      "lastSaleDate": "2003-07-01"
     },
     {
       "id": "auc-src-brock-scott-26sp000106-660",
@@ -7547,7 +7960,9 @@
       "zestimate": 316900,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 241194
+      "taxValue": 241194,
+      "landValue": 50000,
+      "improvementValue": 191194
     },
     {
       "id": "auc-src-brock-scott-26sp000065-580",
@@ -7620,7 +8035,9 @@
       "zestimate": 211000,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 212900
+      "taxValue": 212900,
+      "landValue": 25500,
+      "improvementValue": 122011
     },
     {
       "id": "auc-src-brock-scott-26sp000580-250",
@@ -7657,7 +8074,9 @@
       "zestimate": 229200,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 231300
+      "taxValue": 231300,
+      "landValue": 26000,
+      "improvementValue": 137212
     },
     {
       "id": "auc-src-hutchens-24sp000386-420",
@@ -7694,7 +8113,9 @@
       "zestimate": 119600,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 94248
+      "taxValue": 94248,
+      "landValue": 20825,
+      "improvementValue": 73423
     },
     {
       "id": "auc-src-hutchens-26sp000005-520",
@@ -7731,7 +8152,10 @@
       "zestimate": 361200,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 311800
+      "taxValue": 311800,
+      "landValue": 45000,
+      "improvementValue": 266800,
+      "lastSaleDate": "2011-05-17"
     },
     {
       "id": "auc-src-hutchens-26sp000132-480",
@@ -7768,7 +8192,8 @@
       "zestimate": 117500,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 106836
+      "taxValue": 106836,
+      "landValue": 69298
     },
     {
       "id": "auc-src-hutchens-26sp000050-570",
@@ -7841,7 +8266,9 @@
       "zestimate": 268800,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 271900
+      "taxValue": 271900,
+      "landValue": 40500,
+      "improvementValue": 231400
     },
     {
       "id": "auc-src-brock-scott-26sp000224-330",
@@ -7878,7 +8305,9 @@
       "zestimate": 355700,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 359800
+      "taxValue": 359800,
+      "landValue": 45000,
+      "improvementValue": 304700
     },
     {
       "id": "auc-src-brock-scott-26sp000190-310",
@@ -7951,7 +8380,10 @@
       "zestimate": 248700,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 220800
+      "taxValue": 220800,
+      "landValue": 50000,
+      "improvementValue": 166300,
+      "lastSaleDate": "2023-02-07"
     },
     {
       "id": "auc-src-hutchens-25sp000045-010",
@@ -7959,8 +8391,8 @@
       "city": "Taylorsville",
       "county": "Alexander",
       "zip": "28681",
-      "lat": 35.499,
-      "lng": -79.80333,
+      "lat": 35.944869,
+      "lng": -81.170125,
       "auctionType": "foreclosure",
       "status": "upcoming",
       "auctionDate": "2026-09-25T00:00:00-04:00",
@@ -7971,7 +8403,7 @@
       "beds": 0,
       "baths": 0,
       "sqft": 0,
-      "lotSize": "Not published",
+      "lotSize": "34,848 sqft lot",
       "yearBuilt": 0,
       "zoning": "Not published",
       "parcelId": "25SP000045-010",
@@ -7985,9 +8417,13 @@
       "condition": "Sold as-is per trustee notice",
       "originalNoticeUrl": "https://sales.hutchenslawfirm.com/NCfcSalesList.aspx",
       "watched": false,
-      "zestimate": 270778,
-      "zestimateScope": "zip",
-      "zestimateAsOf": "2026-07"
+      "zestimate": 172000,
+      "zestimateScope": "property",
+      "zestimateAsOf": "2025-01",
+      "taxValue": 145324,
+      "landValue": 20295,
+      "improvementValue": 125029,
+      "lastSaleDate": "2023-03-09"
     },
     {
       "id": "auc-src-hutchens-20sp000098-250",
@@ -8060,7 +8496,9 @@
       "zestimate": 243600,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 245800
+      "taxValue": 245800,
+      "landValue": 34000,
+      "improvementValue": 146357
     },
     {
       "id": "auc-src-hutchens-26sp000567-250",
@@ -8097,7 +8535,9 @@
       "zestimate": 193500,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 195200
+      "taxValue": 195200,
+      "landValue": 19500,
+      "improvementValue": 122854
     },
     {
       "id": "auc-src-hutchens-25sp001835-910",
@@ -8134,7 +8574,10 @@
       "zestimate": 565900,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 539788
+      "taxValue": 539788,
+      "landValue": 161000,
+      "improvementValue": 378788,
+      "lastSaleDate": "2001-01-01"
     },
     {
       "id": "auc-src-hutchens-25sp000460-120",
@@ -8171,7 +8614,8 @@
       "zestimate": 51900,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 48800
+      "taxValue": 48800,
+      "landValue": 12948
     },
     {
       "id": "auc-src-hutchens-26sp000778-250",
@@ -8208,7 +8652,9 @@
       "zestimate": 234400,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 236500
+      "taxValue": 236500,
+      "landValue": 35000,
+      "improvementValue": 161321
     },
     {
       "id": "auc-src-hutchens-26sp000791-250",
@@ -8245,7 +8691,9 @@
       "zestimate": 271800,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 274200
+      "taxValue": 274200,
+      "landValue": 35000,
+      "improvementValue": 168645
     },
     {
       "id": "auc-src-brock-scott-22sp000218-950",
@@ -8282,7 +8730,9 @@
       "zestimate": 90500,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 90280
+      "taxValue": 90280,
+      "landValue": 28000,
+      "improvementValue": 62280
     },
     {
       "id": "auc-src-ingle-26cv002374-480",
@@ -8391,7 +8841,8 @@
       "zestimate": 1206900,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 1205100
+      "taxValue": 1205100,
+      "lastSaleDate": "2007-02-26"
     },
     {
       "id": "auc-src-hutchens-25sp001089-590",
@@ -8435,8 +8886,8 @@
       "city": "Whittier",
       "county": "Swain",
       "zip": "28789",
-      "lat": 35.500738,
-      "lng": -82.443299,
+      "lat": 35.43036,
+      "lng": -83.366013,
       "auctionType": "foreclosure",
       "status": "upcoming",
       "auctionDate": "2026-09-29T00:00:00-04:00",
@@ -8447,7 +8898,7 @@
       "beds": 0,
       "baths": 0,
       "sqft": 0,
-      "lotSize": "1.3 acres",
+      "lotSize": "19,863 sqft lot",
       "yearBuilt": 0,
       "zoning": "RES BUILDING LOT",
       "parcelId": "25SP000034-860",
@@ -8461,10 +8912,12 @@
       "condition": "Sold as-is per trustee notice",
       "originalNoticeUrl": "https://sales.hutchenslawfirm.com/NCfcSalesList.aspx",
       "watched": false,
-      "zestimate": 144700,
+      "zestimate": 137000,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 88400
+      "taxValue": 83710,
+      "landValue": 15870,
+      "improvementValue": 67840
     },
     {
       "id": "auc-src-hutchens-25sp000680-120",
@@ -8537,7 +8990,10 @@
       "zestimate": 401100,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 402057
+      "taxValue": 402057,
+      "landValue": 103250,
+      "improvementValue": 298807,
+      "lastSaleDate": "2012-03-22"
     },
     {
       "id": "auc-src-hutchens-26sp000074-950",
@@ -8574,7 +9030,9 @@
       "zestimate": 122500,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 122240
+      "taxValue": 122240,
+      "landValue": 25000,
+      "improvementValue": 97240
     },
     {
       "id": "auc-src-hutchens-26sp001529-590",
@@ -8611,7 +9069,10 @@
       "zestimate": 396400,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 351900
+      "taxValue": 351900,
+      "landValue": 70000,
+      "improvementValue": 268300,
+      "lastSaleDate": "2022-07-27"
     },
     {
       "id": "auc-src-hutchens-26sp000164-850",
@@ -8648,7 +9109,9 @@
       "zestimate": 158400,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 156120
+      "taxValue": 156120,
+      "landValue": 21000,
+      "improvementValue": 135120
     },
     {
       "id": "auc-src-hutchens-26sp000212-950",
@@ -8757,7 +9220,9 @@
       "zestimate": 113800,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 91649
+      "taxValue": 91649,
+      "landValue": 8500,
+      "lastSaleDate": "2019-11-04"
     },
     {
       "id": "auc-src-brock-scott-26sp000025-190",
@@ -8830,7 +9295,9 @@
       "zestimate": 124800,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 124500
+      "taxValue": 124500,
+      "landValue": 7000,
+      "improvementValue": 117500
     },
     {
       "id": "auc-src-brock-scott-26sp000037-300",
@@ -8867,7 +9334,10 @@
       "zestimate": 111500,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 109400
+      "taxValue": 109400,
+      "landValue": 15300,
+      "improvementValue": 94100,
+      "lastSaleDate": "2021-01-04"
     },
     {
       "id": "auc-src-brock-scott-26sp000036-300",
@@ -8904,7 +9374,10 @@
       "zestimate": 123600,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 121200
+      "taxValue": 121200,
+      "landValue": 17400,
+      "improvementValue": 103800,
+      "lastSaleDate": "2023-01-06"
     },
     {
       "id": "auc-src-brock-scott-26sp000457-400",
@@ -8912,8 +9385,8 @@
       "city": "Greensboro",
       "county": "Guilford",
       "zip": "27406",
-      "lat": 36.0721,
-      "lng": -79.791,
+      "lat": 36.046718,
+      "lng": -79.743457,
       "auctionType": "foreclosure",
       "status": "upcoming",
       "auctionDate": "2026-09-29T12:30:00-04:00",
@@ -8924,9 +9397,9 @@
       "beds": 0,
       "baths": 0,
       "sqft": 0,
-      "lotSize": "Not published",
-      "yearBuilt": 0,
-      "zoning": "Not published",
+      "lotSize": "23,958 sqft lot",
+      "yearBuilt": 1945,
+      "zoning": "RESIDENTIAL",
       "parcelId": "26SP000457-400",
       "caseNumber": "24-37197-FC02",
       "spNumber": "26SP000457-400",
@@ -8938,9 +9411,12 @@
       "condition": "Sold as-is per trustee notice",
       "originalNoticeUrl": "https://www.brockandscott.com/foreclosure-sales/?_sft_foreclosure_state=nc",
       "watched": false,
-      "zestimate": 229765,
-      "zestimateScope": "zip",
-      "zestimateAsOf": "2026-07"
+      "zestimate": 369600,
+      "zestimateScope": "property",
+      "zestimateAsOf": "2025-01",
+      "taxValue": 252500,
+      "landValue": 45000,
+      "improvementValue": 207500
     },
     {
       "id": "auc-src-brock-scott-25sp001153-400",
@@ -8948,8 +9424,8 @@
       "city": "Greensboro",
       "county": "Guilford",
       "zip": "27401",
-      "lat": 35.978632,
-      "lng": -77.360278,
+      "lat": 36.048251,
+      "lng": -79.759982,
       "auctionType": "foreclosure",
       "status": "upcoming",
       "auctionDate": "2026-09-29T13:00:00-04:00",
@@ -8960,9 +9436,9 @@
       "beds": 0,
       "baths": 0,
       "sqft": 0,
-      "lotSize": "14.48 acres",
-      "yearBuilt": 0,
-      "zoning": "Not published",
+      "lotSize": "10,019 sqft lot",
+      "yearBuilt": 1963,
+      "zoning": "RESIDENTIAL",
       "parcelId": "25SP001153-400",
       "caseNumber": "25-34799-FC01",
       "spNumber": "25SP001153-400",
@@ -8974,10 +9450,12 @@
       "condition": "Sold as-is per trustee notice",
       "originalNoticeUrl": "https://www.brockandscott.com/foreclosure-sales/?_sft_foreclosure_state=nc",
       "watched": false,
-      "zestimate": 83500,
+      "zestimate": 239200,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 57025
+      "taxValue": 163400,
+      "landValue": 40000,
+      "improvementValue": 123400
     },
     {
       "id": "auc-src-brock-scott-25sp001564-640",
@@ -8985,8 +9463,8 @@
       "city": "Wilmington",
       "county": "New Hanover",
       "zip": "28412",
-      "lat": 34.22762,
-      "lng": -77.94562,
+      "lat": 34.096277,
+      "lng": -77.901276,
       "auctionType": "foreclosure",
       "status": "upcoming",
       "auctionDate": "2026-09-29T13:30:00-04:00",
@@ -8997,9 +9475,9 @@
       "beds": 0,
       "baths": 0,
       "sqft": 0,
-      "lotSize": "Not published",
+      "lotSize": "12,197 sqft lot",
       "yearBuilt": 0,
-      "zoning": "Not published",
+      "zoning": "Residential",
       "parcelId": "25SP001564-640",
       "caseNumber": "25-27224-FC01",
       "spNumber": "25SP001564-640",
@@ -9011,9 +9489,13 @@
       "condition": "Sold as-is per trustee notice",
       "originalNoticeUrl": "https://www.brockandscott.com/foreclosure-sales/?_sft_foreclosure_state=nc",
       "watched": false,
-      "zestimate": 395636,
-      "zestimateScope": "zip",
-      "zestimateAsOf": "2026-07"
+      "zestimate": 372000,
+      "zestimateScope": "property",
+      "zestimateAsOf": "2025-01",
+      "taxValue": 371300,
+      "landValue": 118800,
+      "improvementValue": 252500,
+      "lastSaleDate": "2024-06-07"
     },
     {
       "id": "auc-src-hutchens-20sp000066-730",
@@ -9050,7 +9532,9 @@
       "zestimate": 310000,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 297599
+      "taxValue": 297599,
+      "landValue": 35000,
+      "improvementValue": 262599
     },
     {
       "id": "auc-src-hutchens-25sp001317-660",
@@ -9087,7 +9571,9 @@
       "zestimate": 310700,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 236423
+      "taxValue": 236423,
+      "landValue": 58550,
+      "improvementValue": 177873
     },
     {
       "id": "auc-src-hutchens-25sp001450-730",
@@ -9124,7 +9610,9 @@
       "zestimate": 264500,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 253855
+      "taxValue": 253855,
+      "landValue": 25000,
+      "improvementValue": 228855
     },
     {
       "id": "auc-src-hutchens-26sp000284-330",
@@ -9197,7 +9685,10 @@
       "zestimate": 385400,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 372528
+      "taxValue": 372528,
+      "landValue": 87250,
+      "improvementValue": 285278,
+      "lastSaleDate": "2015-11-18"
     },
     {
       "id": "auc-src-brock-scott-26sp000590-250",
@@ -9234,7 +9725,9 @@
       "zestimate": 255600,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 257900
+      "taxValue": 257900,
+      "landValue": 43000,
+      "improvementValue": 168398
     },
     {
       "id": "auc-src-brock-scott-26sp000704-250",
@@ -9271,7 +9764,9 @@
       "zestimate": 205500,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 207300
+      "taxValue": 207300,
+      "landValue": 47500,
+      "improvementValue": 106157
     },
     {
       "id": "auc-src-hutchens-25sp000507-420",
@@ -9344,7 +9839,10 @@
       "zestimate": 249200,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 231676
+      "taxValue": 231676,
+      "landValue": 36000,
+      "improvementValue": 195676,
+      "lastSaleDate": "2024-11-05"
     },
     {
       "id": "auc-src-brock-scott-25sp001962-330",
@@ -9381,7 +9879,9 @@
       "zestimate": 238100,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 240900
+      "taxValue": 240900,
+      "landValue": 30000,
+      "improvementValue": 189800
     },
     {
       "id": "auc-src-brock-scott-25sp001047-320",
@@ -9418,7 +9918,9 @@
       "zestimate": 284600,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 266640
+      "taxValue": 266640,
+      "landValue": 32000,
+      "improvementValue": 234640
     },
     {
       "id": "auc-src-brock-scott-26sp000922-590",
@@ -9455,7 +9957,9 @@
       "zestimate": 298900,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 265338
+      "taxValue": 265338,
+      "improvementValue": 265338,
+      "lastSaleDate": "2021-07-12"
     },
     {
       "id": "auc-src-brock-scott-26sp000080-490",
@@ -9492,7 +9996,10 @@
       "zestimate": 283600,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 283684
+      "taxValue": 283684,
+      "landValue": 109560,
+      "improvementValue": 174124,
+      "lastSaleDate": "2025-06-05"
     },
     {
       "id": "auc-src-brock-scott-26sp000081-490",
@@ -9529,7 +10036,10 @@
       "zestimate": 254000,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 254128
+      "taxValue": 254128,
+      "landValue": 83690,
+      "improvementValue": 170438,
+      "lastSaleDate": "2023-06-14"
     },
     {
       "id": "auc-src-hutchens-24sp001611-120",
@@ -9602,7 +10112,10 @@
       "zestimate": 146800,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 130710
+      "taxValue": 130710,
+      "landValue": 16250,
+      "improvementValue": 114460,
+      "lastSaleDate": "2009-03-02"
     },
     {
       "id": "auc-src-hutchens-25sp000826-250",
@@ -9639,7 +10152,9 @@
       "zestimate": 241400,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 243600
+      "taxValue": 243600,
+      "landValue": 35000,
+      "improvementValue": 144598
     },
     {
       "id": "auc-src-brock-scott-25sp001352-950",
@@ -9676,7 +10191,9 @@
       "zestimate": 292400,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 291620
+      "taxValue": 291620,
+      "landValue": 50000,
+      "improvementValue": 241620
     },
     {
       "id": "auc-src-brock-scott-26sp000250-280",
@@ -9713,7 +10230,9 @@
       "zestimate": 340100,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 229720
+      "taxValue": 229720,
+      "landValue": 25000,
+      "improvementValue": 204720
     },
     {
       "id": "auc-src-brock-scott-25sp002774-590",
@@ -9750,7 +10269,10 @@
       "zestimate": 355700,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 315800
+      "taxValue": 315800,
+      "landValue": 62000,
+      "improvementValue": 253800,
+      "lastSaleDate": "2024-01-12"
     },
     {
       "id": "auc-src-brock-scott-25sp000307-750",
@@ -9787,7 +10309,10 @@
       "zestimate": 231800,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 175130
+      "taxValue": 175130,
+      "landValue": 27960,
+      "improvementValue": 147170,
+      "lastSaleDate": "2016-12-29"
     },
     {
       "id": "auc-src-brock-scott-26sp000199-790",
@@ -9824,7 +10349,10 @@
       "zestimate": 156700,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 134089
+      "taxValue": 134089,
+      "landValue": 14040,
+      "improvementValue": 120049,
+      "lastSaleDate": "2022-07-15"
     },
     {
       "id": "auc-src-hutchens-23sp000371-310",
@@ -9861,7 +10389,10 @@
       "zestimate": 176900,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 177285
+      "taxValue": 177285,
+      "landValue": 73000,
+      "improvementValue": 104285,
+      "lastSaleDate": "1899-12-30"
     },
     {
       "id": "auc-src-hutchens-25sp000363-590",
@@ -9869,8 +10400,8 @@
       "city": "Matthews",
       "county": "Mecklenburg",
       "zip": "28105",
-      "lat": 35.11563,
-      "lng": -80.7242,
+      "lat": 35.154509,
+      "lng": -80.712258,
       "auctionType": "foreclosure",
       "status": "upcoming",
       "auctionDate": "2026-10-06T00:00:00-04:00",
@@ -9881,9 +10412,9 @@
       "beds": 0,
       "baths": 0,
       "sqft": 0,
-      "lotSize": "Not published",
-      "yearBuilt": 0,
-      "zoning": "Not published",
+      "lotSize": "5,576 sqft lot",
+      "yearBuilt": 2022,
+      "zoning": "SINGLE FAMILY RESIDENTIAL",
       "parcelId": "25SP000363-590",
       "caseNumber": "",
       "spNumber": "25SP000363-590",
@@ -9895,9 +10426,13 @@
       "condition": "Sold as-is per trustee notice",
       "originalNoticeUrl": "https://sales.hutchenslawfirm.com/NCfcSalesList.aspx",
       "watched": false,
-      "zestimate": 492371,
-      "zestimateScope": "zip",
-      "zestimateAsOf": "2026-07"
+      "zestimate": 664300,
+      "zestimateScope": "property",
+      "zestimateAsOf": "2025-01",
+      "taxValue": 589800,
+      "landValue": 120000,
+      "improvementValue": 469800,
+      "lastSaleDate": "2023-07-18"
     },
     {
       "id": "auc-src-hutchens-25sp000849-400",
@@ -9905,8 +10440,8 @@
       "city": "Jamestown",
       "county": "Guilford",
       "zip": "27282",
-      "lat": 35.9955,
-      "lng": -79.93763,
+      "lat": 36.020023,
+      "lng": -79.918601,
       "auctionType": "foreclosure",
       "status": "upcoming",
       "auctionDate": "2026-10-06T00:00:00-04:00",
@@ -9918,8 +10453,8 @@
       "baths": 0,
       "sqft": 0,
       "lotSize": "Not published",
-      "yearBuilt": 0,
-      "zoning": "Not published",
+      "yearBuilt": 2007,
+      "zoning": "TOWNHOUSE",
       "parcelId": "25SP000849-400",
       "caseNumber": "",
       "spNumber": "25SP000849-400",
@@ -9931,9 +10466,12 @@
       "condition": "Sold as-is per trustee notice",
       "originalNoticeUrl": "https://sales.hutchenslawfirm.com/NCfcSalesList.aspx",
       "watched": false,
-      "zestimate": 333918,
-      "zestimateScope": "zip",
-      "zestimateAsOf": "2026-07"
+      "zestimate": 335500,
+      "zestimateScope": "property",
+      "zestimateAsOf": "2025-01",
+      "taxValue": 229200,
+      "landValue": 65000,
+      "improvementValue": 164200
     },
     {
       "id": "auc-src-hutchens-25sp003609-590",
@@ -9970,7 +10508,10 @@
       "zestimate": 328300,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 291500
+      "taxValue": 291500,
+      "landValue": 55000,
+      "improvementValue": 236500,
+      "lastSaleDate": "2023-12-20"
     },
     {
       "id": "auc-src-hutchens-26sp001475-590",
@@ -9978,8 +10519,8 @@
       "city": "Charlotte",
       "county": "Mecklenburg",
       "zip": "28208",
-      "lat": 35.22802,
-      "lng": -80.84052,
+      "lat": 35.212503,
+      "lng": -80.901355,
       "auctionType": "foreclosure",
       "status": "upcoming",
       "auctionDate": "2026-10-06T00:00:00-04:00",
@@ -9990,9 +10531,9 @@
       "beds": 0,
       "baths": 0,
       "sqft": 0,
-      "lotSize": "Not published",
-      "yearBuilt": 0,
-      "zoning": "Not published",
+      "lotSize": "5,680 sqft lot",
+      "yearBuilt": 1945,
+      "zoning": "SINGLE FAMILY RESIDENTIAL",
       "parcelId": "26SP001475-590",
       "caseNumber": "",
       "spNumber": "26SP001475-590",
@@ -10004,9 +10545,13 @@
       "condition": "Sold as-is per trustee notice",
       "originalNoticeUrl": "https://sales.hutchenslawfirm.com/NCfcSalesList.aspx",
       "watched": false,
-      "zestimate": 300331,
-      "zestimateScope": "zip",
-      "zestimateAsOf": "2026-07"
+      "zestimate": 112500,
+      "zestimateScope": "property",
+      "zestimateAsOf": "2025-01",
+      "taxValue": 99900,
+      "landValue": 47500,
+      "improvementValue": 52400,
+      "lastSaleDate": "2023-02-01"
     },
     {
       "id": "auc-src-hutchens-26sp000029-400",
@@ -10014,8 +10559,8 @@
       "city": "Greensboro",
       "county": "Guilford",
       "zip": "27406",
-      "lat": 36.07585,
-      "lng": -79.79058,
+      "lat": 36.028658,
+      "lng": -79.764585,
       "auctionType": "foreclosure",
       "status": "upcoming",
       "auctionDate": "2026-10-06T00:00:00-04:00",
@@ -10026,9 +10571,9 @@
       "beds": 0,
       "baths": 0,
       "sqft": 0,
-      "lotSize": "Not published",
-      "yearBuilt": 0,
-      "zoning": "Not published",
+      "lotSize": "2.1 acres",
+      "yearBuilt": 1928,
+      "zoning": "RESIDENTIAL",
       "parcelId": "26SP000029-400",
       "caseNumber": "",
       "spNumber": "26SP000029-400",
@@ -10040,9 +10585,12 @@
       "condition": "Sold as-is per trustee notice",
       "originalNoticeUrl": "https://sales.hutchenslawfirm.com/NCfcSalesList.aspx",
       "watched": false,
-      "zestimate": 229765,
-      "zestimateScope": "zip",
-      "zestimateAsOf": "2026-07"
+      "zestimate": 521700,
+      "zestimateScope": "property",
+      "zestimateAsOf": "2025-01",
+      "taxValue": 356400,
+      "landValue": 52700,
+      "improvementValue": 303300
     },
     {
       "id": "auc-src-hutchens-26sp000071-300",
@@ -10115,7 +10663,9 @@
       "zestimate": 121700,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 98067
+      "taxValue": 98067,
+      "landValue": 12190,
+      "lastSaleDate": "2023-05-31"
     },
     {
       "id": "auc-src-brock-scott-26sp000013-890",
@@ -10152,7 +10702,8 @@
       "zestimate": 318500,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 318000
+      "taxValue": 318000,
+      "lastSaleDate": "1900-01-01"
     },
     {
       "id": "auc-src-brock-scott-26sp000228-890",
@@ -10189,7 +10740,8 @@
       "zestimate": 280200,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 279800
+      "taxValue": 279800,
+      "lastSaleDate": "2003-11-10"
     },
     {
       "id": "auc-src-brock-scott-26sp000039-520",
@@ -10226,7 +10778,10 @@
       "zestimate": 216500,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 186900
+      "taxValue": 186900,
+      "landValue": 30000,
+      "improvementValue": 156900,
+      "lastSaleDate": "2022-09-19"
     },
     {
       "id": "auc-src-hutchens-22sp000333-770",
@@ -10234,8 +10789,8 @@
       "city": "Lumberton",
       "county": "Robeson",
       "zip": "28358",
-      "lat": 34.6172,
-      "lng": -79.00577,
+      "lat": 34.626528,
+      "lng": -78.989966,
       "auctionType": "foreclosure",
       "status": "upcoming",
       "auctionDate": "2026-10-07T00:00:00-04:00",
@@ -10246,7 +10801,7 @@
       "beds": 0,
       "baths": 0,
       "sqft": 0,
-      "lotSize": "Not published",
+      "lotSize": "10,019 sqft lot",
       "yearBuilt": 0,
       "zoning": "Not published",
       "parcelId": "22SP000333-770",
@@ -10260,9 +10815,13 @@
       "condition": "Sold as-is per trustee notice",
       "originalNoticeUrl": "https://sales.hutchenslawfirm.com/NCfcSalesList.aspx",
       "watched": false,
-      "zestimate": 144722,
-      "zestimateScope": "zip",
-      "zestimateAsOf": "2026-07"
+      "zestimate": 150200,
+      "zestimateScope": "property",
+      "zestimateAsOf": "2025-01",
+      "taxValue": 144000,
+      "landValue": 11000,
+      "improvementValue": 133000,
+      "lastSaleDate": "2024-02-28"
     },
     {
       "id": "auc-src-hutchens-26sp000006-220",
@@ -10299,7 +10858,9 @@
       "zestimate": 118900,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 112771
+      "taxValue": 112771,
+      "landValue": 10170,
+      "improvementValue": 102601
     },
     {
       "id": "auc-src-hutchens-26sp000002-530",
@@ -10336,7 +10897,9 @@
       "zestimate": 142600,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 141612
+      "taxValue": 141612,
+      "landValue": 22886,
+      "improvementValue": 118726
     },
     {
       "id": "auc-src-hutchens-26sp000165-770",
@@ -10373,7 +10936,10 @@
       "zestimate": 262900,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 252000
+      "taxValue": 252000,
+      "landValue": 12700,
+      "improvementValue": 239300,
+      "lastSaleDate": "2021-11-18"
     },
     {
       "id": "auc-src-hutchens-26sp000177-770",
@@ -10381,8 +10947,8 @@
       "city": "Lumberton",
       "county": "Robeson",
       "zip": "28358",
-      "lat": 34.61895,
-      "lng": -79.00827,
+      "lat": 34.640668,
+      "lng": -79.009771,
       "auctionType": "foreclosure",
       "status": "upcoming",
       "auctionDate": "2026-10-07T00:00:00-04:00",
@@ -10393,7 +10959,7 @@
       "beds": 0,
       "baths": 0,
       "sqft": 0,
-      "lotSize": "Not published",
+      "lotSize": "11,761 sqft lot",
       "yearBuilt": 0,
       "zoning": "Not published",
       "parcelId": "26SP000177-770",
@@ -10407,9 +10973,12 @@
       "condition": "Sold as-is per trustee notice",
       "originalNoticeUrl": "https://sales.hutchenslawfirm.com/NCfcSalesList.aspx",
       "watched": false,
-      "zestimate": 144722,
-      "zestimateScope": "zip",
-      "zestimateAsOf": "2026-07"
+      "zestimate": 179000,
+      "zestimateScope": "property",
+      "zestimateAsOf": "2025-01",
+      "taxValue": 171600,
+      "landValue": 22000,
+      "improvementValue": 149600
     },
     {
       "id": "auc-src-brock-scott-26sp000163-660",
@@ -10446,7 +11015,9 @@
       "zestimate": 217100,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 165222
+      "taxValue": 165222,
+      "landValue": 54650,
+      "improvementValue": 110572
     },
     {
       "id": "auc-src-brock-scott-22sp000294-000",
@@ -10483,7 +11054,10 @@
       "zestimate": 434100,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 403546
+      "taxValue": 403546,
+      "landValue": 65000,
+      "improvementValue": 338546,
+      "lastSaleDate": "2022-12-05"
     },
     {
       "id": "auc-src-brock-scott-26sp000275-000",
@@ -10520,7 +11094,10 @@
       "zestimate": 227500,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 211460
+      "taxValue": 211460,
+      "landValue": 28390,
+      "improvementValue": 183070,
+      "lastSaleDate": "2022-06-22"
     },
     {
       "id": "auc-src-brock-scott-26sp000625-250",
@@ -10557,7 +11134,9 @@
       "zestimate": 164900,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 166400
+      "taxValue": 166400,
+      "landValue": 24000,
+      "improvementValue": 89476
     },
     {
       "id": "auc-src-brock-scott-25sp001181-240",
@@ -10565,8 +11144,8 @@
       "city": "New Bern",
       "county": "Craven",
       "zip": "28560",
-      "lat": 35.197391,
-      "lng": -80.840304,
+      "lat": 35.12085,
+      "lng": -77.059154,
       "auctionType": "foreclosure",
       "status": "upcoming",
       "auctionDate": "2026-10-07T14:00:00-04:00",
@@ -10577,7 +11156,7 @@
       "beds": 0,
       "baths": 0,
       "sqft": 0,
-      "lotSize": "6,952 sqft lot",
+      "lotSize": "10,759 sqft lot",
       "yearBuilt": 1939,
       "zoning": "SINGLE FAMILY RESIDENTIAL",
       "parcelId": "25SP001181-240",
@@ -10591,10 +11170,13 @@
       "condition": "Sold as-is per trustee notice",
       "originalNoticeUrl": "https://www.brockandscott.com/foreclosure-sales/?_sft_foreclosure_state=nc",
       "watched": false,
-      "zestimate": 1128800,
+      "zestimate": 135900,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 919600
+      "taxValue": 110720,
+      "landValue": 10000,
+      "improvementValue": 100720,
+      "lastSaleDate": "2024-05-17"
     },
     {
       "id": "auc-src-hutchens-26sp000025-460",
@@ -10674,8 +11256,8 @@
       "city": "Charlotte",
       "county": "Mecklenburg",
       "zip": "28208",
-      "lat": 35.22743,
-      "lng": -80.8446,
+      "lat": 35.2623,
+      "lng": -80.892989,
       "auctionType": "foreclosure",
       "status": "upcoming",
       "auctionDate": "2026-10-08T11:30:00-04:00",
@@ -10686,9 +11268,9 @@
       "beds": 0,
       "baths": 0,
       "sqft": 0,
-      "lotSize": "Not published",
-      "yearBuilt": 0,
-      "zoning": "Not published",
+      "lotSize": "10,803 sqft lot",
+      "yearBuilt": 1911,
+      "zoning": "SINGLE FAMILY RESIDENTIAL",
       "parcelId": "26SP000261-590",
       "caseNumber": "26-00311-FC01",
       "spNumber": "26SP000261-590",
@@ -10700,9 +11282,13 @@
       "condition": "Sold as-is per trustee notice",
       "originalNoticeUrl": "https://www.brockandscott.com/foreclosure-sales/?_sft_foreclosure_state=nc",
       "watched": false,
-      "zestimate": 300331,
-      "zestimateScope": "zip",
-      "zestimateAsOf": "2026-07"
+      "zestimate": 247100,
+      "zestimateScope": "property",
+      "zestimateAsOf": "2025-01",
+      "taxValue": 219400,
+      "landValue": 35800,
+      "improvementValue": 183600,
+      "lastSaleDate": "2025-04-07"
     },
     {
       "id": "auc-src-brock-scott-26sp000017-760",
@@ -10746,8 +11332,8 @@
       "city": "Raleigh",
       "county": "Wake",
       "zip": "27609",
-      "lat": 35.77643,
-      "lng": -78.63878,
+      "lat": 35.831637,
+      "lng": -78.613782,
       "auctionType": "foreclosure",
       "status": "upcoming",
       "auctionDate": "2026-10-12T00:00:00-04:00",
@@ -10758,9 +11344,9 @@
       "beds": 0,
       "baths": 0,
       "sqft": 0,
-      "lotSize": "Not published",
-      "yearBuilt": 0,
-      "zoning": "Not published",
+      "lotSize": "13,504 sqft lot",
+      "yearBuilt": 1968,
+      "zoning": "R",
       "parcelId": "24SP001009-910",
       "caseNumber": "",
       "spNumber": "24SP001009-910",
@@ -10772,9 +11358,13 @@
       "condition": "Sold as-is per trustee notice",
       "originalNoticeUrl": "https://sales.hutchenslawfirm.com/NCfcSalesList.aspx",
       "watched": false,
-      "zestimate": 563051,
-      "zestimateScope": "zip",
-      "zestimateAsOf": "2026-07"
+      "zestimate": 377600,
+      "zestimateScope": "property",
+      "zestimateAsOf": "2025-01",
+      "taxValue": 360221,
+      "landValue": 160000,
+      "improvementValue": 200221,
+      "lastSaleDate": "2008-09-05"
     },
     {
       "id": "auc-src-hutchens-25sp000884-910",
@@ -10811,7 +11401,10 @@
       "zestimate": 306600,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 292497
+      "taxValue": 292497,
+      "landValue": 80000,
+      "improvementValue": 212497,
+      "lastSaleDate": "2007-07-20"
     },
     {
       "id": "auc-src-hutchens-26sp000501-250",
@@ -10819,8 +11412,8 @@
       "city": "Fayetteville",
       "county": "Cumberland",
       "zip": "28311",
-      "lat": 35.04937,
-      "lng": -78.87598,
+      "lat": 35.118413,
+      "lng": -78.8995,
       "auctionType": "foreclosure",
       "status": "upcoming",
       "auctionDate": "2026-10-12T00:00:00-04:00",
@@ -10831,9 +11424,9 @@
       "beds": 0,
       "baths": 0,
       "sqft": 0,
-      "lotSize": "Not published",
-      "yearBuilt": 0,
-      "zoning": "Not published",
+      "lotSize": "1 acres",
+      "yearBuilt": 1963,
+      "zoning": "R101-RES",
       "parcelId": "26SP000501-250",
       "caseNumber": "",
       "spNumber": "26SP000501-250",
@@ -10845,9 +11438,12 @@
       "condition": "Sold as-is per trustee notice",
       "originalNoticeUrl": "https://sales.hutchenslawfirm.com/NCfcSalesList.aspx",
       "watched": false,
-      "zestimate": 242613,
-      "zestimateScope": "zip",
-      "zestimateAsOf": "2026-07"
+      "zestimate": 193000,
+      "zestimateScope": "property",
+      "zestimateAsOf": "2025-01",
+      "taxValue": 194700,
+      "landValue": 64000,
+      "improvementValue": 91049
     },
     {
       "id": "auc-src-hutchens-24sp000607-500",
@@ -10920,7 +11516,9 @@
       "zestimate": 190600,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 167100
+      "taxValue": 167100,
+      "landValue": 18800,
+      "improvementValue": 148300
     },
     {
       "id": "auc-src-hutchens-26sp000061-100",
@@ -10957,7 +11555,9 @@
       "zestimate": 836700,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 516400
+      "taxValue": 516400,
+      "landValue": 81300,
+      "improvementValue": 425100
     },
     {
       "id": "auc-src-hutchens-25sp001754-400",
@@ -10965,8 +11565,8 @@
       "city": "High Point",
       "county": "Guilford",
       "zip": "27265",
-      "lat": 35.95403,
-      "lng": -80.00763,
+      "lat": 36.030196,
+      "lng": -79.97841,
       "auctionType": "foreclosure",
       "status": "upcoming",
       "auctionDate": "2026-10-13T00:00:00-04:00",
@@ -10977,9 +11577,9 @@
       "beds": 0,
       "baths": 0,
       "sqft": 0,
-      "lotSize": "Not published",
-      "yearBuilt": 0,
-      "zoning": "Not published",
+      "lotSize": "1,742 sqft lot",
+      "yearBuilt": 1986,
+      "zoning": "RESIDENTIAL",
       "parcelId": "25SP001754-400",
       "caseNumber": "",
       "spNumber": "25SP001754-400",
@@ -10991,9 +11591,12 @@
       "condition": "Sold as-is per trustee notice",
       "originalNoticeUrl": "https://sales.hutchenslawfirm.com/NCfcSalesList.aspx",
       "watched": false,
-      "zestimate": 305142,
-      "zestimateScope": "zip",
-      "zestimateAsOf": "2026-07"
+      "zestimate": 444000,
+      "zestimateScope": "property",
+      "zestimateAsOf": "2025-01",
+      "taxValue": 303300,
+      "landValue": 65000,
+      "improvementValue": 238300
     },
     {
       "id": "auc-src-hutchens-25sp001697-640",
@@ -11001,8 +11604,8 @@
       "city": "Castle Hayne",
       "county": "New Hanover",
       "zip": "28429",
-      "lat": 34.18225,
-      "lng": -77.8615,
+      "lat": 34.345617,
+      "lng": -77.866349,
       "auctionType": "foreclosure",
       "status": "upcoming",
       "auctionDate": "2026-10-13T00:00:00-04:00",
@@ -11013,9 +11616,9 @@
       "beds": 0,
       "baths": 0,
       "sqft": 0,
-      "lotSize": "Not published",
+      "lotSize": "30,511 sqft lot",
       "yearBuilt": 0,
-      "zoning": "Not published",
+      "zoning": "Residential",
       "parcelId": "25SP001697-640",
       "caseNumber": "",
       "spNumber": "25SP001697-640",
@@ -11027,9 +11630,13 @@
       "condition": "Sold as-is per trustee notice",
       "originalNoticeUrl": "https://sales.hutchenslawfirm.com/NCfcSalesList.aspx",
       "watched": false,
-      "zestimate": 371575,
-      "zestimateScope": "zip",
-      "zestimateAsOf": "2026-07"
+      "zestimate": 389000,
+      "zestimateScope": "property",
+      "zestimateAsOf": "2025-01",
+      "taxValue": 388300,
+      "landValue": 52800,
+      "improvementValue": 335500,
+      "lastSaleDate": "2017-02-25"
     },
     {
       "id": "auc-src-hutchens-26sp000100-540",
@@ -11066,7 +11673,10 @@
       "zestimate": 276300,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 242494
+      "taxValue": 242494,
+      "landValue": 17500,
+      "improvementValue": 224994,
+      "lastSaleDate": "2021-11-09"
     },
     {
       "id": "auc-src-brock-scott-26sp000335-500",
@@ -11175,7 +11785,9 @@
       "zestimate": 380000,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 289148
+      "taxValue": 289148,
+      "landValue": 50000,
+      "improvementValue": 239148
     },
     {
       "id": "auc-src-brock-scott-26sp000159-400",
@@ -11183,8 +11795,8 @@
       "city": "Greensboro",
       "county": "Guilford",
       "zip": "27455",
-      "lat": 36.07268,
-      "lng": -79.79283,
+      "lat": 36.137958,
+      "lng": -79.808785,
       "auctionType": "foreclosure",
       "status": "upcoming",
       "auctionDate": "2026-10-13T12:30:00-04:00",
@@ -11195,9 +11807,9 @@
       "beds": 0,
       "baths": 0,
       "sqft": 0,
-      "lotSize": "Not published",
-      "yearBuilt": 0,
-      "zoning": "Not published",
+      "lotSize": "10,454 sqft lot",
+      "yearBuilt": 1994,
+      "zoning": "RESIDENTIAL",
       "parcelId": "26SP000159-400",
       "caseNumber": "26-02056-FC01",
       "spNumber": "26SP000159-400",
@@ -11209,9 +11821,12 @@
       "condition": "Sold as-is per trustee notice",
       "originalNoticeUrl": "https://www.brockandscott.com/foreclosure-sales/?_sft_foreclosure_state=nc",
       "watched": false,
-      "zestimate": 372989,
-      "zestimateScope": "zip",
-      "zestimateAsOf": "2026-07"
+      "zestimate": 766200,
+      "zestimateScope": "property",
+      "zestimateAsOf": "2025-01",
+      "taxValue": 523400,
+      "landValue": 65000,
+      "improvementValue": 458400
     },
     {
       "id": "auc-src-brock-scott-26sp000777-400",
@@ -11219,8 +11834,8 @@
       "city": "High Point",
       "county": "Guilford",
       "zip": "27262",
-      "lat": 35.95345,
-      "lng": -80.00622,
+      "lat": 35.952776,
+      "lng": -80.023047,
       "auctionType": "foreclosure",
       "status": "upcoming",
       "auctionDate": "2026-10-13T12:30:00-04:00",
@@ -11231,9 +11846,9 @@
       "beds": 0,
       "baths": 0,
       "sqft": 0,
-      "lotSize": "Not published",
-      "yearBuilt": 0,
-      "zoning": "Not published",
+      "lotSize": "6,098 sqft lot",
+      "yearBuilt": 1925,
+      "zoning": "RESIDENTIAL",
       "parcelId": "26SP000777-400",
       "caseNumber": "26-10858-FC01",
       "spNumber": "26SP000777-400",
@@ -11245,9 +11860,12 @@
       "condition": "Sold as-is per trustee notice",
       "originalNoticeUrl": "https://www.brockandscott.com/foreclosure-sales/?_sft_foreclosure_state=nc",
       "watched": false,
-      "zestimate": 212805,
-      "zestimateScope": "zip",
-      "zestimateAsOf": "2026-07"
+      "zestimate": 181400,
+      "zestimateScope": "property",
+      "zestimateAsOf": "2025-01",
+      "taxValue": 123900,
+      "landValue": 25000,
+      "improvementValue": 98500
     },
     {
       "id": "auc-src-brock-scott-25sp000508-400",
@@ -11255,8 +11873,8 @@
       "city": "Greensboro",
       "county": "Guilford",
       "zip": "27405",
-      "lat": 34.738482,
-      "lng": -76.762208,
+      "lat": 36.126777,
+      "lng": -79.751297,
       "auctionType": "foreclosure",
       "status": "upcoming",
       "auctionDate": "2026-10-13T12:30:00-04:00",
@@ -11267,9 +11885,9 @@
       "beds": 0,
       "baths": 0,
       "sqft": 0,
-      "lotSize": "3.17 acres",
-      "yearBuilt": 1965,
-      "zoning": "Not published",
+      "lotSize": "9,148 sqft lot",
+      "yearBuilt": 1995,
+      "zoning": "RESIDENTIAL",
       "parcelId": "25SP000508-400",
       "caseNumber": "25-03620-FC01",
       "spNumber": "25SP000508-400",
@@ -11281,10 +11899,12 @@
       "condition": "Sold as-is per trustee notice",
       "originalNoticeUrl": "https://www.brockandscott.com/foreclosure-sales/?_sft_foreclosure_state=nc",
       "watched": false,
-      "zestimate": 3200600,
+      "zestimate": 396400,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 2186297
+      "taxValue": 270800,
+      "landValue": 40000,
+      "improvementValue": 230800
     },
     {
       "id": "auc-src-brock-scott-26sp000072-530",
@@ -11292,8 +11912,8 @@
       "city": "Grange",
       "county": "Lenoir",
       "zip": "28551",
-      "lat": 35.49908,
-      "lng": -79.79833,
+      "lat": 35.312186,
+      "lng": -77.768571,
       "auctionType": "foreclosure",
       "status": "upcoming",
       "auctionDate": "2026-10-13T14:00:00-04:00",
@@ -11304,9 +11924,9 @@
       "beds": 0,
       "baths": 0,
       "sqft": 0,
-      "lotSize": "Not published",
-      "yearBuilt": 0,
-      "zoning": "Not published",
+      "lotSize": "1.14 acres",
+      "yearBuilt": 2005,
+      "zoning": "DOUBLEWIDE MOBILE HOME",
       "parcelId": "26SP000072-530",
       "caseNumber": "25-03648-FC02",
       "spNumber": "26SP000072-530",
@@ -11318,9 +11938,12 @@
       "condition": "Sold as-is per trustee notice",
       "originalNoticeUrl": "https://www.brockandscott.com/foreclosure-sales/?_sft_foreclosure_state=nc",
       "watched": false,
-      "zestimate": 185029,
-      "zestimateScope": "zip",
-      "zestimateAsOf": "2026-07"
+      "zestimate": 168400,
+      "zestimateScope": "property",
+      "zestimateAsOf": "2025-01",
+      "taxValue": 167277,
+      "landValue": 33055,
+      "improvementValue": 134222
     },
     {
       "id": "auc-src-hutchens-26sp000342-660",
@@ -11357,7 +11980,8 @@
       "zestimate": 203700,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 155000
+      "taxValue": 155000,
+      "improvementValue": 155000
     },
     {
       "id": "auc-src-brock-scott-25sp002742-910",
@@ -11394,7 +12018,10 @@
       "zestimate": 242400,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 231204
+      "taxValue": 231204,
+      "landValue": 55000,
+      "improvementValue": 176204,
+      "lastSaleDate": "2005-07-01"
     },
     {
       "id": "auc-src-brock-scott-26sp000230-660",
@@ -11431,7 +12058,8 @@
       "zestimate": 203700,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 155000
+      "taxValue": 155000,
+      "improvementValue": 155000
     },
     {
       "id": "auc-src-brock-scott-26sp000383-250",
@@ -11468,7 +12096,9 @@
       "zestimate": 168800,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 170300
+      "taxValue": 170300,
+      "landValue": 23000,
+      "improvementValue": 99283
     },
     {
       "id": "auc-src-brock-scott-25sp001189-630",
@@ -11505,7 +12135,10 @@
       "zestimate": 422800,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 376360
+      "taxValue": 376360,
+      "landValue": 30730,
+      "improvementValue": 345630,
+      "lastSaleDate": "2016-08-16"
     },
     {
       "id": "auc-src-hutchens-25sp000074-190",
@@ -11614,7 +12247,10 @@
       "zestimate": 124200,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 114110
+      "taxValue": 114110,
+      "landValue": 26030,
+      "improvementValue": 88080,
+      "lastSaleDate": "2008-10-30"
     },
     {
       "id": "auc-src-brock-scott-26sp000024-560",
@@ -11687,7 +12323,10 @@
       "zestimate": 674500,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 676011
+      "taxValue": 676011,
+      "landValue": 184696,
+      "improvementValue": 491315,
+      "lastSaleDate": "2019-04-23"
     },
     {
       "id": "auc-src-brock-scott-26sp000640-310",
@@ -11724,7 +12363,10 @@
       "zestimate": 408300,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 409193
+      "taxValue": 409193,
+      "landValue": 99750,
+      "improvementValue": 309443,
+      "lastSaleDate": "2020-11-19"
     },
     {
       "id": "auc-src-brock-scott-25sp000419-310",
@@ -11797,7 +12439,10 @@
       "zestimate": 394000,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 349800
+      "taxValue": 349800,
+      "landValue": 65000,
+      "improvementValue": 284800,
+      "lastSaleDate": "2021-01-22"
     },
     {
       "id": "auc-src-brock-scott-18sp000554-170",
@@ -11834,7 +12479,9 @@
       "zestimate": 267700,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 234600
+      "taxValue": 234600,
+      "landValue": 18400,
+      "improvementValue": 216200
     },
     {
       "id": "auc-src-brock-scott-26sp000011-260",
@@ -11842,8 +12489,8 @@
       "city": "Moyock",
       "county": "Currituck",
       "zip": "27958",
-      "lat": 35.662927,
-      "lng": -82.704434,
+      "lat": 36.488917,
+      "lng": -76.173525,
       "auctionType": "foreclosure",
       "status": "upcoming",
       "auctionDate": "2026-10-15T13:00:00-04:00",
@@ -11854,8 +12501,8 @@
       "beds": 0,
       "baths": 0,
       "sqft": 0,
-      "lotSize": "23,522 sqft lot",
-      "yearBuilt": 0,
+      "lotSize": "15,682 sqft lot",
+      "yearBuilt": 2003,
       "zoning": "MFG HOME SITE",
       "parcelId": "26SP000011-260",
       "caseNumber": "20-00967-FC03",
@@ -11868,10 +12515,13 @@
       "condition": "Sold as-is per trustee notice",
       "originalNoticeUrl": "https://www.brockandscott.com/foreclosure-sales/?_sft_foreclosure_state=nc",
       "watched": false,
-      "zestimate": 60000,
+      "zestimate": 515400,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 38800
+      "taxValue": 333100,
+      "landValue": 52400,
+      "improvementValue": 280700,
+      "lastSaleDate": "2022-06-09"
     },
     {
       "id": "auc-src-hutchens-25sp000017-930",
@@ -11908,7 +12558,9 @@
       "zestimate": 96100,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 91580
+      "taxValue": 91580,
+      "landValue": 64580,
+      "improvementValue": 27000
     },
     {
       "id": "auc-src-hutchens-26sp000196-120",
@@ -12017,7 +12669,10 @@
       "zestimate": 149100,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 127599
+      "taxValue": 127599,
+      "landValue": 22725,
+      "improvementValue": 104874,
+      "lastSaleDate": "2022-08-16"
     },
     {
       "id": "auc-src-hutchens-25sp000412-310",
@@ -12054,7 +12709,10 @@
       "zestimate": 595200,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 596606
+      "taxValue": 596606,
+      "landValue": 116025,
+      "improvementValue": 480581,
+      "lastSaleDate": "2020-04-14"
     },
     {
       "id": "auc-src-hutchens-26sp000244-640",
@@ -12127,7 +12785,9 @@
       "zestimate": 121100,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 120810
+      "taxValue": 120810,
+      "landValue": 14690,
+      "improvementValue": 106120
     },
     {
       "id": "auc-src-brock-scott-26sp000081-760",
@@ -12200,7 +12860,10 @@
       "zestimate": 218600,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 192500
+      "taxValue": 192500,
+      "landValue": 42200,
+      "improvementValue": 156100,
+      "lastSaleDate": "2018-12-20"
     },
     {
       "id": "auc-src-brock-scott-26sp000012-820",
@@ -12237,7 +12900,9 @@
       "zestimate": 278400,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 186960
+      "taxValue": 186960,
+      "landValue": 16000,
+      "improvementValue": 170960
     },
     {
       "id": "auc-src-brock-scott-26sp000075-820",
@@ -12274,7 +12939,9 @@
       "zestimate": 102700,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 68970
+      "taxValue": 68970,
+      "landValue": 6710,
+      "improvementValue": 62260
     },
     {
       "id": "auc-src-brock-scott-25sp000215-350",
@@ -12311,7 +12978,10 @@
       "zestimate": 330000,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 292560
+      "taxValue": 292560,
+      "landValue": 32000,
+      "improvementValue": 260560,
+      "lastSaleDate": "2006-10-05"
     },
     {
       "id": "auc-src-brock-scott-26sp000211-660",
@@ -12348,7 +13018,9 @@
       "zestimate": 290000,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 220717
+      "taxValue": 220717,
+      "landValue": 58500,
+      "improvementValue": 162217
     },
     {
       "id": "auc-src-brock-scott-26sp000190-750",
@@ -12385,7 +13057,10 @@
       "zestimate": 146500,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 110710
+      "taxValue": 110710,
+      "landValue": 32000,
+      "improvementValue": 78710,
+      "lastSaleDate": "2022-07-13"
     },
     {
       "id": "auc-src-brock-scott-26sp000201-250",
@@ -12422,7 +13097,9 @@
       "zestimate": 228700,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 230800
+      "taxValue": 230800,
+      "landValue": 35000,
+      "improvementValue": 132236
     },
     {
       "id": "auc-src-brock-scott-26sp000660-250",
@@ -12459,7 +13136,9 @@
       "zestimate": 187000,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 188700
+      "taxValue": 188700,
+      "landValue": 35000,
+      "improvementValue": 105246
     },
     {
       "id": "auc-src-hutchens-26sp000013-210",
@@ -12496,7 +13175,9 @@
       "zestimate": 204200,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 110600
+      "taxValue": 110600,
+      "landValue": 37500,
+      "improvementValue": 73100
     },
     {
       "id": "auc-src-brock-scott-26sp000344-330",
@@ -12533,7 +13214,9 @@
       "zestimate": 326800,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 330600
+      "taxValue": 330600,
+      "landValue": 45000,
+      "improvementValue": 269300
     },
     {
       "id": "auc-src-brock-scott-26sp000006-810",
@@ -12607,7 +13290,9 @@
       "zestimate": 808800,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 637209
+      "taxValue": 637209,
+      "landValue": 415035,
+      "improvementValue": 222174
     },
     {
       "id": "auc-src-brock-scott-25sp003622-590",
@@ -12615,8 +13300,8 @@
       "city": "Charlotte",
       "county": "Mecklenburg",
       "zip": "14121",
-      "lat": 35.22835,
-      "lng": -80.84202,
+      "lat": 35.053641,
+      "lng": -81.033211,
       "auctionType": "foreclosure",
       "status": "upcoming",
       "auctionDate": "2026-10-22T11:30:00-04:00",
@@ -12627,9 +13312,9 @@
       "beds": 0,
       "baths": 0,
       "sqft": 0,
-      "lotSize": "Not published",
-      "yearBuilt": 0,
-      "zoning": "Not published",
+      "lotSize": "6,273 sqft lot",
+      "yearBuilt": 2019,
+      "zoning": "SINGLE FAMILY RESIDENTIAL",
       "parcelId": "25SP003622-590",
       "caseNumber": "23-33478-FC02",
       "spNumber": "25SP003622-590",
@@ -12641,9 +13326,13 @@
       "condition": "Sold as-is per trustee notice",
       "originalNoticeUrl": "https://www.brockandscott.com/foreclosure-sales/?_sft_foreclosure_state=nc",
       "watched": false,
-      "zestimate": 421920,
-      "zestimateScope": "county",
-      "zestimateAsOf": "2026-07"
+      "zestimate": 494300,
+      "zestimateScope": "property",
+      "zestimateAsOf": "2025-01",
+      "taxValue": 438800,
+      "landValue": 85000,
+      "improvementValue": 353800,
+      "lastSaleDate": "2020-01-27"
     },
     {
       "id": "auc-src-brock-scott-25sp002920-590",
@@ -12651,8 +13340,8 @@
       "city": "Charlotte",
       "county": "Mecklenburg",
       "zip": "28215",
-      "lat": 35.22485,
-      "lng": -80.84468,
+      "lat": 35.2406,
+      "lng": -80.700328,
       "auctionType": "foreclosure",
       "status": "upcoming",
       "auctionDate": "2026-10-22T11:30:00-04:00",
@@ -12663,9 +13352,9 @@
       "beds": 0,
       "baths": 0,
       "sqft": 0,
-      "lotSize": "Not published",
-      "yearBuilt": 0,
-      "zoning": "Not published",
+      "lotSize": "8,494 sqft lot",
+      "yearBuilt": 2019,
+      "zoning": "SINGLE FAMILY RESIDENTIAL",
       "parcelId": "25SP002920-590",
       "caseNumber": "25-26833-FC01",
       "spNumber": "25SP002920-590",
@@ -12677,9 +13366,13 @@
       "condition": "Sold as-is per trustee notice",
       "originalNoticeUrl": "https://www.brockandscott.com/foreclosure-sales/?_sft_foreclosure_state=nc",
       "watched": false,
-      "zestimate": 350983,
-      "zestimateScope": "zip",
-      "zestimateAsOf": "2026-07"
+      "zestimate": 461600,
+      "zestimateScope": "property",
+      "zestimateAsOf": "2025-01",
+      "taxValue": 409800,
+      "landValue": 70000,
+      "improvementValue": 339800,
+      "lastSaleDate": "2019-09-04"
     },
     {
       "id": "auc-src-brock-scott-26sp001102-590",
@@ -12752,7 +13445,9 @@
       "zestimate": 211000,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 210450
+      "taxValue": 210450,
+      "landValue": 22260,
+      "improvementValue": 188190
     },
     {
       "id": "auc-src-hutchens-26sp000022-230",
@@ -12789,7 +13484,10 @@
       "zestimate": 94200,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 83000
+      "taxValue": 83000,
+      "landValue": 9900,
+      "improvementValue": 81600,
+      "lastSaleDate": "2002-12-11"
     },
     {
       "id": "auc-src-hutchens-26sp000925-400",
@@ -12797,8 +13495,8 @@
       "city": "High Point",
       "county": "Guilford",
       "zip": "27263",
-      "lat": 36.319464,
-      "lng": -78.596455,
+      "lat": 35.925686,
+      "lng": -79.972977,
       "auctionType": "foreclosure",
       "status": "upcoming",
       "auctionDate": "2026-10-27T00:00:00-04:00",
@@ -12809,9 +13507,9 @@
       "beds": 0,
       "baths": 0,
       "sqft": 0,
-      "lotSize": "1 acres",
-      "yearBuilt": 0,
-      "zoning": "Not published",
+      "lotSize": "12,632 sqft lot",
+      "yearBuilt": 1949,
+      "zoning": "RESIDENTIAL",
       "parcelId": "26SP000925-400",
       "caseNumber": "",
       "spNumber": "26SP000925-400",
@@ -12823,10 +13521,12 @@
       "condition": "Sold as-is per trustee notice",
       "originalNoticeUrl": "https://sales.hutchenslawfirm.com/NCfcSalesList.aspx",
       "watched": false,
-      "zestimate": 25900,
+      "zestimate": 272300,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 17680
+      "taxValue": 186000,
+      "landValue": 45000,
+      "improvementValue": 141000
     },
     {
       "id": "auc-src-hutchens-26sp000009-330",
@@ -12863,7 +13563,9 @@
       "zestimate": 282900,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 286200
+      "taxValue": 286200,
+      "landValue": 38500,
+      "improvementValue": 247700
     },
     {
       "id": "auc-src-hutchens-26sp000160-350",
@@ -12900,7 +13602,10 @@
       "zestimate": 250100,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 221780
+      "taxValue": 221780,
+      "landValue": 22000,
+      "improvementValue": 199780,
+      "lastSaleDate": "2022-09-29"
     },
     {
       "id": "auc-src-hutchens-26sp000191-660",
@@ -12937,7 +13642,9 @@
       "zestimate": 261200,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 198748
+      "taxValue": 198748,
+      "landValue": 60000,
+      "improvementValue": 138748
     },
     {
       "id": "auc-src-hutchens-26sp000114-630",
@@ -12974,7 +13681,10 @@
       "zestimate": 230100,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 204870
+      "taxValue": 204870,
+      "landValue": 17980,
+      "improvementValue": 186890,
+      "lastSaleDate": "2022-09-06"
     },
     {
       "id": "auc-src-hutchens-26sp000115-890",
@@ -13011,7 +13721,8 @@
       "zestimate": 446600,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 445900
+      "taxValue": 445900,
+      "lastSaleDate": "2023-06-15"
     },
     {
       "id": "auc-src-hutchens-26sp000044-420",
@@ -13121,7 +13832,10 @@
       "zestimate": 564700,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 538704
+      "taxValue": 538704,
+      "landValue": 240000,
+      "improvementValue": 298704,
+      "lastSaleDate": "1987-01-12"
     },
     {
       "id": "auc-src-hutchens-26sp000049-970",
@@ -13158,7 +13872,10 @@
       "zestimate": 268100,
       "zestimateScope": "property",
       "zestimateAsOf": "2025-01",
-      "taxValue": 249132
+      "taxValue": 249132,
+      "landValue": 45000,
+      "improvementValue": 204132,
+      "lastSaleDate": "2002-11-15"
     },
     {
       "id": "auc-src-hutchens-26sp001339-590",

@@ -129,5 +129,12 @@ export function useAuctionFilters() {
     persistAndPush(DEFAULT_FILTERS);
   }, [persistAndPush]);
 
-  return { filters, hydrated, update, clear };
+  const replace = useCallback(
+    (next: AuctionFilters) => {
+      persistAndPush({ ...DEFAULT_FILTERS, ...next });
+    },
+    [persistAndPush]
+  );
+
+  return { filters, hydrated, update, clear, replace };
 }

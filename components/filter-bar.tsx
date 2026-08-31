@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 
+import { SavedSearches } from "@/components/saved-searches";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -14,10 +15,12 @@ import {
 } from "@/components/ui/select";
 import {
   AUCTION_TYPES,
+  BID_PUBLISHED,
   DATE_RANGES,
   PRICE_RANGES,
   PROPERTY_TYPES,
   SORT_OPTIONS,
+  TAX_VALUE_RANGES,
   YEAR_BUILT_RANGES,
 } from "@/lib/constants";
 import { COUNTIES, citiesForCounty } from "@/lib/data";
@@ -76,6 +79,8 @@ const CHIP_LABELS: { key: keyof AuctionFilters; all: string; prefix?: string }[]
   { key: "price", all: "all" },
   { key: "yearBuilt", all: "all", prefix: "Built" },
   { key: "propertyType", all: "all" },
+  { key: "bidPublished", all: "all" },
+  { key: "tax", all: "all" },
 ];
 
 function chipText(key: keyof AuctionFilters, value: string): string {
@@ -85,6 +90,8 @@ function chipText(key: keyof AuctionFilters, value: string): string {
     price: PRICE_RANGES,
     yearBuilt: YEAR_BUILT_RANGES,
     propertyType: PROPERTY_TYPES,
+    bidPublished: BID_PUBLISHED,
+    tax: TAX_VALUE_RANGES,
   } as const;
   if (key in lists) {
     const match = lists[key as keyof typeof lists].find((item) => item.value === value);
@@ -103,11 +110,14 @@ export function FilterBar({
   action?: React.ReactNode;
 }) {
   const [, startTransition] = useTransition();
-  const { filters, update, clear } = useAuctionFilters();
+  const { filters, update, clear, replace } = useAuctionFilters();
   const [query, setQuery] = useState(filters.q);
   const [prevQ, setPrevQ] = useState(filters.q);
   const cityOptions = citiesForCounty(filters.county);
-  const needsMore = filters.propertyType !== "all";
+  const needsMore =
+    filters.propertyType !== "all" ||
+    filters.bidPublished !== "all" ||
+    filters.tax !== "all";
   const [showMore, setShowMore] = useState(needsMore);
   const [prevNeedsMore, setPrevNeedsMore] = useState(needsMore);
 
@@ -172,10 +182,28 @@ export function FilterBar({
             <X className="size-4" />
             Clear
           </Button>
+          <SavedSearches
+            filters={filters}
+            onLoad={(next) => {
+              setQuery(next.q);
+              startTransition(() => {
+                replace(next);
+              });
+            }}
+          />
           {action}
         </form>
       ) : (
-        <div className="flex justify-end">
+        <div className="flex justify-end gap-2">
+          <SavedSearches
+            filters={filters}
+            onLoad={(next) => {
+              setQuery(next.q);
+              startTransition(() => {
+                replace(next);
+              });
+            }}
+          />
           <Button
             type="button"
             variant="outline"
@@ -243,13 +271,29 @@ export function FilterBar({
           widthClass="w-[150px]"
         />
         {showMore ? (
-          <FilterSelect
-            value={filters.propertyType}
-            onChange={(propertyType) => patch({ propertyType })}
-            placeholder="Property type"
-            items={PROPERTY_TYPES}
-            widthClass="w-[160px]"
-          />
+          <>
+            <FilterSelect
+              value={filters.propertyType}
+              onChange={(propertyType) => patch({ propertyType })}
+              placeholder="Property type"
+              items={PROPERTY_TYPES}
+              widthClass="w-[160px]"
+            />
+            <FilterSelect
+              value={filters.bidPublished}
+              onChange={(bidPublished) => patch({ bidPublished })}
+              placeholder="Published bid"
+              items={BID_PUBLISHED}
+              widthClass="w-[180px]"
+            />
+            <FilterSelect
+              value={filters.tax}
+              onChange={(tax) => patch({ tax })}
+              placeholder="Tax value"
+              items={TAX_VALUE_RANGES}
+              widthClass="w-[170px]"
+            />
+          </>
         ) : null}
         <Button
           variant="ghost"
